@@ -8,10 +8,6 @@ export function getDict(locale: Locale): Dict {
   return dictionaries[locale] ?? dictionaries[defaultLocale];
 }
 
-export function isLocale(value: string | undefined): value is Locale {
-  return !!value && (locales as readonly string[]).includes(value);
-}
-
 /** Path of a page in a given language, e.g. localePath('en', 'privacy/') -> '/en/privacy/'. */
 export function localePath(locale: Locale, page = ''): string {
   return `/${locale}/${page}`;

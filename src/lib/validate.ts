@@ -8,8 +8,8 @@ export type ContactErrorKey = 'nameRequired' | 'emailInvalid' | 'messageShort';
 export type ContactErrors = Partial<Record<keyof ContactInput, ContactErrorKey>>;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-export const MESSAGE_MIN = 10;
-export const MAX_LEN = { name: 100, email: 254, message: 2000 };
+const MESSAGE_MIN = 10;
+const MAX_LEN = { name: 100, email: 254, message: 2000 };
 
 export function validateContact(input: ContactInput): ContactErrors {
   const errors: ContactErrors = {};
