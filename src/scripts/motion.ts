@@ -68,10 +68,9 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     if (!loadTargets.includes(el)) intro.fromTo(el, DROP, { y: 0, autoAlpha: 1 }, 0.2);
   });
 
-  // Own detail: hero numbers count up once, after the hero has landed.
-  document.querySelectorAll<HTMLElement>('.hero [data-count]').forEach((el, i) => {
-    countUp(el, 0.65 + i * 0.08);
-  });
+  // The real numbers are final from the first frame; the strip only settles in after the hero.
+  const stats = document.querySelector('.hero .stats');
+  if (stats) intro.from(stats, { y: 6, autoAlpha: 0, duration: 0.25 }, 0.65);
 
   // M3: each section drops in once when half of it (max half a screen) is visible.
   gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((section) => {
@@ -83,10 +82,7 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
         trigger: section,
         start: () => `top+=${Math.min(section.offsetHeight * 0.5, window.innerHeight * 0.5)} bottom`,
         once: true,
-        invalidateOnRefresh: true,
-        onEnter: () => {
-          section.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => countUp(el, 0.2));
-        }
+        invalidateOnRefresh: true
       }
     });
   });
@@ -102,23 +98,6 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     );
   }
 });
-
-function countUp(el: HTMLElement, delay: number) {
-  const end = Number(el.dataset.count);
-  if (!Number.isFinite(end) || end <= 0 || el.dataset.counted) return;
-  el.dataset.counted = '1';
-  const state = { v: 0 };
-  el.textContent = '0';
-  gsap.to(state, {
-    v: end,
-    duration: 1.2,
-    delay,
-    ease: 'power2.out',
-    onUpdate: () => {
-      el.textContent = String(Math.round(state.v));
-    }
-  });
-}
 
 // Fonts change line heights: recalculate trigger positions once they are in.
 document.fonts?.ready.then(() => ScrollTrigger.refresh());

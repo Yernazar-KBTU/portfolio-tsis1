@@ -30,7 +30,7 @@ const cards = [
         heroStats.map((value, i) => (
           <div class="stat">
             <dt class="label stat__label">{t.hero.stats[i]}</dt>
-            <dd class="stat__value" data-count={value}>{value}</dd>
+            <dd class="stat__value">{value}</dd>
           </div>
         ))
       }
@@ -146,7 +146,7 @@ const cards = [
     stroke-width: 1.5;
   }
   .fcard--orange .fcard__art {
-    stroke: rgb(255 255 255 / 0.22);
+    stroke: rgb(255 255 255 / 0.14);
   }
   .fcard--lime .fcard__art {
     stroke: rgb(21 19 18 / 0.16);
@@ -177,6 +177,7 @@ const cards = [
       background-color var(--t-hover) var(--ease-spring),
       color var(--t-hover) var(--ease-spring);
   }
+  /* reserve for the 32 px arrow button: without it the last title line runs under the button */
   .fcard__title {
     padding-right: 44px;
   }
@@ -200,6 +201,8 @@ const cards = [
     }
     .stats {
       justify-content: center;
+      width: min(100%, 480px);
+      margin-inline: auto;
     }
     .stat {
       align-items: center;

@@ -80,7 +80,7 @@ recorded here as the brief requires.
 - Context: measured contrast (see plan.md §7): the reference's ghost heading line is 1.48:1, white
   on the orange card 2.98:1, orange icons on the white card 2.98:1.
 - Choice: ghost line `#666468` (3.16:1, large text), near-black text on orange, deeper orange
-  `#D4501F` on the white card. The colour mood stays; the ghost line looks a little brighter.
+  `#B8431A` on the white card (5.45:1; the first value `#D4501F` was 4.23:1 and failed axe on the nickname pill, changed in Phase 5). The colour mood stays; the ghost line looks a little brighter.
 - Trade-off: slightly less "whisper-quiet" second line than the reference, in exchange for passing
   axe and AA (a brief requirement).
 

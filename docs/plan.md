@@ -158,7 +158,7 @@ GSAP itself (`gsap.from`), so without JS nothing is hidden. Only transform and o
   | muted text `#998F8F` on bg | 5.89:1 | same |
   | accent `#F46C38` on bg | 6.22:1 | same |
   | text on orange card / button | white = 2.98:1 (fails) | `#151312` = 6.22:1 |
-  | orange icons on white card | `#F46C38` = 2.98:1 | `#D4501F` = 4.23:1 |
+  | orange icons on white card | `#F46C38` = 2.98:1 | `#B8431A` = 5.45:1 |
   | text on lime card | near-black 15.7:1 | same |
 - Dock icons have visible tooltips + `aria-label`; tooltips also on `:focus-visible`.
 - Focus ring: 2 px accent outline + 2 px offset on all interactive elements.

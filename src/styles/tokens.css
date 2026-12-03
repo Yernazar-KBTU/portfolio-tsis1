@@ -11,7 +11,7 @@
   --c-ghost: #666468;          /* 3.16:1 on bg, large text only */
   --c-accent: #f46c38;         /* 6.22:1 on bg */
   --c-accent-hover: #de6231;
-  --c-accent-on-light: #d4501f;/* 4.23:1 on white */
+  --c-accent-on-light: #b8431a;/* 5.45:1 on white, 4.82:1 on the nickname pill */
   --c-lime: #c5ff41;
   --c-ink: #151312;            /* text on orange / lime / white */
   --c-card: #ffffff;
@@ -21,7 +21,7 @@
   --font: "Site Sans", "Site Sans Fallback", system-ui, sans-serif;
   --fs-h1: clamp(3.25rem, 1.2rem + 6.6vw, 6.875rem);   /* 52 -> 110 */
   --fs-h2: clamp(2.625rem, 1.2rem + 4.7vw, 5.625rem);  /* 42 -> 90 */
-  --fs-stat: clamp(3.125rem, 2.3rem + 1.6vw, 4.375rem);/* 50 -> 70 */
+  --fs-stat: 4.375rem;    /* 70, 50 on phones (measured) */
   --fs-name: 2.25rem;     /* 36 */
   --fs-title: clamp(1.125rem, 0.75rem + 1vw, 1.625rem);/* 18 -> 26 */
   --fs-card: 1.5rem;      /* 24 */
@@ -74,6 +74,7 @@
   :root {
     --section-top: 80px;
     --page-top: 100px;
+    --fs-stat: 3.125rem;
   }
 }
 
