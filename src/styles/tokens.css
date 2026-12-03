@@ -41,8 +41,9 @@
   --s-8: 40px;
   --s-9: 50px;
   --s-10: 60px;
-  --section-top: clamp(80px, 5rem + 2vw, 120px);
-  --page-top: clamp(100px, 6rem + 3vw, 160px);
+  /* measured on the reference: 160/120 desktop, 120/90 tablet, 100/80 phone */
+  --section-top: 120px;
+  --page-top: 160px;
   --gutter: 20px;
 
   /* shape */
@@ -61,6 +62,19 @@
   --ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1);   /* stand-in for the damping-60 spring */
   --t-fast: 0.2s;
   --t-hover: 0.25s;
+}
+
+@media (max-width: 1079.98px) {
+  :root {
+    --section-top: 90px;
+    --page-top: 120px;
+  }
+}
+@media (max-width: 809.98px) {
+  :root {
+    --section-top: 80px;
+    --page-top: 100px;
+  }
 }
 
 /* Breakpoints (same ranges as the reference):

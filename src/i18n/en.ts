@@ -44,7 +44,7 @@ export const en = {
     stats: ['Students prepared online', 'Failed the Statistics final', 'Exam-prep websites'],
     cards: [
       { title: 'Exam-prep websites & tutoring', action: 'Go to Teaching' },
-      { title: 'VoroniX: an AI CRM project family', action: 'Go to Projects' }
+      { title: 'VoroniX: AI CRM projects', action: 'Go to Projects' }
     ]
   },
   about: {
