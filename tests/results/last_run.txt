@@ -1,3 +1,1 @@
-[53/54] [mobile] › tests/mobile-nav.spec.ts:33:3 › T07 mobile navigation (icon dock) › dock stays reachable after scrolling (fixed) @mobile
-[54/54] [mobile] › tests/motion.spec.ts:13:3 › T11 / T13 motion safety › reduced motion: everything visible immediately, nothing moved @mobile
-  54 passed (17.4s)
+  54 passed (26.1s)

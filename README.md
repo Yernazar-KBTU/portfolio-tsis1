@@ -59,11 +59,14 @@ Cyrillic text uses Montserrat (loaded only when needed, see `docs/decisions.md` 
 
 ## Deploy to InfinityFree
 
-1. `npm run build`.
-2. Upload the **contents** of `dist/` (including the hidden `.htaccess`) into `htdocs/` with the
+1. In the InfinityFree control panel, **install the free SSL certificate for the subdomain first** and wait
+   until `https://<subdomain>` opens. `.htaccess` redirects every request to HTTPS and sends HSTS, so
+   uploading it before the certificate works would lock visitors out.
+2. `npm run build`.
+3. Upload the **contents** of `dist/` (including the hidden `.htaccess`) into `htdocs/` with the
    InfinityFree File Manager or FTP.
-3. Open the HTTPS address, then run `BASE_URL=https://<subdomain> npm run test:live`.
-4. Put the final URL into `src/config/site.ts` (`siteUrl`) so canonical / hreflang tags are written.
+4. Open the HTTPS address, then run `BASE_URL=https://<subdomain> npm run test:live`.
+5. Put the final URL into `src/config/site.ts` (`siteUrl`) so canonical / hreflang tags are written.
 
 ## Licences
 
