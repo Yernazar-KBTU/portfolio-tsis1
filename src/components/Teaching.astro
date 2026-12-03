@@ -1,0 +1,130 @@
+---
+// The strongest proof block of the site: the real "24 students / 0 failed" result.
+import SectionHeading from './SectionHeading.astro';
+import Row from './Row.astro';
+import { getDict, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const t = getDict(Astro.props.locale);
+const p = t.teaching.proof;
+---
+
+<section class="section" id="teaching" aria-labelledby="teaching-title" data-reveal>
+  <SectionHeading id="teaching-title" line1={t.teaching.titleLine1} line2={t.teaching.titleLine2} />
+  <p class="section__intro">{t.teaching.intro}</p>
+
+  <figure class="proof">
+    <figcaption class="proof__kicker">{p.kicker} · {p.duration}</figcaption>
+    <div class="proof__numbers">
+      <div class="proof__num">
+        <span class="proof__value" data-count={p.leftValue}>{p.leftValue}</span>
+        <span class="proof__label">{p.leftLabel}</span>
+      </div>
+      <span class="proof__divider" aria-hidden="true"></span>
+      <div class="proof__num proof__num--zero">
+        <span class="proof__value">{p.rightValue}</span>
+        <span class="proof__label">{p.rightLabel}</span>
+      </div>
+    </div>
+    <p class="proof__text">{p.text}</p>
+  </figure>
+
+  <ul class="list">
+    {
+      t.teaching.rows.map((r) => (
+        <li>
+          <Row>
+            <h3 class="row-title">{r.title}</h3>
+            <p class="row-text">{r.text}</p>
+            <p class="row-meta">
+              <span>{r.meta}</span>
+            </p>
+          </Row>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .proof {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-6);
+    margin-top: var(--s-4);
+    padding: var(--s-8) var(--s-7);
+    border-radius: var(--r-lg);
+    background: var(--c-surface);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+  }
+  .proof::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: var(--c-accent);
+  }
+  .proof__kicker {
+    font-size: var(--fs-small);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--c-accent);
+  }
+  .proof__numbers {
+    display: flex;
+    align-items: stretch;
+    gap: var(--s-8);
+  }
+  .proof__num {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .proof__value {
+    font-size: clamp(4.5rem, 3rem + 5vw, 8.5rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .proof__num--zero .proof__value {
+    color: var(--c-accent);
+  }
+  .proof__label {
+    max-width: 180px;
+    font-size: var(--fs-body);
+    color: var(--c-muted);
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+  .proof__divider {
+    width: 1px;
+    background: var(--c-line);
+  }
+  .proof__text {
+    max-width: 520px;
+    font-size: var(--fs-lead);
+    line-height: 1.45;
+    color: var(--c-text);
+  }
+  .list {
+    display: flex;
+    flex-direction: column;
+  }
+  @media (max-width: 809.98px) {
+    .proof {
+      padding: var(--s-7) var(--s-5);
+    }
+    .proof__numbers {
+      gap: var(--s-5);
+    }
+    .proof__text {
+      font-size: var(--fs-body);
+    }
+  }
+</style>

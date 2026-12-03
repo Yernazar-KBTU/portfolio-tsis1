@@ -1,0 +1,72 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { getDict, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const t = getDict(Astro.props.locale);
+---
+
+<section class="section about" id="about" aria-labelledby="about-title" data-reveal>
+  <SectionHeading id="about-title" line1={t.about.titleLine1} line2={t.about.titleLine2} />
+  <div class="about__text">
+    {t.about.paragraphs.map((p) => <p>{p}</p>)}
+  </div>
+  <dl class="about__facts">
+    {
+      t.about.facts.map((f) => (
+        <div class="fact">
+          <dt class="label">{f.term}</dt>
+          <dd>{f.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<style>
+  .about__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+    max-width: 560px;
+    padding: var(--s-4) var(--s-4) 0;
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+    color: var(--c-muted);
+  }
+  .about__text p:first-child {
+    color: var(--c-text);
+  }
+  .about__facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-3);
+    margin-top: var(--s-4);
+  }
+  .fact {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: var(--s-4);
+    border-radius: var(--r-sm);
+    background: var(--c-surface);
+  }
+  .fact dt {
+    font-size: var(--fs-small);
+  }
+  .fact dd {
+    font-size: var(--fs-body);
+    font-weight: 500;
+  }
+  @media (max-width: 809.98px) {
+    .about__text {
+      padding: var(--s-4) var(--s-2) 0;
+      font-size: var(--fs-body);
+    }
+    .about__facts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

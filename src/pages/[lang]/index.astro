@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProfileCard from '../../components/ProfileCard.astro';
+import Hero from '../../components/Hero.astro';
+import About from '../../components/About.astro';
+import Teaching from '../../components/Teaching.astro';
+import Projects from '../../components/Projects.astro';
+import Education from '../../components/Education.astro';
+import Subjects from '../../components/Subjects.astro';
+import Skills from '../../components/Skills.astro';
+import Beyond from '../../components/Beyond.astro';
+import Milestones from '../../components/Milestones.astro';
+import Contact from '../../components/Contact.astro';
+import { getDict, locales, type Locale } from '../../i18n';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const t = getDict(locale);
+---
+
+<Base locale={locale} title={t.meta.title} description={t.meta.description} onHome>
+  <div class="layout">
+    <ProfileCard locale={locale} />
+    <main id="main" class="content" tabindex="-1">
+      <Hero locale={locale} />
+      <About locale={locale} />
+      <Teaching locale={locale} />
+      <Projects locale={locale} />
+      <Education locale={locale} />
+      <Subjects locale={locale} />
+      <Skills locale={locale} />
+      <Beyond locale={locale} />
+      <Milestones locale={locale} />
+      <Contact locale={locale} />
+    </main>
+  </div>
+</Base>
+
+<style>
+  .layout {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--col-gap);
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding-top: var(--page-top);
+  }
+  .content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .content:focus {
+    outline: none;
+  }
+  /* desktop small: 1080-1439 */
+  @media (max-width: 1439.98px) {
+    .layout {
+      max-width: calc(var(--container) + 80px);
+      padding-inline: 40px;
+      gap: 50px;
+    }
+  }
+  /* tablet + phone: one column, card first */
+  @media (max-width: 1079.98px) {
+    .layout {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--s-8);
+      max-width: 810px;
+      padding-inline: 30px;
+    }
+  }
+  @media (max-width: 809.98px) {
+    .layout {
+      padding-inline: var(--gutter);
+    }
+  }
+</style>

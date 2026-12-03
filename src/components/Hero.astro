@@ -1,0 +1,231 @@
+---
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import { heroStats } from '../config/site';
+import { getDict, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getDict(locale);
+const cards = [
+  { ...t.hero.cards[0], href: '#teaching', icon: 'graduation-cap', tone: 'orange' },
+  { ...t.hero.cards[1], href: '#projects', icon: 'network', tone: 'lime' }
+];
+---
+
+<section class="hero" id="top" aria-labelledby="hero-title" data-load>
+  <div class="hero__info">
+    <SectionHeading level={1} id="hero-title" line1={t.hero.titleLine1} line2={t.hero.titleLine2}>
+      <span slot="before" class="sr-only">{t.hero.srName}</span>
+    </SectionHeading>
+    <p class="hero__lead">{t.hero.lead}</p>
+  </div>
+
+  <div class="hero__stats">
+    <h2 class="sr-only">{t.hero.statsLabel}</h2>
+    <dl class="stats">
+      {
+        heroStats.map((value, i) => (
+          <div class="stat">
+            <dt class="label stat__label">{t.hero.stats[i]}</dt>
+            <dd class="stat__value" data-count={value}>{value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+
+  <div class="hero__cards">
+    {
+      cards.map((card) => (
+        <a class={`fcard fcard--${card.tone}`} href={card.href}>
+          {card.tone === 'orange' ? (
+            <svg class="fcard__art" viewBox="0 0 300 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <circle cx="250" cy="40" r="60" />
+              <circle cx="250" cy="40" r="110" />
+              <circle cx="250" cy="40" r="160" />
+              <circle cx="250" cy="40" r="210" />
+            </svg>
+          ) : (
+            <svg class="fcard__art" viewBox="0 0 366 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <path d="M20 200 L110 120 L190 170 L270 60 L350 110" />
+              <path d="M110 120 L150 30 L270 60" />
+              <path d="M190 170 L250 230" />
+              <circle cx="110" cy="120" r="5" />
+              <circle cx="190" cy="170" r="5" />
+              <circle cx="270" cy="60" r="5" />
+              <circle cx="150" cy="30" r="5" />
+              <circle cx="350" cy="110" r="5" />
+            </svg>
+          )}
+          <span class="fcard__icon" aria-hidden="true">
+            <Icon name={card.icon} size={32} />
+          </span>
+          <span class="fcard__title">{card.title}</span>
+          <span class="fcard__btn" aria-hidden="true">
+            <Icon name="arrow-right" size={18} />
+          </span>
+          <span class="sr-only">{card.action}</span>
+        </a>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-10);
+  }
+  .hero__info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+  }
+  .hero__lead {
+    max-width: 470px;
+    font-size: var(--fs-lead);
+    line-height: 1.4;
+    color: var(--c-muted);
+  }
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-8);
+  }
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end; /* number on top, labels hang below */
+    gap: 4px;
+  }
+  .stat__value {
+    font-size: var(--fs-stat);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat__label {
+    max-width: 150px;
+  }
+
+  .hero__cards {
+    display: grid;
+    grid-template-columns: 300fr 366fr;
+    gap: var(--s-7);
+  }
+  .fcard {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-6);
+    min-height: 240px;
+    padding: var(--s-8) var(--s-5) 22px;
+    border-radius: var(--r-md);
+    color: var(--c-ink);
+  }
+  .fcard--orange {
+    background: var(--c-accent);
+  }
+  .fcard--lime {
+    background: var(--c-lime);
+  }
+  .fcard__art {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke-width: 1.5;
+  }
+  .fcard--orange .fcard__art {
+    stroke: rgb(255 255 255 / 0.22);
+  }
+  .fcard--lime .fcard__art {
+    stroke: rgb(21 19 18 / 0.16);
+  }
+  .fcard--lime .fcard__art circle {
+    fill: rgb(21 19 18 / 0.16);
+    stroke: none;
+  }
+  .fcard__title {
+    max-width: 260px;
+    margin-top: auto;
+    font-size: var(--fs-card);
+    font-weight: 600;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+  .fcard__btn {
+    position: absolute;
+    right: 20px;
+    bottom: 22px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--r-xs);
+    box-shadow: inset 0 0 0 1.5px currentColor;
+    transition:
+      background-color var(--t-hover) var(--ease-spring),
+      color var(--t-hover) var(--ease-spring);
+  }
+  .fcard__title {
+    padding-right: 44px;
+  }
+  .fcard:hover .fcard__btn,
+  .fcard:focus-visible .fcard__btn {
+    background: var(--c-ink);
+    color: var(--c-lime);
+  }
+  .fcard--orange:hover .fcard__btn,
+  .fcard--orange:focus-visible .fcard__btn {
+    color: var(--c-accent);
+  }
+
+  @media (max-width: 1079.98px) {
+    .hero__info {
+      align-items: center;
+      text-align: center;
+    }
+    .hero__lead {
+      max-width: 560px;
+    }
+    .stats {
+      justify-content: center;
+    }
+    .stat {
+      align-items: center;
+      text-align: center;
+    }
+  }
+  @media (max-width: 809.98px) {
+    .hero {
+      gap: 70px;
+    }
+    .stats {
+      gap: 26px;
+      flex-wrap: nowrap;
+    }
+    .stat {
+      flex: 1;
+    }
+    .stat__label {
+      font-size: var(--fs-small);
+    }
+    .hero__cards {
+      grid-template-columns: 1fr;
+      gap: var(--s-5);
+    }
+    .fcard {
+      min-height: 212px;
+    }
+  }
+</style>

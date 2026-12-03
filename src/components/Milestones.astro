@@ -1,0 +1,51 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import Row from './Row.astro';
+import { getDict, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const t = getDict(Astro.props.locale);
+const m = t.milestones;
+const groups = [
+  { label: m.achievementsLabel, rows: m.achievements },
+  { label: m.activitiesLabel, rows: m.activities },
+  { label: m.plansLabel, rows: m.plans }
+];
+---
+
+<section class="section" id="milestones" aria-labelledby="milestones-title" data-reveal>
+  <SectionHeading id="milestones-title" line1={m.titleLine1} line2={m.titleLine2} />
+  {
+    groups.map((g) => (
+      <div class="group">
+        <h3 class="group-label">{g.label}</h3>
+        <ul class="list">
+          {g.rows.map((r) => (
+            <li>
+              <Row>
+                <h4 class="row-title">{r.title}</h4>
+                <p class="row-text">{r.text}</p>
+                <p class="row-meta">
+                  <span>{r.meta}</span>
+                </p>
+              </Row>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</section>
+
+<style>
+  .group {
+    display: flex;
+    flex-direction: column;
+  }
+  .list {
+    display: flex;
+    flex-direction: column;
+  }
+</style>

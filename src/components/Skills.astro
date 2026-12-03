@@ -1,0 +1,103 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { getDict, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const t = getDict(Astro.props.locale);
+---
+
+<section class="section" id="skills" aria-labelledby="skills-title" data-reveal>
+  <SectionHeading id="skills-title" line1={t.skills.titleLine1} line2={t.skills.titleLine2} />
+  <p class="section__intro">{t.skills.intro}</p>
+  <ul class="tiles">
+    {
+      t.skills.items.map((s) => (
+        <li class="tile">
+          <span class="tile-mono" aria-hidden="true">{s.mono}</span>
+          <span class="tile__text">
+            <span class="tile__name">{s.name}</span>
+            <span class="tile__note">{s.note}</span>
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h3 class="group-label">{t.skills.languagesLabel}</h3>
+  <ul class="langs">
+    {
+      t.skills.languages.map((l) => (
+        <li class="lang-item">
+          <span class="lang-item__name">{l.name}</span>
+          <span class="lang-item__level">{l.level}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-3);
+  }
+  .tile {
+    display: flex;
+    align-items: center;
+    gap: var(--s-4);
+    padding: var(--s-4);
+    border-radius: var(--r-sm);
+    transition: background-color var(--t-hover) var(--ease-spring);
+  }
+  .tile:hover {
+    background: var(--c-surface);
+  }
+  .tile__text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .tile__name {
+    font-size: var(--fs-card);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .tile__note {
+    font-size: var(--fs-body);
+    color: var(--c-muted);
+  }
+  .langs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-3);
+  }
+  .lang-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: var(--s-5) var(--s-4);
+    border-radius: var(--r-sm);
+    background: var(--c-surface);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+  }
+  .lang-item__name {
+    font-size: var(--fs-card);
+    font-weight: 600;
+  }
+  .lang-item__level {
+    color: var(--c-muted);
+  }
+  @media (max-width: 809.98px) {
+    .tiles,
+    .langs {
+      grid-template-columns: 1fr;
+    }
+    .tile__name {
+      font-size: 1.25rem;
+    }
+  }
+</style>

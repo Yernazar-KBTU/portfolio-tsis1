@@ -1,0 +1,107 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import Row from './Row.astro';
+import { projectLinks } from '../config/site';
+import { getDict, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const t = getDict(Astro.props.locale);
+const family = t.projects.items.filter((p) => p.key.startsWith('voronix'));
+const others = t.projects.items.filter((p) => !p.key.startsWith('voronix'));
+const groups = [
+  { label: t.projects.familyLabel, items: family, family: true },
+  { label: t.projects.otherLabel, items: others, family: false }
+];
+---
+
+<section class="section" id="projects" aria-labelledby="projects-title" data-reveal>
+  <SectionHeading id="projects-title" line1={t.projects.titleLine1} line2={t.projects.titleLine2} />
+  {
+    groups.map((g) => (
+      <div class="group">
+        <h3 class="group-label">{g.label}</h3>
+        <ul class="list">
+          {g.items.map((p) => (
+            <li>
+              <Row
+                href={projectLinks[p.key] || undefined}
+                external
+                newTabText={t.a11y.newTab}
+                linkLabel={`${t.projects.linkLabel} ${p.name}`}
+              >
+                <span slot="media" class:list={['thumb', g.family && 'thumb--family']} aria-hidden="true">
+                  <span class="thumb__mono">{p.mono}</span>
+                </span>
+                <h4 class="row-title">{p.name}</h4>
+                <p class="row-sub">{p.kind}</p>
+                <p class="row-text">{p.text}</p>
+                <p class="row-meta">
+                  <span>{p.stack}</span>
+                </p>
+              </Row>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</section>
+
+<style>
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+  }
+  .list {
+    display: flex;
+    flex-direction: column;
+  }
+  .thumb {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 130px;
+    height: 135px;
+    border-radius: var(--r-sm);
+    background: #26221f;
+    box-shadow: inset 0 0 0 1px var(--c-line);
+  }
+  .thumb--family {
+    background:
+      radial-gradient(90% 90% at 100% 0%, rgb(244 108 56 / 0.55), transparent 60%),
+      #1f1b19;
+  }
+  .thumb::after {
+    content: '';
+    position: absolute;
+    inset: auto -20% -40% auto;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 1px dashed rgb(255 255 255 / 0.16);
+  }
+  .thumb__mono {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #fff;
+  }
+  :global(.row--link:hover) .thumb,
+  :global(.row--link:focus-visible) .thumb {
+    box-shadow: inset 0 0 0 1px rgb(244 108 56 / 0.5);
+  }
+  @media (max-width: 809.98px) {
+    .thumb {
+      width: 90px;
+      height: 93px;
+    }
+    .thumb__mono {
+      font-size: 1.125rem;
+    }
+  }
+</style>
