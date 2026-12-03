@@ -38,23 +38,23 @@ const formMessages = JSON.stringify({ ...f.errors, subject: f.subject });
 
   {
     hasEmail && (
-      <form class="form" data-contact-form data-u={email.user} data-d={email.domain} data-messages={formMessages} novalidate>
+      <form class="form" data-contact-form data-u={email.user} data-d={email.domain} data-messages={formMessages} novalidate hidden>
         <h3 class="row-title">{f.title}</h3>
         <div class="form__row">
           <div class="field">
             <label for="cf-name">{f.nameLabel}</label>
-            <input id="cf-name" name="name" type="text" autocomplete="name" placeholder={f.namePlaceholder} required aria-describedby="cf-name-err" />
+            <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" placeholder={f.namePlaceholder} required aria-describedby="cf-name-err" />
             <p class="field__error" id="cf-name-err" aria-live="polite" />
           </div>
           <div class="field">
             <label for="cf-email">{f.emailLabel}</label>
-            <input id="cf-email" name="email" type="email" autocomplete="email" placeholder={f.emailPlaceholder} required aria-describedby="cf-email-err" />
+            <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder={f.emailPlaceholder} required aria-describedby="cf-email-err" />
             <p class="field__error" id="cf-email-err" aria-live="polite" />
           </div>
         </div>
         <div class="field">
           <label for="cf-message">{f.messageLabel}</label>
-          <textarea id="cf-message" name="message" rows="4" placeholder={f.messagePlaceholder} required aria-describedby="cf-message-err" />
+          <textarea id="cf-message" name="message" rows="4" maxlength="2000" placeholder={f.messagePlaceholder} required aria-describedby="cf-message-err" />
           <p class="field__error" id="cf-message-err" aria-live="polite" />
         </div>
         <button class="form__submit" type="submit">{f.submit}</button>

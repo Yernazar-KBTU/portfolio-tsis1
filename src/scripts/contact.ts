@@ -4,6 +4,9 @@ import { buildMailto, validateContact, type ContactInput } from '../lib/validate
 
 const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
 if (form) {
+  // The form needs this script (it builds the mailto: link), so it stays hidden without JS;
+  // the contact links above work either way.
+  form.hidden = false;
   const messages = JSON.parse(form.dataset.messages ?? '{}') as Record<string, string>;
   const to = `${form.dataset.u}@${form.dataset.d}`;
   const fields = ['name', 'email', 'message'] as const;
