@@ -11,6 +11,7 @@
 | LinkedIn "in" glyph | drawn for this site in `Icon.astro` (rounded square + letters) | own work | - |
 | @playwright/test 1.65.2 | tests (dev only) | Apache-2.0 | https://playwright.dev |
 | @axe-core/playwright 4.14.1 | accessibility tests (dev only) | MPL-2.0 | https://github.com/dequelabs/axe-core-npm |
+| Lighthouse 13.7.0 | audit, run once with `npx` (not a dependency) | Apache-2.0 | https://github.com/GoogleChrome/lighthouse |
 
 ## Agent skills used while building (not shipped)
 

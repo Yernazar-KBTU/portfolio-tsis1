@@ -59,7 +59,7 @@ site/
       validate.ts         contact form validation (pure, unit-tested)
       flatten.ts          key flattening for the i18n parity test
     scripts/
-      motion.ts           GSAP: load, section reveals, count-up, timeline draw, active dock
+      motion.ts           GSAP: load, section reveals, timeline draw, active dock
       contact.ts          form -> validation -> mailto: URL
     pages/
       index.astro         redirect to /en/ (meta refresh + link, no JS needed)
@@ -135,7 +135,7 @@ visually the same curve).
 | M5 | Dock icon | hover/focus | CSS: tooltip `opacity 0->1`, `translateY(-4px -> 0)` .2 s; also on `:focus-visible` | no translate |
 | M6 | Card arrow button | hover | CSS bg + colour inversion .25 s | same (colour only) |
 | M7/M8 | Social chip, buttons | hover | CSS bg .2 s | same |
-| own | Hero stats | in view once | count-up 0 -> value, 1.2 s `power2.out`, `textContent` snap 1; final value is in the HTML (no-JS / reduced motion show it) | static |
+| own | Hero stats | after the hero lands | ~~count-up~~ removed after the Codex review (it showed false 0 values); the strip fades in, y 6 -> 0, 0.25 s at 0.65 s | static |
 | own | Education timeline line | scroll | `scaleY 0 -> 1` scrubbed (transform-origin top) between first and last item | full line |
 | own | Dock active item | scroll | `ScrollTrigger` per section toggles `aria-current="true"`-like class (`is-active`) | same (not motion) |
 
