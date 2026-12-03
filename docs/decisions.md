@@ -1,0 +1,93 @@
+# Design decisions and trade-offs
+
+Each decision: context, options, choice, trade-off. Changes to the defaults of CLAUDE.md §4 are
+recorded here as the brief requires.
+
+## D1 - Astro static build instead of hand-written HTML
+
+- Context: one-page site, must run on InfinityFree (static files + `.htaccess`, no Node), must be
+  ready for three languages later.
+- Options: (a) plain HTML/CSS/JS files; (b) Astro static output; (c) a SPA (React/Vite).
+- Choice: **(b) Astro**, `output: 'static'`.
+- Why: components keep each section in one file; all text comes from one typed dictionary per
+  language, so KZ/RU are "add one file" instead of copying every HTML page three times; the output
+  is still plain HTML with no client framework; Vite bundles and hashes GSAP and CSS.
+- Trade-off: a build step and `node_modules` for development; the deployed files are generated,
+  so edits must be made in `src/` and rebuilt. A SPA was rejected: content would depend on JS
+  (bad for no-JS readability, SEO and Lighthouse).
+
+## D2 - No login / no authenticated area
+
+- Context: the assignment makes authentication optional and says cosmetic logins get no credit;
+  private content must sit behind real access control.
+- Options: (a) cosmetic login page; (b) real auth (PHP sessions + MySQL on InfinityFree);
+  (c) no login, publish only public content.
+- Choice: **(c)**. Nothing private is published, so there is nothing to protect.
+- Trade-off: no "restricted content" feature; in exchange no password storage, no session
+  security, no threat model to maintain on free hosting without a WAF. A cosmetic login (a) is
+  explicitly rejected (no credit, misleading).
+
+## D3 - Contact: links + `mailto:` form instead of a form service
+
+- Context: the reference has a form that posts to Framer. InfinityFree blocks most outbound mail
+  and we must not create accounts on third-party form services (brief rule 8).
+- Options: (a) third-party form service (Formspree etc.); (b) PHP `mail()` on InfinityFree;
+  (c) contact links + a `mailto:` form with client-side validation that opens the visitor's
+  mail app.
+- Choice: **(c)**. The links (GitHub, LinkedIn, later Telegram/Instagram) come from
+  `src/config/site.ts`; an entry without a URL renders nothing. The form renders **only when an
+  e-mail is set** in the config (it is `[FILL]` now), so there is never a form that pretends to send.
+- Trade-off: no message storage, the visitor needs a mail app; but no personal data passes
+  through our server, no spam bot target, no fake "Sent!" state. The e-mail address will be
+  assembled in JS from parts to reduce scraping (about_me §12: "protected from simple spam bots").
+
+## D4 - Fonts: Poppins + Montserrat (Cyrillic only)
+
+- Context: the reference uses Poppins everywhere. Poppins has **no Cyrillic** glyphs, and the site
+  must later show Kazakh (ә, ғ, қ, ң, ө, ұ, ү, һ, і) and Russian.
+- Options: (a) Poppins only (Cyrillic would fall back to a random system font); (b) switch the
+  whole site to a Cyrillic font (loses the reference look in English); (c) Poppins for Latin plus
+  a geometric Cyrillic companion declared with `unicode-range`.
+- Choice: **(c)** Poppins (latin, latin-ext) + Montserrat (cyrillic, cyrillic-ext, includes Kazakh
+  letters) under the same family name. Browsers download the Montserrat files only when Cyrillic
+  characters are on the page, so the English site costs nothing extra.
+- Trade-off: two type designs in KZ/RU pages (Montserrat is close in shape to Poppins but wider);
+  four more font files in the repo.
+
+## D5 - Fixed dock instead of a dock that scrolls away
+
+- Context: on the reference the dock is `position: absolute` and leaves with the page; the page
+  has 5 short sections. Ours has 10 sections, and the assignment asks that visitors never get lost.
+- Choice: the dock keeps the reference look and starting position (top 30, centred pill) but is
+  `position: fixed`, with a slightly stronger glass background so it stays readable over content;
+  the sticky profile card starts below it (top 100 instead of 40) and is sticky only when the
+  viewport is at least 780 px high (otherwise it would be cut off).
+- Trade-off: a visible difference from the reference while scrolling; better orientation and an
+  always-available language switch (needed for KZ/RU).
+
+## D6 - No hamburger menu on mobile
+
+- Context: the brief's test list mentions a mobile menu; the reference has none (the same icon
+  dock at every width).
+- Choice: keep the dock as the mobile navigation (6 icons, 44 px touch targets, labels via
+  tooltip + `aria-label`). The "mobile menu" test checks that the dock is visible, keyboard- and
+  touch-usable at 320-390 px.
+- Trade-off: icon-only navigation is less explicit than a text menu; mitigated by tooltips on
+  focus/hover and section headings that match the labels.
+
+## D7 - Accessible colours where the reference fails WCAG AA
+
+- Context: measured contrast (see plan.md §7): the reference's ghost heading line is 1.48:1, white
+  on the orange card 2.98:1, orange icons on the white card 2.98:1.
+- Choice: ghost line `#666468` (3.16:1, large text), near-black text on orange, deeper orange
+  `#D4501F` on the white card. The colour mood stays; the ghost line looks a little brighter.
+- Trade-off: slightly less "whisper-quiet" second line than the reference, in exchange for passing
+  axe and AA (a brief requirement).
+
+## D8 - Own typographic tiles instead of images and logos
+
+- Context: the reference shows project screenshots and vendor logos. We have no project
+  screenshots yet, and third-party logos have trademark rules.
+- Choice: CSS/typographic tiles (monograms like "VX", "Py", "TS") in our token colours.
+- Trade-off: less photographic richness; no licensing risk, no image weight, consistent look.
+  Real screenshots can replace the tiles later (one field in the content).
