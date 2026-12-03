@@ -1,0 +1,67 @@
+/* Design tokens. Values follow the measured feel of the reference (research/SAWAD_NOTES.md §3),
+   adjusted where WCAG AA needs it (docs/decisions.md D7). */
+:root {
+  /* colour */
+  --c-bg: #151312;
+  --c-surface: rgb(255 255 255 / 0.03);
+  --c-surface-2: rgb(255 255 255 / 0.06);
+  --c-line: rgb(255 255 255 / 0.08);
+  --c-text: #ffffff;
+  --c-muted: #998f8f;          /* 5.89:1 on bg */
+  --c-ghost: #666468;          /* 3.16:1 on bg, large text only */
+  --c-accent: #f46c38;         /* 6.22:1 on bg */
+  --c-accent-hover: #de6231;
+  --c-accent-on-light: #d4501f;/* 4.23:1 on white */
+  --c-lime: #c5ff41;
+  --c-ink: #151312;            /* text on orange / lime / white */
+  --c-card: #ffffff;
+  --c-card-muted: #6a6b6e;     /* 5.33:1 on white */
+
+  /* type */
+  --font: "Site Sans", "Site Sans Fallback", system-ui, sans-serif;
+  --fs-h1: clamp(3.25rem, 1.2rem + 6.6vw, 6.875rem);   /* 52 -> 110 */
+  --fs-h2: clamp(2.625rem, 1.2rem + 4.7vw, 5.625rem);  /* 42 -> 90 */
+  --fs-stat: clamp(3.125rem, 2.3rem + 1.6vw, 4.375rem);/* 50 -> 70 */
+  --fs-name: 2.25rem;     /* 36 */
+  --fs-title: clamp(1.125rem, 0.75rem + 1vw, 1.625rem);/* 18 -> 26 */
+  --fs-card: 1.5rem;      /* 24 */
+  --fs-lead: 1.125rem;    /* 18 */
+  --fs-body: 1rem;        /* 16 */
+  --fs-small: 0.875rem;   /* 14 */
+  --fs-tiny: 0.75rem;     /* 12 */
+
+  /* space */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 10px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 30px;
+  --s-8: 40px;
+  --s-9: 50px;
+  --s-10: 60px;
+  --section-top: clamp(80px, 5rem + 2vw, 120px);
+  --page-top: clamp(100px, 6rem + 3vw, 160px);
+  --gutter: 20px;
+
+  /* shape */
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 10px;
+  --r-lg: 16px;
+
+  /* layout */
+  --container: 1140px;
+  --col-left: 344px;
+  --col-gap: 100px;
+
+  /* motion */
+  --ease-soft: cubic-bezier(0.44, 0, 0.56, 1);     /* reference appear ease */
+  --ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1);   /* stand-in for the damping-60 spring */
+  --t-fast: 0.2s;
+  --t-hover: 0.25s;
+}
+
+/* Breakpoints (same ranges as the reference):
+   phone < 810px | tablet 810-1079px | desktop small 1080-1439px | desktop >= 1440px */
