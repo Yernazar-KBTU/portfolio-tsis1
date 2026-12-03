@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { getDict, locales, localePath, type Locale } from '../../i18n';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const t = getDict(locale);
+const p = t.privacy;
+---
+
+<Base locale={locale} title={t.meta.privacyTitle} description={t.meta.privacyDescription} page="privacy/">
+  <main id="main" class="doc" tabindex="-1" data-load>
+    <SectionHeading level={1} line1={p.titleLine1} line2={p.titleLine2} />
+    <p class="doc__updated">{p.updated}</p>
+    {
+      p.sections.map((s) => (
+        <section class="doc__section">
+          <h2>{s.heading}</h2>
+          <p>{s.text}</p>
+        </section>
+      ))
+    }
+    <a class="doc__back" href={localePath(locale)}>← {p.back}</a>
+  </main>
+</Base>
+
+<style>
+  .doc {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-6);
+    max-width: 760px;
+    margin: 0 auto;
+    padding: var(--page-top) var(--gutter) 0;
+  }
+  .doc:focus {
+    outline: none;
+  }
+  .doc__updated {
+    color: var(--c-muted);
+  }
+  .doc__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+    padding: var(--s-6) 0 0;
+    border-top: 1px solid var(--c-line);
+  }
+  .doc__section h2 {
+    font-size: var(--fs-title);
+    font-weight: 600;
+  }
+  .doc__section p {
+    color: var(--c-muted);
+    line-height: 1.55;
+  }
+  .doc__back {
+    align-self: flex-start;
+    margin-top: var(--s-6);
+    color: var(--c-accent);
+    font-weight: 600;
+  }
+</style>

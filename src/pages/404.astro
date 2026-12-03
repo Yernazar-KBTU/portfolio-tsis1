@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { defaultLocale, getDict, localePath } from '../i18n';
+
+// Static 404 page (served by .htaccess ErrorDocument). Uses the default language.
+const locale = defaultLocale;
+const t = getDict(locale);
+---
+
+<Base locale={locale} title={t.meta.notFoundTitle} description={t.meta.notFoundDescription} page="" noindex>
+  <main id="main" class="nf" tabindex="-1" data-load>
+    <p class="nf__code" aria-hidden="true">{t.notFound.code}</p>
+    <SectionHeading level={1} line1={t.notFound.titleLine1} line2={t.notFound.titleLine2} />
+    <p class="nf__text">{t.notFound.text}</p>
+    <a class="nf__back" href={localePath(locale)}>{t.notFound.back}</a>
+  </main>
+</Base>
+
+<style>
+  .nf {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--s-6);
+    min-height: 70vh;
+    padding: var(--page-top) var(--gutter) 0;
+    text-align: center;
+  }
+  .nf:focus {
+    outline: none;
+  }
+  .nf__code {
+    font-size: var(--fs-small);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--c-accent);
+  }
+  .nf__text {
+    color: var(--c-muted);
+  }
+  .nf__back {
+    padding: 12px 20px;
+    border-radius: var(--r-sm);
+    background: var(--c-accent);
+    color: var(--c-ink);
+    font-weight: 600;
+    transition: background-color var(--t-hover) var(--ease-spring);
+  }
+  .nf__back:hover {
+    background: var(--c-accent-hover);
+  }
+</style>
