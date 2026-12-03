@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+public/fonts/
+test-results/
+playwright-report/
+tests/results/screens/
+.DS_Store
