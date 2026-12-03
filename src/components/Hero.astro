@@ -221,11 +221,15 @@ const cards = [
       font-size: var(--fs-small);
     }
     .hero__cards {
-      grid-template-columns: 1fr;
       gap: var(--s-5);
     }
     .fcard {
       min-height: 212px;
+    }
+  }
+  @media (max-width: 559.98px) {
+    .hero__cards {
+      grid-template-columns: 1fr;
     }
   }
 </style>
