@@ -1,0 +1,169 @@
+---
+// Contact: links from src/config/site.ts (entries without a URL are not rendered).
+// The mailto form is rendered only when an e-mail is configured (decisions D3).
+import SectionHeading from './SectionHeading.astro';
+import Row from './Row.astro';
+import Icon from './Icon.astro';
+import { activeSocials, email, hasEmail } from '../config/site';
+import { getDict, localePath, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getDict(locale);
+const f = t.form;
+const formMessages = JSON.stringify({ ...f.errors, subject: f.subject });
+---
+
+<section class="section" id="contact" aria-labelledby="contact-title" data-reveal>
+  <SectionHeading id="contact-title" line1={t.contact.titleLine1} line2={t.contact.titleLine2} />
+  <p class="section__intro">{t.contact.intro}</p>
+
+  <ul class="links">
+    {
+      activeSocials.map((s) => (
+        <li>
+          <Row href={s.url} external newTabText={t.a11y.newTab}>
+            <span slot="media" class="links__icon" aria-hidden="true">
+              <Icon name={s.id} size={26} />
+            </span>
+            <span class="row-title">{t.contact.linkLabels[s.id]}</span>
+            <span class="row-sub">{s.handle}</span>
+          </Row>
+        </li>
+      ))
+    }
+  </ul>
+
+  {
+    hasEmail && (
+      <form class="form" data-contact-form data-u={email.user} data-d={email.domain} data-messages={formMessages} novalidate>
+        <h3 class="row-title">{f.title}</h3>
+        <div class="form__row">
+          <div class="field">
+            <label for="cf-name">{f.nameLabel}</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" placeholder={f.namePlaceholder} required aria-describedby="cf-name-err" />
+            <p class="field__error" id="cf-name-err" aria-live="polite" />
+          </div>
+          <div class="field">
+            <label for="cf-email">{f.emailLabel}</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" placeholder={f.emailPlaceholder} required aria-describedby="cf-email-err" />
+            <p class="field__error" id="cf-email-err" aria-live="polite" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="cf-message">{f.messageLabel}</label>
+          <textarea id="cf-message" name="message" rows="4" placeholder={f.messagePlaceholder} required aria-describedby="cf-message-err" />
+          <p class="field__error" id="cf-message-err" aria-live="polite" />
+        </div>
+        <button class="form__submit" type="submit">{f.submit}</button>
+        <p class="form__hint">{f.hint}</p>
+      </form>
+    )
+  }
+
+  <p class="privacy-note">
+    {t.contact.privacyNote}
+    <a href={localePath(locale, 'privacy/')}>{t.contact.privacyLink}</a>
+  </p>
+</section>
+
+<script src="../scripts/contact.ts"></script>
+
+<style>
+  .links {
+    display: flex;
+    flex-direction: column;
+  }
+  .links__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 60px;
+    height: 60px;
+    border-radius: var(--r-sm);
+    background: #fff;
+    color: var(--c-ink);
+  }
+  .links :global(.row) {
+    align-items: center;
+  }
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+    margin-top: var(--s-6);
+  }
+  .form__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-4);
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .field label {
+    font-size: var(--fs-tiny);
+    font-weight: 500;
+    color: var(--c-muted);
+  }
+  .field input,
+  .field textarea {
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: var(--r-sm);
+    background: rgb(255 255 255 / 0.1);
+    font-size: var(--fs-small);
+    color: #fff;
+  }
+  .field ::placeholder {
+    color: rgb(255 255 255 / 0.5);
+  }
+  .field [aria-invalid='true'] {
+    box-shadow: inset 0 0 0 1px var(--c-accent);
+  }
+  .field__error {
+    min-height: 1em;
+    font-size: var(--fs-tiny);
+    color: var(--c-accent);
+  }
+  .form__submit {
+    height: 44px;
+    border: 0;
+    border-radius: var(--r-sm);
+    background: var(--c-accent);
+    color: var(--c-ink);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--t-hover) var(--ease-spring);
+  }
+  .form__submit:hover {
+    background: var(--c-accent-hover);
+  }
+  .form__hint {
+    font-size: var(--fs-tiny);
+    color: var(--c-muted);
+  }
+  .privacy-note {
+    margin-top: var(--s-4);
+    padding: 0 var(--s-4);
+    color: var(--c-muted);
+  }
+  .privacy-note a {
+    color: var(--c-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 809.98px) {
+    .form__row {
+      grid-template-columns: 1fr;
+    }
+    .privacy-note {
+      padding: 0 var(--s-2);
+    }
+  }
+</style>
