@@ -1,0 +1,48 @@
+---
+// Two-tone section heading: first line white, second line "ghost" grey (one heading for
+// screen readers). Same pattern as every reference section title, own markup.
+interface Props {
+  line1: string;
+  line2: string;
+  level?: 1 | 2;
+  id?: string;
+  class?: string;
+}
+const { line1, line2, level = 2, id, class: className } = Astro.props;
+const Tag = level === 1 ? 'h1' : 'h2';
+---
+
+<Tag class:list={['heading', `heading--${level}`, className]} id={id}>
+  <slot name="before" />
+  <span class="heading__line">{line1}</span>
+  <span class="heading__line heading__line--ghost">{line2}</span>
+</Tag>
+
+<style>
+  .heading {
+    display: flex;
+    flex-direction: column;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.005em;
+    overflow-wrap: anywhere;
+    hyphens: manual;
+  }
+  .heading--1 {
+    font-size: var(--fs-h1);
+    line-height: 1;
+  }
+  .heading--2 {
+    font-size: var(--fs-h2);
+    line-height: 1;
+  }
+  .heading__line--ghost {
+    color: var(--c-ghost);
+  }
+  @media (max-width: 1079.98px) {
+    .heading {
+      text-align: center;
+      align-items: center;
+    }
+  }
+</style>

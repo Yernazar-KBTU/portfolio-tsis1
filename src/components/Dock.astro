@@ -1,0 +1,156 @@
+---
+// Floating icon dock = the site navigation on every width (decisions D5, D6).
+// Hover/focus shows a label under the icon; the section in view is marked by motion.ts.
+import Icon from './Icon.astro';
+import LangSwitch from './LangSwitch.astro';
+import { getDict, localePath, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  /** true on the one-page home (links are in-page anchors) */
+  onHome?: boolean;
+  /** page path without the locale, for the language switcher (e.g. '' or 'privacy/') */
+  page?: string;
+}
+const { locale, onHome = false, page = '' } = Astro.props;
+const t = getDict(locale);
+const base = onHome ? '' : localePath(locale);
+
+const items = [
+  { id: 'top', icon: 'house', label: t.nav.home },
+  { id: 'teaching', icon: 'graduation-cap', label: t.nav.teaching },
+  { id: 'projects', icon: 'folder-git-2', label: t.nav.projects },
+  { id: 'education', icon: 'book-open', label: t.nav.education },
+  { id: 'skills', icon: 'code-xml', label: t.nav.skills },
+  { id: 'contact', icon: 'send', label: t.nav.contact }
+];
+---
+
+<header class="dock-wrap">
+  <nav class="dock" aria-label={t.a11y.navLabel} data-load>
+    <ul class="dock__list">
+      {
+        items.map((item) => (
+          <li>
+            <a class="dock__link" href={`${base}#${item.id}`} data-dock-target={item.id} aria-label={item.label}>
+              <Icon name={item.icon} size={20} />
+              <span class="dock__tip" aria-hidden="true">
+                {item.label}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <span class="dock__sep" aria-hidden="true"></span>
+    <LangSwitch locale={locale} page={page} />
+  </nav>
+</header>
+
+<style>
+  .dock-wrap {
+    position: fixed;
+    inset: 30px 0 auto;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .dock {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 48px;
+    padding: 0 14px;
+    border-radius: var(--r-lg);
+    background: rgb(30 28 27 / 0.72);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+  }
+  .dock__list {
+    display: flex;
+    gap: 8px;
+  }
+  .dock__link {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--r-xs);
+    color: rgb(255 255 255 / 0.82);
+    transition:
+      background-color var(--t-fast) var(--ease-spring),
+      color var(--t-fast) var(--ease-spring);
+  }
+  .dock__link:hover,
+  .dock__link:focus-visible {
+    color: #fff;
+    background: var(--c-surface-2);
+  }
+  .dock__link.is-active {
+    color: var(--c-accent);
+  }
+  .dock__link.is-active::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    border-radius: 50%;
+    background: var(--c-accent);
+  }
+  .dock__tip {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    padding: 4px 8px;
+    border-radius: var(--r-xs);
+    background: rgb(40 37 36 / 0.95);
+    font-size: var(--fs-tiny);
+    line-height: 1;
+    color: #fff;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate(-50%, -4px);
+    pointer-events: none;
+    transition:
+      opacity var(--t-fast) var(--ease-spring),
+      transform var(--t-fast) var(--ease-spring);
+  }
+  .dock__link:hover .dock__tip,
+  .dock__link:focus-visible .dock__tip {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  .dock__sep {
+    width: 1px;
+    height: 20px;
+    background: var(--c-line);
+  }
+  @media (max-width: 809.98px) {
+    .dock-wrap {
+      top: 16px;
+    }
+    .dock {
+      gap: 6px;
+      padding: 0 8px;
+    }
+    .dock__list {
+      gap: 2px;
+    }
+    .dock__link {
+      width: 40px;
+      height: 40px;
+    }
+  }
+  @media (max-width: 359.98px) {
+    .dock__link {
+      width: 36px;
+    }
+  }
+</style>

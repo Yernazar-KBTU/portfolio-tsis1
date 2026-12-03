@@ -1,0 +1,63 @@
+---
+// Renders only the enabled locales (src/i18n/config.ts). With one locale it shows "EN" as the
+// current language and no links (no dead KZ/RU entries).
+import { getDict, locales, localeMeta, localePath, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  page?: string;
+}
+const { locale, page = '' } = Astro.props;
+const t = getDict(locale);
+---
+
+<ul class="lang" aria-label={t.a11y.languageLabel} data-lang-switch>
+  {
+    locales.map((code) => {
+      const meta = localeMeta[code];
+      return (
+        <li>
+          {code === locale ? (
+            <span class="lang__item is-current" lang={meta.htmlLang} aria-current="true" title={`${t.lang.current}: ${meta.name}`}>
+              <span aria-hidden="true">{meta.label}</span>
+              <span class="sr-only">{`${t.lang.current}: ${meta.name}`}</span>
+            </span>
+          ) : (
+            <a class="lang__item" href={localePath(code, page)} hreflang={meta.htmlLang} lang={meta.htmlLang}>
+              <span aria-hidden="true">{meta.label}</span>
+              <span class="sr-only">{meta.name}</span>
+            </a>
+          )}
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .lang {
+    display: flex;
+    gap: 4px;
+  }
+  .lang__item {
+    display: grid;
+    place-items: center;
+    min-width: 36px;
+    height: 32px;
+    padding: 0 6px;
+    border-radius: var(--r-xs);
+    font-size: var(--fs-tiny);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--c-muted);
+    transition: background-color var(--t-fast) var(--ease-spring);
+  }
+  a.lang__item:hover {
+    background: var(--c-surface-2);
+    color: #fff;
+  }
+  .lang__item.is-current {
+    color: var(--c-ink);
+    background: var(--c-accent);
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+import { getDict, localePath, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getDict(locale);
+---
+
+<footer class="footer">
+  <p>
+    <span>{t.footer.copyright}</span>
+    <span aria-hidden="true"> | </span>
+    <a href={localePath(locale, 'privacy/')}>{t.footer.privacy}</a>
+  </p>
+  <p class="footer__credit">{t.footer.credit}</p>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 120px var(--gutter) 60px;
+    text-align: center;
+    color: var(--c-muted);
+  }
+  .footer a {
+    color: var(--c-accent);
+  }
+  .footer a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .footer__credit {
+    font-size: var(--fs-tiny);
+  }
+</style>

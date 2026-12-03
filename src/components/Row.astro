@@ -1,0 +1,85 @@
+---
+// List row (projects, teaching, education, notes). If `href` is set the whole row is one
+// link with the up-right arrow, like the reference rows; otherwise it is a static block.
+import Icon from './Icon.astro';
+
+interface Props {
+  href?: string;
+  external?: boolean;
+  newTabText?: string;
+  linkLabel?: string;
+  class?: string;
+}
+const { href, external = false, newTabText = '', linkLabel, class: className } = Astro.props;
+const Tag = href ? 'a' : 'div';
+const linkAttrs = href
+  ? { href, ...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {}) }
+  : {};
+---
+
+<Tag class:list={['row', href && 'row--link', className]} {...linkAttrs}>
+  <slot name="media" />
+  <div class="row__body">
+    <slot />
+  </div>
+  {
+    href && (
+      <span class="row__arrow" aria-hidden="true">
+        <Icon name="arrow-up-right" size={18} />
+      </span>
+    )
+  }
+  {href && linkLabel && <span class="sr-only">{linkLabel}</span>}
+  {href && external && <span class="sr-only">{newTabText}</span>}
+</Tag>
+
+<style>
+  .row {
+    position: relative;
+    display: flex;
+    gap: var(--s-4);
+    align-items: flex-start;
+    padding: var(--s-6) var(--s-4);
+    border-radius: var(--r-lg);
+    background-color: transparent;
+    transition: background-color var(--t-hover) var(--ease-spring);
+  }
+  .row__body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    padding-right: 28px;
+  }
+  .row__arrow {
+    position: absolute;
+    top: 26px;
+    right: 16px;
+    color: var(--c-accent);
+    transition: transform var(--t-hover) var(--ease-spring);
+  }
+  .row--link:hover,
+  .row--link:focus-visible {
+    background-color: var(--c-surface);
+  }
+  .row--link:hover .row__arrow,
+  .row--link:focus-visible .row__arrow {
+    transform: translate(3px, -3px);
+  }
+  @media (max-width: 809.98px) {
+    .row {
+      padding: var(--s-5) var(--s-2);
+    }
+    .row__arrow {
+      right: 8px;
+      top: 22px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .row--link:hover .row__arrow,
+    .row--link:focus-visible .row__arrow {
+      transform: none;
+    }
+  }
+</style>

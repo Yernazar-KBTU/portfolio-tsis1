@@ -1,0 +1,51 @@
+---
+// Inline SVG icons, resolved at build time (no icon font, no extra request).
+// UI icons: Lucide (ISC). Brand marks: Simple Icons (CC0). LinkedIn: own "in" glyph
+// (Simple Icons removed it), drawn here.
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+import { siGithub, siTelegram, siInstagram } from 'simple-icons';
+
+interface Props {
+  name: string;
+  size?: number;
+  class?: string;
+}
+const { name, size = 20, class: className } = Astro.props;
+
+const brands: Record<string, string> = {
+  github: siGithub.path,
+  telegram: siTelegram.path,
+  instagram: siInstagram.path
+};
+
+let body = '';
+let filled = false;
+if (brands[name]) {
+  body = `<path d="${brands[name]}"/>`;
+  filled = true;
+} else if (name === 'linkedin') {
+  body =
+    '<rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7M7 7v.01M11 17v-7M11 13.5c0-2 1.2-3.5 3-3.5s3 1.2 3 3.2V17" />';
+} else {
+  const require = createRequire(import.meta.url);
+  const file = require.resolve(`lucide-static/icons/${name}.svg`);
+  const svg = fs.readFileSync(file, 'utf8');
+  body = svg.slice(svg.indexOf('>', svg.indexOf('<svg')) + 1, svg.lastIndexOf('</svg>')).trim();
+}
+---
+
+<svg
+  class={className}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  aria-hidden="true"
+  focusable="false"
+  fill={filled ? 'currentColor' : 'none'}
+  stroke={filled ? 'none' : 'currentColor'}
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  set:html={body}
+/>
