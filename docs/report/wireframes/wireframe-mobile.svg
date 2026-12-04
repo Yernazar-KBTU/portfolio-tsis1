@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="760" viewBox="0 0 300 760" font-family="Poppins, Arial, sans-serif" font-size="12">
+  <title>Low-fidelity wireframe, phone 390 px (scaled)</title>
+  <rect width="300" height="760" fill="#ffffff"/>
+  <g fill="none" stroke="#5e5757" stroke-width="1.5">
+    <rect x="10" y="10" width="280" height="740" rx="24"/>
+    <rect x="24" y="26" width="252" height="36" rx="18" stroke="#1f8a91"/>
+    <rect x="24" y="76" width="252" height="200" rx="12"/>
+    <rect x="44" y="92" width="212" height="90" rx="8" stroke-dasharray="4 4"/>
+    <rect x="24" y="290" width="252" height="120" rx="8"/>
+    <rect x="24" y="424" width="252" height="70" rx="8"/>
+    <rect x="24" y="508" width="252" height="110" rx="8"/>
+    <rect x="34" y="540" width="232" height="60" rx="6" stroke-dasharray="4 4"/>
+    <rect x="24" y="632" width="252" height="104" rx="8"/>
+  </g>
+  <g fill="#151312">
+    <text x="36" y="49">○○○○○○</text>
+    <text x="190" y="49">EN RU KZ</text>
+    <text x="150" y="141" text-anchor="middle">photo</text>
+    <text x="44" y="206" font-weight="600">Yernazar Altynbekov</text>
+    <text x="44" y="226">aka Kirishima</text>
+    <text x="44" y="246">bio · social icons</text>
+    <text x="40" y="320" font-size="20" font-weight="700">SLEEP?</text>
+    <text x="40" y="346" font-size="16" font-weight="700" fill="#998f8f">NOT FOUND (404)</text>
+    <text x="40" y="370">lead · stats 24 / 0 / 3</text>
+    <text x="40" y="392">feature cards stacked</text>
+    <text x="40" y="452" font-weight="600">#teaching</text>
+    <text x="40" y="472">proof block</text>
+    <text x="40" y="530" font-weight="600">#projects</text>
+    <text x="150" y="574" text-anchor="middle">inline thumbnail per row</text>
+    <text x="40" y="660" font-weight="600">… one column …</text>
+    <text x="40" y="682">about, education, subjects,</text>
+    <text x="40" y="702">what I use, beyond,</text>
+    <text x="40" y="722">milestones, contact, footer</text>
+  </g>
+</svg>

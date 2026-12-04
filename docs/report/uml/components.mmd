@@ -1,0 +1,74 @@
+%% Component / class diagram of the Astro site - TSIS #01 T3 (design).
+%% Relates to NFR-06 (maintainability), FR-02. Names are the real files in src/.
+classDiagram
+  direction TB
+
+  class HomePage["pages/[lang]/index.astro"] {
+    +getStaticPaths() en, ru, kk
+  }
+  class PrivacyPage["pages/[lang]/privacy.astro"]
+  class LocalNotFound["pages/[lang]/404.astro"]
+  class RootRedirect["pages/index.astro"] {
+    meta refresh to /en/
+  }
+  class RootNotFound["pages/404.astro"]
+
+  class Base["layouts/Base.astro"] {
+    +locale: Locale
+    +title, description, page
+    html lang, meta, hreflang, skip link
+  }
+  class Dock["Dock.astro"]
+  class LangSwitch["LangSwitch.astro"]
+  class Footer["Footer.astro"]
+  class ProfileCard["ProfileCard.astro"]
+  class Sections["Hero, Teaching, Projects, About, Education, Subjects, Skills, Beyond, Milestones, Contact"]
+  class Shared["Row, SectionHeading, Icon, NotFound"]
+
+  class I18n["i18n/index.ts"] {
+    +getDict(locale) Dict
+    +localePath(locale, page) string
+  }
+  class LocaleConfig["i18n/config.ts"] {
+    +locales = en, ru, kk
+    +defaultLocale = en
+    +localeMeta
+  }
+  class Dict["en.ts / ru.ts / kk.ts"] {
+    all visible text, alt texts, meta, messages
+  }
+  class SiteConfig["config/site.ts"] {
+    +siteUrl
+    +socials[]
+    +email user + domain
+    +contactForm.accessKey
+    +projectLinks, projectPreviews
+  }
+  class Scripts["scripts/*.ts"] {
+    motion (GSAP)
+    smooth-scroll (Lenis)
+    projects-preview
+    kbtu-theme
+    contact
+  }
+  class Styles["styles/tokens.css + global.css + fonts.css"]
+
+  HomePage --> Base : wraps
+  PrivacyPage --> Base : wraps
+  LocalNotFound --> Base : wraps
+  HomePage *-- ProfileCard
+  HomePage *-- Sections
+  Base *-- Dock
+  Base *-- Footer
+  Dock *-- LangSwitch
+  Sections ..> Shared : uses
+  LocalNotFound ..> Shared : uses
+  RootNotFound ..> Shared : uses
+  Base ..> I18n : reads text
+  Sections ..> I18n : reads text
+  LangSwitch ..> LocaleConfig : lists locales
+  I18n --> Dict : 1..3 dictionaries
+  I18n --> LocaleConfig
+  Sections ..> SiteConfig : links, e-mail, images
+  Base ..> Scripts : bundles
+  Base ..> Styles : imports

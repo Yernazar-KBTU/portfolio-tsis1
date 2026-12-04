@@ -1,0 +1,30 @@
+%% Sitemap - TSIS #01 T3 (design). Relates to FR-01, FR-02, FR-09, FR-10, FR-11.
+%% Source of truth: src/pages/ (Astro routes) and the section IDs in src/pages/[lang]/index.astro.
+flowchart TD
+  root["/ (meta refresh + link)"] -->|redirects to| en["/en/ home"]
+  root -.-> ru["/ru/ home"]
+  root -.-> kk["/kk/ home"]
+
+  subgraph home["One-page home, same sections in every language"]
+    direction LR
+    s1["#35;top hero"] --> s2["#35;teaching"] --> s3["#35;projects"] --> s4["#35;about"] --> s5["#35;education"]
+    s5 --> s6["#35;subjects"] --> s7["#35;skills (What I Use)"] --> s8["#35;beyond"] --> s9["#35;milestones"] --> s10["#35;contact"]
+  end
+
+  en --> home
+  ru --> home
+  kk --> home
+  en --> enp["/en/privacy/"]
+  ru --> rup["/ru/privacy/"]
+  kk --> kkp["/kk/privacy/"]
+  en -.-> e404["/en/404/"]
+  ru -.-> r404["/ru/404/"]
+  kk -.-> k404["/kk/404/"]
+  any["any unknown URL"] -->|ErrorDocument 404| n404["/404.html"]
+
+  classDef page fill:#E1EEED,stroke:#1F8A91,color:#151312
+  classDef sec fill:#FFFFFF,stroke:#998F8F,color:#151312
+  classDef err fill:#E9DCC0,stroke:#8A5F0E,color:#151312
+  class root,en,ru,kk,enp,rup,kkp page
+  class s1,s2,s3,s4,s5,s6,s7,s8,s9,s10 sec
+  class e404,r404,k404,n404,any err

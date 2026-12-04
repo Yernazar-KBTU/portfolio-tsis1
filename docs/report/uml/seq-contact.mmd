@@ -1,0 +1,23 @@
+%% Sequence diagram: the contact flow (protected e-mail) - TSIS #01 T3 (design).
+%% Relates to FR-08, NFR-04 (privacy), US-05, AC-09, AC-10. Code: src/components/Contact.astro, src/scripts/contact.ts, src/config/site.ts.
+sequenceDiagram
+  autonumber
+  actor V as Visitor
+  participant C as Contact section
+  participant JS as contact.ts
+  participant M as Mail app / clipboard
+
+  Note over C: Build: site.ts holds the e-mail as user + domain, the HTML never contains the whole address.
+  alt JavaScript off
+    C-->>V: shows "y_altynbekov [at] kbtu.kz" as text, links to LinkedIn, GitHub, Instagram
+  else JavaScript on
+    JS->>C: joins user + "@" + domain into the visible text
+    V->>C: hovers, focuses or taps the e-mail row
+    JS->>C: sets href = mailto: address (first interaction only)
+    V->>C: clicks the row
+    C->>M: opens the visitor's mail app
+    V->>C: or clicks "Copy"
+    JS->>M: navigator.clipboard.writeText(address)
+    JS-->>V: "Copied" in an aria-live region for 2 s
+  end
+  Note over C,JS: A Web3Forms form is rendered only when contactForm.accessKey is set (empty now, decision D13).

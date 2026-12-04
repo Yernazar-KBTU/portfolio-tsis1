@@ -1,0 +1,13 @@
+%% Deployment and release flow - TSIS #01 T3 / T8. Relates to NFR-05 (security), NFR-07 (backup), FR-12.
+flowchart LR
+  dev["Student's Mac<br/>src/ + tests/"] -->|npm run build| dist["dist/<br/>HTML, CSS, JS, fonts, .htaccess"]
+  dev -->|npm test: Playwright + axe| report["tests/results/"]
+  dev -->|git push + tag v1.0-submission| gh["GitHub<br/>Yernazar-KBTU/portfolio-tsis1"]
+  dist -->|ZIP or FTP mirror| htdocs["InfinityFree htdocs/"]
+  htdocs -->|Apache + .htaccess<br/>HTTPS, HSTS, CSP, 404| visitor["Visitor's browser<br/>https://yernazar.freedev.app"]
+  visitor -.->|npm run test:live| dev
+
+  classDef local fill:#E1EEED,stroke:#1F8A91,color:#151312
+  classDef ext fill:#E9DCC0,stroke:#8A5F0E,color:#151312
+  class dev,dist,report local
+  class gh,htdocs,visitor ext
