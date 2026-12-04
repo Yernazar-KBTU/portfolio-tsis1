@@ -57,10 +57,11 @@ Every AC from `requirements.md` appears in this table.
 
 ## 3. Other quality evidence
 
-- **Lighthouse** 13.7.0 (headless Chrome, local preview, `/en/`, 2026-12-05 before this release): Performance
-  100, Accessibility 100, Best Practices 100, SEO 92 on mobile and desktop. The SEO deduction was the relative
-  `hreflang` URLs; fixed in this release by setting `siteUrl` (commit `ec1d25f`), checked by AC-05. Lighthouse
-  was not rerun after the fix (see `tests/results/lighthouse/`).
+- **Lighthouse** 13.7.0 (headless Chrome 158, local preview of the release build, `/en/`, 2026-12-05):
+  **Performance 100, Accessibility 100, Best Practices 100, SEO 100** on mobile and on desktop
+  (`tests/results/lighthouse/release_{mobile,desktop}.report.html`). Before this release SEO was 92 because of
+  relative `hreflang` URLs; fixed by setting `siteUrl` (commit `ec1d25f`), checked by AC-05. Not yet measured on
+  the live host (PageSpeed Insights after the upload).
 - **Security review** (slide 29): HTTPS + HSTS (T17); input validation in the form (T15/T21); secrets: none in the
   repository - full-history scan before publication (`security-scan.md`); no
   authentication (D2); graceful failure: no-JS and reduced-motion paths (T11/T13), form error fallback (T21),
