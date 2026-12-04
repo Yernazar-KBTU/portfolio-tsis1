@@ -190,3 +190,39 @@ recorded here as the brief requires.
   hit-tests it with `elementFromPoint`: row -> open/switch, between rows -> keep, outside -> close
   (unless a row has keyboard focus). It uses the same `show()`/`hide()` as the pointer listeners,
   which stay for the fastest response. The site uses native scrolling (no Lenis/ScrollSmoother).
+
+## D14 - Smooth scrolling and section jumps with Lenis
+
+(D13 is left free for the contacts/CMS task in `../prompts/04-contacts-form-cms.md`, not run yet.)
+
+- Context: dock icons and hero cards are in-page anchors; the browser jumped to the section at
+  once ("teleport"). The student wants the glide of dennissnellenberg.com. The brief (CLAUDE.md §4)
+  allows Lenis "only if the reference clearly uses smooth scrolling"; it is added now because the
+  student asked for it explicitly (prompt 06).
+- Options:
+  (a) CSS `scroll-behavior: smooth`: zero JS, but the browser picks duration and easing (short, not
+  expo-like), it does not smooth wheel scrolling, gives no "scroll finished" moment for moving focus,
+  and Chrome also animates the jump when a page is opened with `#hash`;
+  (b) GSAP ScrollToPlugin: already have GSAP, good control of section jumps, but wheel scrolling
+  stays native, so jumps and wheel feel different;
+  (c) Lenis: smooths wheel scrolling and programmatic jumps with one easing, works on the real
+  window scroll (scroll events, `position: sticky`, ScrollTrigger and the projects hit-test keep
+  working), small (MIT, no dependencies).
+- Choice: **(c) Lenis 1.3.27** (pinned exact; 1.3.28-1.3.30 were less than two weeks old),
+  bundled by Vite (no CDN, CSP unchanged). `src/scripts/smooth-scroll.ts`: `duration 1.1`,
+  expo-out easing, `smoothWheel`, touch native (`syncTouch: false`); driven by `gsap.ticker` (one
+  loop, `lagSmoothing(0)`) and `lenis.on('scroll', ScrollTrigger.update)`. Started inside
+  `gsap.matchMedia('(prefers-reduced-motion: no-preference)')`, destroyed when that stops matching.
+  One click handler for links to `main section[id]` on the same page: `history.pushState`, then
+  `lenis.scrollTo(section, { duration: 1.2 })`, then the section heading gets `tabindex="-1"` and
+  `focus({ preventScroll: true })`. Reduced motion: no Lenis, `scrollIntoView` (instant), same
+  history and focus. The dock dot still follows the existing ScrollTrigger observer.
+  Offset: one source of truth, `html { scroll-padding-top: 96px }`. Lenis 1.3.27 already subtracts
+  the root's `scroll-padding-top` for element targets, so no `offset: -96` is passed (that would
+  land 192 px down, the double-offset bug fixed in exchange 08).
+  No-JS fallback: `scroll-behavior: smooth` on `html:not(.js)` under no-preference only (with JS,
+  `html.js` is set before first paint, so opening `/en/#projects` still lands instantly).
+- Trade-offs: about 19 KB more JS (5.4 KB gzipped); wheel scrolling now has inertia, which some people dislike (it
+  is off for reduced motion, and touch is untouched); scroll position is animated by JS, so a
+  heavy main thread would make wheel scrolling stutter where native scrolling would not (TBT stays
+  under 20 ms, Lighthouse 100). Back/Forward use the browser's own scroll restoration.

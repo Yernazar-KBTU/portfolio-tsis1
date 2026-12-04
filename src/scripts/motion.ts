@@ -4,6 +4,7 @@
 // [data-load] blocks, and this script removes that class as soon as GSAP owns the elements.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import './smooth-scroll'; // Lenis + in-page section links (D14)
 
 gsap.registerPlugin(ScrollTrigger);
 (window as unknown as { __motion?: boolean }).__motion = true;

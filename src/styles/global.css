@@ -15,7 +15,15 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: 96px; /* fixed dock */
+  scroll-padding-top: 96px; /* fixed dock; also the offset of smooth section jumps (D14) */
+}
+
+/* No-JS fallback for smooth section jumps. With JS, Lenis does it (and html.js is set before the
+   first paint, so a page opened with #hash still lands instantly). */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.js) {
+    scroll-behavior: smooth;
+  }
 }
 
 body {

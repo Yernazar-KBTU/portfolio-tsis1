@@ -4,6 +4,7 @@
 |---|---|---|---|
 | Astro 7.4.14 | static site generator (build only) | MIT | https://astro.build |
 | GSAP 3.15.1 (+ ScrollTrigger) | animation, shipped in the JS bundle | GSAP "no charge" standard licence (free for all uses since 2025, incl. plugins) | https://gsap.com/licensing/ |
+| Lenis 1.3.27 (+ its `lenis.css`) | smooth scrolling, shipped in the JS/CSS bundle (D14) | MIT | https://github.com/darkroomengineering/lenis |
 | Poppins (via @fontsource/poppins 5.3.0) | Latin text, self-hosted woff2 | SIL Open Font License 1.1 | Indian Type Foundry / Google Fonts |
 | Montserrat (via @fontsource/montserrat 5.3.0) | Cyrillic text for future KZ/RU pages, self-hosted woff2 | SIL Open Font License 1.1 | Julieta Ulanovsky / Google Fonts |
 | Lucide icons (lucide-static 1.87.0) | UI icons (house, graduation-cap, folder-git-2, book-open, code-xml, send, network, arrow-right, arrow-up-right, dumbbell), path data inlined at build time | ISC | https://lucide.dev |
