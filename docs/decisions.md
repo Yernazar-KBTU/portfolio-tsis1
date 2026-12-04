@@ -172,3 +172,14 @@ recorded here as the brief requires.
     lists a live demo, but its URL is not in about_me, so it was not captured (open item).
   - Found on the way: the per-element scroll reveal used `autoAlpha` (visibility: hidden), which
     removed every link below the fold from the Tab order. It now animates opacity only.
+- **Update 2026-12-04: product screenshots, frame removed.** The student found two problems: the
+  VoroniX previews showed GitHub README pages, and every screenshot sat small inside a coloured
+  tile, like a mockup in a box. Now every image is the product itself (VoroniX public landing,
+  VoroniX.ai and VoroniX AI run locally from their repositories, Ritm and Smart Campus run
+  locally; sources in `content-sources.md`), and the preview card is 16:10
+  (`clamp(16em, 32vw, 30em)`) with the screenshot edge to edge (`object-fit: cover`, top centre),
+  `--r-lg` radius and a soft shadow; the tile colours are gone. Phone thumbnails follow the same
+  rule. Motion, keyboard anchoring and reduced motion are unchanged.
+  Trade-off: a full-bleed screenshot shows less of a page than a framed one would let you
+  scale down, so each capture is cropped to its hero or main screen. The VoroniX image depends on
+  a background photo whose licence is not stated in the VoroniX source (open item).
