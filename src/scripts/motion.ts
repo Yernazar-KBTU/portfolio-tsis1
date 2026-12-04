@@ -56,7 +56,7 @@ const OUT = 'power2.out';
 const LEAF = 'li, .heading, h3, p, form, .row, figure, dl, .group-label, .section__intro';
 function leaves(el: Element, out: Element[] = []): Element[] {
   for (const child of Array.from(el.children)) {
-    if (child.matches('.sr-only, script, style')) continue;
+    if (child.matches('.sr-only, script, style, [data-pp]')) continue; // [data-pp]: fixed hover preview
     if (child.matches(LEAF) || child.children.length === 0) out.push(child);
     else leaves(child, out);
   }

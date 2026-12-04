@@ -90,10 +90,11 @@ export const en = {
     familyLabel: 'VoroniX family',
     otherLabel: 'Other projects',
     linkLabel: 'Open on GitHub:',
+    view: 'View',
     items: [
       {
         key: 'voronix',
-        mono: 'VX',
+        shotAlt: 'Top of the VoroniX README on GitHub: the AI administrator banner with a sample booking chat',
         name: 'VoroniX',
         kind: 'AI CRM for appointment businesses',
         text: 'For salons, barbershops and clinics. Clients write in Telegram, WhatsApp or Instagram; the AI answers only from the CRM data, books the visit, sends a prepayment link and moves the deal through the funnel. Many businesses on one server, each with its own data, time zone and currency.',
@@ -101,7 +102,7 @@ export const en = {
       },
       {
         key: 'voronixAi',
-        mono: 'VX.ai',
+        shotAlt: 'VoroniX.ai README on GitHub: the list of build steps',
         name: 'VoroniX.ai',
         kind: 'Support and sales assistant',
         text: 'An assistant for the VoroniX CRM, built step by step on top of an LLM API: from a plain LLM token to an own AI agent.',
@@ -109,7 +110,7 @@ export const en = {
       },
       {
         key: 'voronixModel',
-        mono: 'VX AI',
+        shotAlt: 'VoroniX AI README on GitHub: the intents the model understands, with examples',
         name: 'VoroniX AI',
         kind: 'Own small intent model',
         text: 'Reads a client message in Russian, Kazakh or English and returns the intent (greeting, price, booking, cancel, complaint) and the language. No paid AI service.',
@@ -117,7 +118,7 @@ export const en = {
       },
       {
         key: 'ritm',
-        mono: 'Ri',
+        shotAlt: 'Ritm planner, Today screen (empty schedule)',
         name: 'Ritm',
         kind: 'Personal weekly planner',
         text: 'A black-and-white planner: classes, self-study, gym and travel in one weekly schedule. Travel time to the university is calculated, with a margin at rush hour.',
@@ -125,7 +126,7 @@ export const en = {
       },
       {
         key: 'smartCampus',
-        mono: 'SC',
+        shotAlt: 'Smart Campus Room Availability Checker: room, start and end time form with existing bookings',
         name: 'Smart Campus Room Availability Checker',
         kind: 'Course project',
         text: 'Checks if a campus room is free for a time slot. Done with a team Git workflow and code review.',

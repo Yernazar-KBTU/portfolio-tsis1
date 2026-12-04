@@ -45,11 +45,12 @@ const canonical = siteUrl ? `${siteUrl}${localePath(locale, page)}` : '';
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <!-- Motion bootstrap: hide the load blocks only when JS runs and motion is welcome;
-         un-hide after 2.5 s if the motion script never starts. -->
+    <!-- Bootstrap: mark JS as available (html.js, used by the projects hover preview), hide the
+         load blocks only when motion is welcome; un-hide after 2.5 s if the motion script never starts. -->
     <script is:inline>
       (function () {
         var d = document.documentElement;
+        d.classList.add('js');
         if (window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           d.classList.add('motion');
           setTimeout(function () {

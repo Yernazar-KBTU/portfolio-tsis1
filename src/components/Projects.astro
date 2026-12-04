@@ -1,7 +1,10 @@
 ---
+// Projects: a list of large titles. Every row also carries an inline 16:10 screenshot; on a
+// hover-capable desktop (and only with JS) those thumbnails give way to ONE floating preview per
+// section that follows the cursor (scripts/projects-preview.ts, decision D12).
 import SectionHeading from './SectionHeading.astro';
-import Row from './Row.astro';
-import { projectLinks } from '../config/site';
+import Icon from './Icon.astro';
+import { projectLinks, projectPreviews } from '../config/site';
 import { getDict, type Locale } from '../i18n';
 
 interface Props {
@@ -11,43 +14,107 @@ const t = getDict(Astro.props.locale);
 const family = t.projects.items.filter((p) => p.key.startsWith('voronix'));
 const others = t.projects.items.filter((p) => !p.key.startsWith('voronix'));
 const groups = [
-  { label: t.projects.familyLabel, items: family, family: true },
-  { label: t.projects.otherLabel, items: others, family: false }
+  { label: t.projects.familyLabel, items: family },
+  { label: t.projects.otherLabel, items: others }
 ];
+// Strip order = list order, so the preview slides down when the cursor moves down the list.
+const previewed = [...family, ...others].filter((p) => projectPreviews[p.key]);
+const previewIndex = new Map(previewed.map((p, i) => [p.key, i]));
 ---
 
 <section class="section" id="projects" aria-labelledby="projects-title" data-reveal>
   <SectionHeading id="projects-title" line1={t.projects.titleLine1} line2={t.projects.titleLine2} />
+  <div class="plist" data-plist>
+    {
+      groups.map((g) => (
+        <div class="group">
+          <h3 class="group-label">{g.label}</h3>
+          <ul class="list">
+            {g.items.map((p) => {
+              const href = projectLinks[p.key] || undefined;
+              const pv = projectPreviews[p.key];
+              const Tag = href ? 'a' : 'div';
+              const linkAttrs = href ? { href, target: '_blank', rel: 'noopener noreferrer' } : {};
+              return (
+                <li class="pitem">
+                  <Tag class="prow" {...linkAttrs} data-preview={pv ? previewIndex.get(p.key) : undefined}>
+                    {pv && (
+                      <span class={`pthumb tone--${pv.tone}`}>
+                        <picture>
+                          <source
+                            type="image/webp"
+                            srcset={`${pv.image}-600.webp 600w, ${pv.image}-960.webp 960w, ${pv.image}.webp 1200w`}
+                            sizes="(max-width: 809.98px) 92vw, 220px"
+                          />
+                          <img
+                            src={`${pv.image}-600.jpg`}
+                            srcset={`${pv.image}-600.jpg 600w, ${pv.image}-960.jpg 960w, ${pv.image}.jpg 1200w`}
+                            sizes="(max-width: 809.98px) 92vw, 220px"
+                            alt={p.shotAlt}
+                            width="600"
+                            height="375"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </picture>
+                      </span>
+                    )}
+                    <div class="prow__main">
+                      <h4 class="row-title">{p.name}</h4>
+                      <p class="row-text">{p.text}</p>
+                    </div>
+                    <div class="prow__meta">
+                      <p class="row-sub">{p.kind}</p>
+                      <ul class="chips">
+                        {p.stack.split(', ').map((s) => (
+                          <li class="chip">{s}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    {href && (
+                      <span class="prow__arrow" aria-hidden="true">
+                        <Icon name="arrow-up-right" size={18} />
+                      </span>
+                    )}
+                    {href && <span class="sr-only">{`${t.projects.linkLabel} ${p.name} ${t.a11y.newTab}`}</span>}
+                  </Tag>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+
   {
-    groups.map((g) => (
-      <div class="group">
-        <h3 class="group-label">{g.label}</h3>
-        <ul class="list">
-          {g.items.map((p) => (
-            <li>
-              <Row
-                href={projectLinks[p.key] || undefined}
-                external
-                newTabText={t.a11y.newTab}
-                linkLabel={`${t.projects.linkLabel} ${p.name}`}
-              >
-                <span slot="media" class:list={['thumb', g.family && 'thumb--family']} aria-hidden="true">
-                  <span class="thumb__mono">{p.mono}</span>
-                </span>
-                <h4 class="row-title">{p.name}</h4>
-                <p class="row-sub">{p.kind}</p>
-                <p class="row-text">{p.text}</p>
-                <p class="row-meta">
-                  <span>{p.stack}</span>
-                </p>
-              </Row>
-            </li>
-          ))}
-        </ul>
+    previewed.length > 0 && (
+      <div class="pp" aria-hidden="true" data-pp>
+        <div class="pp__card">
+          <div class="pp__inner" data-pp-card>
+            <div class="pp__strip" data-pp-strip>
+              {previewed.map((p) => {
+                const pv = projectPreviews[p.key];
+                return (
+                  <div class={`pp__tile tone--${pv.tone}`} data-key={p.key}>
+                    <img data-src={`${pv.image}.webp`} alt="" width="1200" height="750" decoding="async" />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+        <div class="pp__btn">
+          <span class="pp__btn-inner" data-pp-btn>
+            {t.projects.view}
+          </span>
+        </div>
       </div>
-    ))
+    )
   }
 </section>
+
+<script src="../scripts/projects-preview.ts"></script>
 
 <style>
   .group {
@@ -59,45 +126,224 @@ const groups = [
     display: flex;
     flex-direction: column;
   }
-  .thumb {
+  .pitem {
+    border-top: 1px solid var(--c-line);
+  }
+  .pitem:last-child {
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  /* ---------- Row ---------- */
+  .prow {
+    --ease-row: cubic-bezier(0.7, 0, 0.3, 1);
     position: relative;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-areas:
+      'thumb main'
+      'thumb meta';
+    align-items: start;
+    gap: var(--s-3) var(--s-6);
+    padding: 33px var(--s-4);
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.3s var(--ease-row);
+  }
+  .prow__main,
+  .prow__meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    min-width: 0;
+    transition: transform 0.3s var(--ease-row);
+  }
+  .prow__main {
+    grid-area: main;
+    padding-right: 28px;
+  }
+  .prow__meta {
+    grid-area: meta;
+  }
+  .prow__arrow {
+    position: absolute;
+    top: 37px;
+    right: var(--s-4);
+    color: var(--c-accent);
+    transition: transform var(--t-hover) var(--ease-spring);
+  }
+  .prow:focus-visible {
+    outline-offset: -2px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    padding: 5px 12px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--c-line);
+    background: var(--c-surface);
+    font-size: var(--fs-small);
+    line-height: 1.2;
+    color: var(--c-text);
+  }
+
+  /* ---------- Inline screenshot (touch, phones, no JS) ---------- */
+  .pthumb {
+    grid-area: thumb;
+    display: block;
+    padding: 5%;
+    border-radius: var(--r-md);
     overflow: hidden;
+  }
+  .pthumb img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.25);
+  }
+  .tone--teal { background: #123f42; }
+  .tone--deep { background: #16343d; }
+  .tone--moss { background: #1c3a35; }
+  .tone--paper { background: #d8d5cf; }
+  .tone--mint { background: #cfe6dc; }
+
+  @media (max-width: 809.98px) {
+    .prow {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'thumb' 'main' 'meta';
+      padding: var(--s-6) var(--s-2);
+    }
+    .prow__arrow {
+      top: auto;
+      bottom: var(--s-6);
+      right: var(--s-2);
+    }
+  }
+
+  /* ---------- Hover-preview mode (fine pointer, >= 810 px, JS on) ---------- */
+  @media (hover: hover) and (pointer: fine) and (min-width: 810px) {
+    :global(html.js) .pthumb {
+      display: none;
+    }
+    :global(html.js) .prow {
+      grid-template-columns: minmax(0, 1fr) minmax(150px, 32%);
+      grid-template-areas: 'main meta';
+      gap: var(--s-6);
+    }
+    :global(html.js) .prow__meta {
+      align-items: flex-end;
+      padding-right: 32px;
+      text-align: right;
+    }
+    :global(html.js) .prow__main {
+      padding-right: 0;
+    }
+    :global(html.js) .chips {
+      justify-content: flex-end;
+    }
+    :global(html.js) .prow:hover {
+      opacity: 0.33;
+    }
+    :global(html.js) .prow:hover .prow__main {
+      transform: translateX(-11px);
+    }
+    :global(html.js) .prow:hover .prow__meta {
+      transform: translateX(11px);
+    }
+    .prow:hover .prow__arrow,
+    .prow:focus-visible .prow__arrow {
+      transform: translate(3px, -3px);
+    }
+  }
+
+  /* ---------- Floating preview: one card + one button per section ---------- */
+  .pp {
+    display: none;
+  }
+  :global(#projects.is-preview) .pp {
+    display: block;
+  }
+  .pp__card,
+  .pp__btn {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 40; /* under the dock (50) */
+    pointer-events: none;
+    will-change: transform;
+  }
+  .pp__btn {
+    z-index: 41;
+  }
+  .pp__inner {
+    width: clamp(10em, 27.5vw, 25em);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: var(--r-lg);
+    background: var(--c-bg);
+    box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.6), 0 0 0 1px var(--c-line);
+    transform: translate(-50%, -52%) scale(0);
+    transition: transform 0.4s cubic-bezier(0.36, 0, 0.66, 0);
+  }
+  .pp__btn-inner {
+    display: grid;
+    place-items: center;
+    width: clamp(3.75em, 5.5vw, 5em);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--c-accent-on-light); /* white 16 px text needs 4.5:1 (D9) */
+    color: #fff;
+    font-size: var(--fs-body);
+    font-weight: 500;
+    transform: translate(-50%, -60%) scale(0);
+    transition: transform 0.4s cubic-bezier(0.36, 0, 0.66, 0);
+  }
+  .pp:global(.is-open) .pp__inner {
+    transform: translate(-50%, -52%) scale(1);
+    transition-timing-function: cubic-bezier(0.34, 1, 0.64, 1);
+  }
+  .pp:global(.is-open) .pp__btn-inner {
+    transform: translate(-50%, -60%) scale(1);
+    transition-timing-function: cubic-bezier(0.34, 1, 0.64, 1);
+  }
+  .pp__strip {
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.6s cubic-bezier(0.45, 0, 0.55, 1); /* ~ power2.inOut */
+  }
+  .pp__tile {
     display: grid;
     place-items: center;
     flex: none;
-    width: 130px;
-    height: 135px;
-    border-radius: var(--r-sm);
-    background: #26221f;
-    box-shadow: inset 0 0 0 1px var(--c-line);
+    width: 100%;
+    aspect-ratio: 1;
+    padding: 11%;
   }
-  .thumb--family {
-    background:
-      radial-gradient(90% 90% at 100% 0%, color-mix(in srgb, var(--c-accent-fill) 70%, transparent), transparent 60%),
-      #1f1b19;
+  .pp__tile img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 0 12px 30px rgb(0 0 0 / 0.35);
   }
-  .thumb::after {
-    content: '';
-    position: absolute;
-    inset: auto -20% -40% auto;
-    width: 110px;
-    height: 110px;
-    border-radius: 50%;
-    border: 1px dashed rgb(255 255 255 / 0.16);
-  }
-  .thumb__mono {
-    font-size: 1.5rem;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    color: #fff;
-  }
-  @media (max-width: 809.98px) {
-    .thumb {
-      width: 90px;
-      height: 93px;
+
+  @media (prefers-reduced-motion: reduce) {
+    .prow,
+    .prow__main,
+    .prow__meta,
+    .pp__inner,
+    .pp__btn-inner,
+    .pp__strip {
+      transition: none;
     }
-    .thumb__mono {
-      font-size: 1.125rem;
+    :global(html.js) .prow:hover .prow__main,
+    :global(html.js) .prow:hover .prow__meta,
+    .prow:hover .prow__arrow,
+    .prow:focus-visible .prow__arrow {
+      transform: none;
     }
   }
 </style>
