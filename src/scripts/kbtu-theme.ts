@@ -43,7 +43,7 @@ if (education) {
   });
   ScrollTrigger.create({
     trigger: education,
-    start: 'top 60%',
+    start: 'top 45%', // same line where the dock moves to Education (motion.ts)
     endTrigger: subjects ?? education, // Subjects are KBTU subjects: same story
     end: 'bottom 40%',
     onToggle: (self) => setKbtu(self.isActive),

@@ -412,7 +412,8 @@ Date: 2026-12-04 (prompt 04). Replaces D3.
   | `--c-sand` | `#e9dcc0` | `#efe6d8` warm snow | ink 14.98:1 |
   | `--c-featured-bg` | `#4a1825` | **`#45141a`** deep bow red | muted text 4.88:1, white 15.35:1. A first try `#561a20` failed axe (muted text 4.27:1) |
 
-- Trigger (`src/scripts/kbtu-theme.ts`): one ScrollTrigger from `#education` top at 60 % of the viewport to
+- Trigger (`src/scripts/kbtu-theme.ts`): one ScrollTrigger from `#education` top at 45 % of the viewport (first 60 %; moved on 2026-12-05 after the
+  student's review "the picture changes a bit too early", now the same line where the dock switches to Education) to
   `#subjects` bottom at 40 % (Subjects are the KBTU courses, same story); `onToggle` and `onRefresh` set or
   remove the attribute from `isActive`, which ScrollTrigger recomputes from the scroll position on every update,
   so fast scrolling, Lenis dock jumps, Back/Forward and reloads mid-page end in the right state. No extra scroll
