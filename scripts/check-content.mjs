@@ -12,7 +12,9 @@ const rules = [
   ['phone number', /\+?7[\s-]?\(?7\d{2}\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}/],
   ['template claim: years of experience', /years of experience/i],
   ['template claim: clients', /(\+\s?\d+\s+clients|worldwide clients|happy clients|projects completed)/i],
-  ['GPA / grades', /\bGPA\b/i]
+  ['GPA / grades', /\bGPA\b/i],
+  // the contact e-mail is joined in the browser only (decision D13); never whole in the build
+  ['plain e-mail address', /y_altynbekov@kbtu\.kz|mailto:y_altynbekov/i]
 ];
 const files = [];
 (function walk(d) {
@@ -27,10 +29,11 @@ let problems = 0;
 for (const f of files) {
   const text = fs.readFileSync(f, 'utf8');
   // only check visible text of HTML, but whole content of other files
+  const raw = text;
   const body = f.endsWith('.html') ? text.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ') : text;
   for (const [name, re] of rules) {
     if (f.endsWith('.js') && name.startsWith('template')) continue; // library code
-    const m = body.match(re);
+    const m = (name === 'plain e-mail address' ? raw : body).match(re);
     if (m) {
       problems++;
       console.log(`✗ ${name}: ${path.relative(dist, f)} -> "${m[0]}"`);
