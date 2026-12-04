@@ -210,6 +210,16 @@ html.motion [data-load] {
   line-height: 1;
 }
 
+@media (min-width: 810px) {
+  #projects .row-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+}
+
 @media (max-width: 1079.98px) {
   .section__intro {
     margin-inline: auto;
