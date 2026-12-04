@@ -10,8 +10,8 @@ interface Props {
 const { locale } = Astro.props;
 const t = getDict(locale);
 const cards = [
-  { ...t.hero.cards[0], href: '#teaching', icon: 'graduation-cap', tone: 'orange' },
-  { ...t.hero.cards[1], href: '#projects', icon: 'network', tone: 'lime' }
+  { ...t.hero.cards[0], href: '#teaching', icon: 'graduation-cap', tone: 'teal' },
+  { ...t.hero.cards[1], href: '#projects', icon: 'network', tone: 'sand' }
 ];
 ---
 
@@ -41,7 +41,7 @@ const cards = [
     {
       cards.map((card) => (
         <a class={`fcard fcard--${card.tone}`} href={card.href}>
-          {card.tone === 'orange' ? (
+          {card.tone === 'teal' ? (
             <svg class="fcard__art" viewBox="0 0 300 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
               <circle cx="250" cy="40" r="60" />
               <circle cx="250" cy="40" r="110" />
@@ -130,11 +130,12 @@ const cards = [
     border-radius: var(--r-md);
     color: var(--c-ink);
   }
-  .fcard--orange {
-    background: var(--c-accent);
+  .fcard--teal {
+    background: var(--c-accent-fill);
+    color: #fff;
   }
-  .fcard--lime {
-    background: var(--c-lime);
+  .fcard--sand {
+    background: var(--c-sand);
   }
   .fcard__art {
     position: absolute;
@@ -145,13 +146,13 @@ const cards = [
     fill: none;
     stroke-width: 1.5;
   }
-  .fcard--orange .fcard__art {
+  .fcard--teal .fcard__art {
     stroke: rgb(255 255 255 / 0.14);
   }
-  .fcard--lime .fcard__art {
+  .fcard--sand .fcard__art {
     stroke: rgb(21 19 18 / 0.16);
   }
-  .fcard--lime .fcard__art circle {
+  .fcard--sand .fcard__art circle {
     fill: rgb(21 19 18 / 0.16);
     stroke: none;
   }
@@ -184,11 +185,12 @@ const cards = [
   .fcard:hover .fcard__btn,
   .fcard:focus-visible .fcard__btn {
     background: var(--c-ink);
-    color: var(--c-lime);
+    color: var(--c-sand);
   }
-  .fcard--orange:hover .fcard__btn,
-  .fcard--orange:focus-visible .fcard__btn {
-    color: var(--c-accent);
+  .fcard--teal:hover .fcard__btn,
+  .fcard--teal:focus-visible .fcard__btn {
+    background: #fff;
+    color: var(--c-accent-fill);
   }
 
   @media (max-width: 1079.98px) {

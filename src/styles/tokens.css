@@ -8,12 +8,14 @@
   --c-line: rgb(255 255 255 / 0.08);
   --c-text: #ffffff;
   --c-muted: #998f8f;          /* 5.89:1 on bg */
-  --c-ghost: #666468;          /* 3.16:1 on bg, large text only */
-  --c-accent: #f46c38;         /* 6.22:1 on bg */
-  --c-accent-hover: #de6231;
-  --c-accent-on-light: #b8431a;/* 5.45:1 on white, 4.82:1 on the nickname pill */
-  --c-lime: #c5ff41;
-  --c-ink: #151312;            /* text on orange / lime / white */
+  --c-ghost: #666468;          /* 3.16:1 on bg, large text only (decisions D7) */
+  --c-accent: #3fc1c9;         /* bright teal on dark bg: links, active nav, chips */
+  --c-accent-hover: #35a9b0;
+  --c-accent-fill: #1f8a91;    /* filled teal surfaces with white text */
+  --c-accent-on-light: #136e74;/* teal text on the white card */
+  --c-accent-pill: #e1eeed;    /* "aka" pill on the white card */
+  --c-sand: #e9dcc0;           /* second hero tile */
+  --c-ink: #151312;            /* text on teal / sand / white */
   --c-card: #ffffff;
   --c-card-muted: #6a6b6e;     /* 5.33:1 on white */
 

@@ -20,9 +20,9 @@ test.describe('T03 navigation', () => {
 
   test('hero cards link to their sections', async ({ page }) => {
     await page.goto(HOME);
-    await page.locator('.fcard--orange').click();
+    await page.locator('.fcard--teal').click();
     await expect(page.locator('#teaching')).toBeInViewport({ ratio: 0.1 });
-    await page.locator('.fcard--lime').click();
+    await page.locator('.fcard--sand').click();
     await expect(page.locator('#projects')).toBeInViewport({ ratio: 0.1 });
   });
 
