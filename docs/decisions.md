@@ -91,3 +91,47 @@ recorded here as the brief requires.
 - Choice: CSS/typographic tiles (monograms like "VX", "Py", "TS") in our token colours.
 - Trade-off: less photographic richness; no licensing risk, no image weight, consistent look.
   Real screenshots can replace the tiles later (one field in the content).
+
+## D9 - Teal accent palette instead of orange
+
+- Context: v1 (tag `design-01-sawad`) used the reference's orange `#F46C38` + lime `#C5FF41`. The
+  student asked for an accent of his own so the site reads less like the reference.
+- Options: (a) keep orange/lime; (b) change the whole scheme (light theme, new surfaces);
+  (c) change only the accent tokens and keep the dark surfaces, type and layout.
+- Choice: **(c)**. Tokens in `src/styles/tokens.css`: `--c-accent #3FC1C9` (links, active nav,
+  chips on the dark background), `--c-accent-fill #1F8A91` (filled teal tile, white 24 px text),
+  `--c-accent-on-light #136E74` (teal text and the MBTI badge on the white card, 5.98:1 with white),
+  `--c-accent-pill #E1EEED` (nickname pill, 5.03:1), and sand `#E9DCC0` replaces lime. Leftover
+  hard-coded orange values (current-subject chip, education "now" dot, VoroniX tile glow,
+  `/` redirect link) were moved to the tokens in review, so one file controls the accent.
+- Trade-off: white on `#1F8A91` is 4.12:1, enough only for large text, so the filled teal tile may
+  carry only the 24 px title (AA large text); smaller white text there would need the darker
+  `--c-accent-on-light`. The ghost heading line stays `#666468` (D7), not the reference's
+  20 % grey, because that fails axe.
+
+## D10 - Playful hero headline "Sleep? / Not found (404)"
+
+- Context: the first headline "Student & / Builder" was a safe draft (open_items #1). The student
+  chose a playful line on 2026-12-04.
+- Options: (a) keep the descriptive draft; (b) the student's joke headline.
+- Choice: **(b)** `hero.titleLine1 = 'Sleep?'`, `hero.titleLine2 = 'Not found (404)'` in
+  `src/i18n/en.ts`. It is a joke about the developer's lifestyle, not a factual claim, so it does
+  not conflict with the truth rule. The h1 still starts with the visually hidden name
+  (`hero.srName`), so screen readers and search engines get "Yernazar Altynbekov, Sleep? Not found
+  (404)", and the subtitle under it states the real facts.
+- Trade-off: the headline says nothing about who he is; the profile card and the lead line carry
+  that. "404" also appears in the custom 404 page, which is a fitting echo rather than a clash.
+  KZ/RU translations will need an adapted joke rather than a literal one.
+
+## D11 - MBTI shown as a text badge, not an icon
+
+- Context: the reference puts a small icon badge on the photo corner. The student asked to show
+  his personality type (ENTJ-T, from about_me §1) there. On 2026-12-03 he had decided "tone only,
+  never shown"; this run reverses that by his instruction of 2026-12-04 (about_me line 24 still
+  carries the old note: to be updated by the student).
+- Options: (a) an icon (needs a meaning nobody can decode); (b) the text "ENTJ-T" in a pill.
+- Choice: **(b)** a pill with `profile.mbti` on `--c-accent-on-light`, 12 px semibold white text
+  (5.98:1). Screen readers get the full `profile.mbtiTitle` ("Personality type (MBTI): ENTJ-T")
+  from a visually hidden span; the same text is the `title` tooltip for mouse users.
+- Trade-off: text in 12 px is small, but it is a label, not content; no icon or third-party
+  artwork to license (D8). Visitors who do not know MBTI see only a code.
