@@ -26,12 +26,13 @@ Node.js 20+ and npm. Playwright browsers for the tests: `npx playwright install 
 | `BASE_URL=https://<subdomain> npm run test:live` | run the same suite against the deployed site |
 | `npm run check:content` | scan `dist/` for placeholders, private data and fabricated-claim patterns |
 
-## Test results (local, 2026-12-04)
+## Test results (local, 2026-12-05)
 
-- Playwright: 81 tests in 18 spec files (T01-T21), 80 passed + 1 skipped by design (the phone-only test on the desktop project) - `tests/results/last_run.txt`, HTML report in
+- Playwright: 145 tests in 20 spec files (T01-T22), 144 passed + 1 skipped by design (the phone-only test on the desktop project) - `tests/results/last_run.txt`, HTML report in
   `tests/results/html/`. Note: `content`, `headers`, `contact` and `i18n` specs read `dist/`, so run `npm run build` first.
-- Lighthouse 13.7.0 (Google Chrome 158, headless): 100 / 100 / 100 / 100 on `/en/` and `/en/privacy/`, mobile and
-  desktop, and on the build with the form (2026-12-04, contact form) - `tests/results/lighthouse/summary.txt`.
+- Lighthouse 13.7.0 (Google Chrome 158, headless) on `/en/` (2026-12-05, KBTU theme): Performance 100, Accessibility 100,
+  Best Practices 100, SEO 92 (relative `hreflang` URLs, from the three languages, open item) - mobile and desktop;
+  earlier runs in `tests/results/lighthouse/summary.txt`.
 - If `npm run dev` is already running on port 4321, Playwright reuses it and the CSP test fails (the dev
   server injects inline styles). Stop it, or test the builds on other ports:
   `npx astro preview --port 4322 --ignore-lock`, `npm run build:formtest && npx astro preview --outDir dist-formtest --port 4323 --ignore-lock`,

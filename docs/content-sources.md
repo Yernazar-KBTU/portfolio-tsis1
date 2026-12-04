@@ -31,6 +31,12 @@ prep-site links, competition results, school graduation year,
 Cybersecurity course, ashborn/MyGame, master's field/year, career goal, Telegram, name and link of the English school,
 favourite films/books.
 
+## KBTU photo (`public/images/kbtu-card.{webp,jpg}`, decision D22)
+
+| File | Content | Owner / note |
+|---|---|---|
+| `kbtu-card.webp`, `kbtu-card.jpg` (480×568, from `about/photos/moments/kbtu-card.*`, cropped by the student to the card ratio) | KBTU main building at night with gold string lights on the columns, a large Christmas tree with red bows, snow; the text "KBTU university" over the sky | **The student's own photo.** The "KBTU university" lettering is the student's own story overlay; the university name is used only to identify the place (no logo, no claim of endorsement). Privacy: the people in the scene are small, distant and not identifiable, so the photo is acceptable under CLAUDE.md rule 3. Checked 2026-12-05: no EXIF/GPS/XMP in either file. Alt text: `profile.kbtuPhotoAlt` (EN/RU/KK). |
+
 ## Project screenshots (`public/images/projects/`, decision D12)
 
 Re-captured 2026-12-04 (prompt 03): **product interfaces only, no GitHub pages**. Playwright

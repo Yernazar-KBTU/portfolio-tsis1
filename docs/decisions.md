@@ -381,3 +381,51 @@ Date: 2026-12-04 (prompt 04). Replaces D3.
 - Trade-off: the deploy is manual (ZIP upload in the file manager), so the live site can lag behind `main`; the
   first push put prompts 08-13 into one large commit (34 files) instead of small Conventional Commits, and it is
   not rewritten because it is already pushed. Later commits are small again (`03f9caf`).
+
+## D22 - Contextual KBTU theme while the visitor reads Education and Subjects
+
+- Numbering: the prompt of 2026-12-05 asked for "D15"; D15-D21 were already taken by the ChatGPT/Codex work
+  (favicon ... hosting), so this decision is D22.
+- Context: the student wants the page to "enter KBTU" when the visitor reaches the Education section: the
+  profile photo becomes his own photo of the KBTU main building at night (gold string lights, a Christmas tree
+  with red bows, snow) and the accent colours follow that photo; leaving the section switches back.
+- Options: (a) restyle the whole page (background, text, card) for the section; (b) change **only the accent
+  tokens**; (c) change the photo only.
+- Choice: **(b) accents only + photo.** The dark background `#151312`, white/grey text, the white card and the
+  layout stay, so the page keeps one identity and every contrast pair that does not involve an accent is
+  untouched. `html[data-theme-accent="kbtu"]` overrides 7 tokens in `tokens.css` (`--c-accent`,
+  `--c-accent-hover`, `--c-accent-fill`, `--c-accent-on-light`, `--c-accent-pill`, `--c-sand`,
+  `--c-featured-bg`); every component already reads colours from these tokens, so the dock icon + dot, the
+  language chip, links, timeline line + dots, chips, subject tiles, the card badge, pill, icons and arcs,
+  selection and focus ring all follow. The tokens are registered with `@property { syntax: '<color>' }` and
+  `:root` has a 0.6 s transition on them, so all of them fade together (Chrome, Safari 16.4+, Firefox 128+);
+  browsers without `@property` switch instantly (the declared fallback).
+- Colours (taken from the photo, ratios computed with the WCAG formula, then checked by axe with the theme on):
+
+  | Token | Teal (default) | KBTU | Use and contrast |
+  |---|---|---|---|
+  | `--c-accent` | `#3fc1c9` | `#e8b64a` gold string light | on bg 9.90:1; ink on it 9.90:1 |
+  | `--c-accent-hover` | `#35a9b0` | `#d4a23c` | on bg 7.97:1 |
+  | `--c-accent-on-light` | `#136e74` | **`#8a5f0e`** deep gold | on white 5.64:1, on the pill 4.76:1, white text on it 5.64:1. The proposed `#9a6b12` gave 4.68:1 on white but **3.96:1 on the pill** (14 px "aka Kirishima"), so it was darkened |
+  | `--c-accent-fill` | `#1f8a91` | `#c8323a` bow red | white text 5.29:1 (kept as proposed) |
+  | `--c-accent-pill` | `#e1eeed` | `#f6ebd3` | background only |
+  | `--c-sand` | `#e9dcc0` | `#efe6d8` warm snow | ink 14.98:1 |
+  | `--c-featured-bg` | `#4a1825` | **`#45141a`** deep bow red | muted text 4.88:1, white 15.35:1. A first try `#561a20` failed axe (muted text 4.27:1) |
+
+- Trigger (`src/scripts/kbtu-theme.ts`): one ScrollTrigger from `#education` top at 60 % of the viewport to
+  `#subjects` bottom at 40 % (Subjects are the KBTU courses, same story); `onToggle` and `onRefresh` set or
+  remove the attribute from `isActive`, which ScrollTrigger recomputes from the scroll position on every update,
+  so fast scrolling, Lenis dock jumps, Back/Forward and reloads mid-page end in the right state. No extra scroll
+  listener (ScrollTrigger is already driven by Lenis). It runs outside the reduced-motion branch: reduced-motion
+  visitors get the same switch with no transitions (CSS); without JS nothing changes.
+- Photo: a second `<picture>` stacked over the profile photo in `.profile__photo` (same frame, radius,
+  `object-fit: cover`; `object-position: 50% 0%` so the lettering survives the wider phone crop). It ships with a
+  1×1 data-URI placeholder and `data-src`/`data-srcset`; a one-shot ScrollTrigger fills the real source one
+  screen before Education, so it never competes with the LCP image (Lighthouse: no request for it on load).
+  Crossfade 0.6 s with scale 1.04 → 1; the hidden photo becomes `visibility: hidden` after the fade, so screen
+  readers meet only the photo that is shown. Own alt text in EN/RU/KK; no `aria-live` (decorative change).
+- Trade-offs: (1) animating inherited custom properties on `:root` restyles the page on every frame for 0.6 s
+  (no layout; TBT stayed 0-55 ms, Lighthouse 100); (2) on phones the card is far above Education, so the photo swap
+  is seen only if the visitor scrolls back up while still inside the section (it does switch, as asked); (3) if a
+  dock jump lands before the KBTU photo has loaded (very slow network), the photo pops in when it arrives;
+  (4) the colours are "borrowed" for two sections, so the site's brand colour is no longer one single teal.
