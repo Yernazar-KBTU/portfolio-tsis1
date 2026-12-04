@@ -123,10 +123,12 @@ test.describe('localized headings and card text', () => {
     for (const width of localizedWidths) {
       test(`${locale} home and Privacy fit at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
-        await page.goto(`/${locale}/`);
+        await page.goto(`/${locale}/#skills`);
         await page.evaluate(() => document.fonts.ready);
         await checkTextBounds(page, homeCopy);
-        await checkWords(page, 'main .heading__line, .hcard__name, .stat__label, .fcard__title');
+        await checkWords(page, 'main .heading__line, .hcard__name, .stat__label, .fcard__title, #skills .languages-panel .use-title');
+        await expect(page.locator('#skills .language-tile')).toHaveCount(3);
+        await expect(page.locator('#skills .language-note')).toBeVisible();
 
         const profile = (await page.locator('.profile').boundingBox())!;
         const main = (await page.locator('main').boundingBox())!;

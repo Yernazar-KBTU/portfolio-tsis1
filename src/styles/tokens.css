@@ -25,6 +25,12 @@
   --c-use-panel: #1b1817;
   --c-use-text: #f5ece4;
   --c-use-line: rgb(245 236 228 / 0.13);
+  --c-flag-kz-blue: #56b8d8;
+  --c-flag-kz-gold: #f5cd6d;
+  --c-flag-white: #eceff4;
+  --c-flag-ru-blue: #426caf;
+  --c-flag-en-navy: #243d68;
+  --c-flag-red: #c4525d;
   --c-brand-typescript: #478cdd;
   --c-brand-javascript: #f7df1e;
   --c-brand-react: #61dafb;
