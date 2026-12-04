@@ -1,8 +1,8 @@
 // Language-independent settings. Text lives in src/i18n/<locale>.ts, never here.
 
-// Public URL of the deployed site, e.g. 'https://yernazar.freedev.app'. Empty until the
-// InfinityFree subdomain is chosen; canonical/og:url tags are only rendered when it is set.
-export const siteUrl = '';
+// Public URL of the deployed site (InfinityFree, decision D21). Used for canonical, og:url and the
+// absolute hreflang alternates; empty would render relative alternates and no canonical.
+export const siteUrl = 'https://yernazar.freedev.app';
 
 export type SocialId = 'github' | 'linkedin' | 'telegram' | 'instagram';
 
