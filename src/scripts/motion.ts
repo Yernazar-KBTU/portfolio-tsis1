@@ -5,6 +5,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './smooth-scroll'; // Lenis + in-page section links (D14)
+import './kbtu-theme'; // contextual KBTU accent theme + photo (D22)
 
 gsap.registerPlugin(ScrollTrigger);
 (window as unknown as { __motion?: boolean }).__motion = true;
