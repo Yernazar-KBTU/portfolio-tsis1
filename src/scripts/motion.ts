@@ -104,11 +104,13 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
 
   // Per-element scroll reveal: rise from +24 px when ~15 % of the element is in view.
   const items = Array.from(document.querySelectorAll('[data-reveal]')).flatMap((s) => leaves(s));
-  gsap.set(items, RISE);
+  // opacity, not autoAlpha: visibility:hidden would take every link below the fold out of the
+  // Tab order. Focusing one scrolls it into view, which fires its trigger and reveals it.
+  gsap.set(items, { y: 24, opacity: 0 });
   ScrollTrigger.batch(items, {
     start: 'top 85%',
     once: true,
-    onEnter: (batch) => gsap.to(batch, { y: 0, autoAlpha: 1, duration: 0.6, ease: OUT, stagger: 0.08 })
+    onEnter: (batch) => gsap.to(batch, { y: 0, opacity: 1, duration: 0.6, ease: OUT, stagger: 0.08 })
   });
 
   // Own detail: the education line draws with scroll.
