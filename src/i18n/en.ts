@@ -186,8 +186,9 @@ export const en = {
       { mono: 'TS', name: 'TypeScript', note: 'VoroniX, Smart Campus' },
       { mono: '</>', name: 'HTML & CSS', note: 'Base of my websites' },
       { mono: 'Re', name: 'React', note: 'Smart Campus' },
+      { mono: 'WP', name: 'WordPress', note: 'No-code / CMS' },
+      { mono: 'Wf', name: 'Webflow', note: 'No-code / CMS' },
       { mono: 'Git', name: 'Git & GitHub', note: 'All my repositories' },
-      { mono: 'Wf', name: 'WordPress & Webflow', note: 'Built websites' },
       { mono: 'AI', name: 'Own AI agents', note: 'From an LLM API key to an agent' },
       { mono: 'DL', name: 'Deep learning', note: 'Basics, still learning' },
       { mono: 'Ag', name: 'AI coding agents', note: 'Workspaces, rules, own skills' },
@@ -229,7 +230,12 @@ export const en = {
     activitiesLabel: 'Activities',
     activities: [
       { title: 'Exam-prep websites and online sessions', text: 'Websites and online preparation for other students.', meta: 'Author, tutor' },
-      { title: 'Own startups', text: 'VoroniX and other ideas I try in practice.', meta: 'Founder, developer' }
+      { title: 'Own startups', text: 'VoroniX and other ideas I try in practice.', meta: 'Founder, developer' },
+      {
+        title: 'Website for my own English-language school',
+        text: 'I worked on the website of my own English-language school, built with WordPress and Webflow.',
+        meta: 'WordPress, Webflow · 1st–2nd year at KBTU'
+      }
     ],
     plansLabel: 'Plans',
     plans: [
