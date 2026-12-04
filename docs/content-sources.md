@@ -31,18 +31,22 @@ favourite films/books.
 
 ## Project screenshots (`public/images/projects/`, decision D12)
 
-Captured 2026-12-04 with Playwright (Chromium), 1200x750, converted with sharp to WebP + JPEG
-(plus 960 and 600 px variants). No EXIF/XMP. Only projects marked `public` in about_me §5 with a
-link; the exam-prep websites are left out until their links are filled (`[FILL]`).
+Re-captured 2026-12-04 (prompt 03): **product interfaces only, no GitHub pages**. Playwright
+(Chromium), viewport 1600x1000, no login anywhere, no cookie banners present; converted with sharp
+to WebP + JPEG at 1200/960/600 px (16:10), no EXIF/XMP, every file < 150 KB. Each capture was
+checked by eye and by a text scan of the page (no e-mails, phone numbers, tokens, student IDs).
+Only projects marked `public` in about_me §5 with a link; the exam-prep websites stay out
+(`[FILL]`).
 
-| File | Project | Source (order of the brief) | Owner | Licence / note |
+| File | Project | Source used (order of the brief) | What it shows | Owner / licence / note |
 |---|---|---|---|---|
-| `voronix.*` | VoroniX | 3. public GitHub page: README top of github.com/Yernazar-KBTU/VoroniX (banner, badges, links) | Yernazar Altynbekov (repo, MIT) | repo is MIT; badges rendered by shields.io; GitHub page chrome cropped out. Live demo not used: URL not in about_me. The banner's sample chat uses invented names. |
-| `voronixAi.*` | VoroniX.ai | 3. README of github.com/Yernazar-KBTU/VoroniX.ai (intro + build steps table) | Yernazar Altynbekov | no licence file in the repo; own text, used by its author |
-| `voronixModel.*` | VoroniX AI | 3. README of github.com/Yernazar-KBTU/VoroniX-AI (intro + intents table) | Yernazar Altynbekov (MIT) | repo is MIT |
-| `ritm.*` | Ritm | 2. local run of `~/Desktop/software engineering/Ritm/app` (static server, fresh browser, "Today" screen) | Yernazar Altynbekov | empty schedule: no personal data, no GitHub token (sync not configured) |
-| `smartCampus.*` | Smart Campus Room Availability Checker | 2. local run of a copy of `~/Desktop/software engineering/project 2` (Vite dev server) | Yernazar Altynbekov and course team | fictional sample rooms and bookings from `src/sampleData.ts`; no backend, no keys |
+| `voronix.*` | VoroniX | 1. live: public landing page `https://voronix-oleh.onrender.com/` (full viewport, scroll 0) | hero "Your business, in flow." and the top of the built-in live-preview panel | VoroniX project (MIT). Names in the panel (Emma Walsh, Liam T., James...) are the product's own public sample data. The aerial background photo has no credit in the VoroniX source: licence to be confirmed by the student (open item). |
+| `voronixAi.*` | VoroniX.ai | 2. local run: shallow clone of github.com/Yernazar-KBTU/VoroniX.ai (no local copy existed), `npm start` with no API key, landing page `/` | hero "Every client message, answered in seconds" | Yernazar Altynbekov (no licence file). The chat page was not used: without a key it shows a "no API key" warning. Nothing was sent to any AI service. |
+| `voronixModel.*` | VoroniX AI | 2. local run: shallow clone of github.com/Yernazar-KBTU/VoroniX-AI, `tsx src/server.ts` (key-free demo endpoints), home page; crop of the content column (1000x625 CSS px at device scale 1.2) | hero with the trained model's 900 strongest word-to-intent links, and the "Try it" box with the README's sample phrase | Yernazar Altynbekov (MIT). The picture and the classification are produced by the model code itself. |
+| `ritm.*` | Ritm | 2. local run of `~/Desktop/software engineering/Ritm/app` (static server, fresh browser) | "Today" screen, empty schedule | Yernazar Altynbekov. No personal data, no GitHub token (sync not configured). |
+| `smartCampus.*` | Smart Campus Room Availability Checker | 2. local run of a copy of `~/Desktop/software engineering/project 2` (Vite); crop of the centred form (960x600 CSS px at device scale 1.25) | room, start and end time form | Yernazar Altynbekov and course team. Fictional sample rooms and bookings (`src/sampleData.ts`), no backend, no keys. |
 
-Not captured: file lists and contributor panels on GitHub (they show other people's handles and
-avatars), anything behind a login, the VoroniX design prototypes in `voronix-design-codex`
-(a design concept, not the shipped product).
+Not used: the README "Live demo" `https://Yernazar-KBTU.github.io/VoroniX/` (it opens on a sign-in
+form; the brief forbids logging in), the CRM screens behind it, the local `~/Desktop/VoroniX-main`
+(needs PostgreSQL), GitHub pages of any kind. An extra capture of the VoroniX live-preview panel
+is kept for the student in `../research/projects-alt/` (not shipped).

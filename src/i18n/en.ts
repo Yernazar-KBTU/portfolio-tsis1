@@ -94,7 +94,7 @@ export const en = {
     items: [
       {
         key: 'voronix',
-        shotAlt: 'Top of the VoroniX README on GitHub: the AI administrator banner with a sample booking chat',
+        shotAlt: 'VoroniX landing page: “Your business, in flow.” above the live preview of a booking chat',
         name: 'VoroniX',
         kind: 'AI CRM for appointment businesses',
         text: 'For salons, barbershops and clinics. Clients write in Telegram, WhatsApp or Instagram; the AI answers only from the CRM data, books the visit, sends a prepayment link and moves the deal through the funnel. Many businesses on one server, each with its own data, time zone and currency.',
@@ -102,7 +102,7 @@ export const en = {
       },
       {
         key: 'voronixAi',
-        shotAlt: 'VoroniX.ai README on GitHub: the list of build steps',
+        shotAlt: 'VoroniX.ai landing page: “Every client message, answered in seconds”',
         name: 'VoroniX.ai',
         kind: 'Support and sales assistant',
         text: 'An assistant for the VoroniX CRM, built step by step on top of an LLM API: from a plain LLM token to an own AI agent.',
@@ -110,7 +110,7 @@ export const en = {
       },
       {
         key: 'voronixModel',
-        shotAlt: 'VoroniX AI README on GitHub: the intents the model understands, with examples',
+        shotAlt: 'VoroniX AI home page: the trained model’s strongest links from words to intents, and the Try it box',
         name: 'VoroniX AI',
         kind: 'Own small intent model',
         text: 'Reads a client message in Russian, Kazakh or English and returns the intent (greeting, price, booking, cancel, complaint) and the language. No paid AI service.',
@@ -118,7 +118,7 @@ export const en = {
       },
       {
         key: 'ritm',
-        shotAlt: 'Ritm planner, Today screen (empty schedule)',
+        shotAlt: 'Ritm planner, Today screen with an empty schedule',
         name: 'Ritm',
         kind: 'Personal weekly planner',
         text: 'A black-and-white planner: classes, self-study, gym and travel in one weekly schedule. Travel time to the university is calculated, with a margin at rush hour.',
@@ -126,7 +126,7 @@ export const en = {
       },
       {
         key: 'smartCampus',
-        shotAlt: 'Smart Campus Room Availability Checker: room, start and end time form with existing bookings',
+        shotAlt: 'Smart Campus Room Availability Checker: room, start and end time form',
         name: 'Smart Campus Room Availability Checker',
         kind: 'Course project',
         text: 'Checks if a campus room is free for a time slot. Done with a team Git workflow and code review.',

@@ -31,8 +31,10 @@ used; the study notes are in `../research/SAWAD_NOTES.md`.
 
 ## Own work
 
-Project screenshots in `public/images/projects/` are captures of the student's own projects
-(sources and licences in `content-sources.md`, "Project screenshots").
+Project screenshots in `public/images/projects/` are captures of the student's own products
+(sources and licences in `content-sources.md`, "Project screenshots"). The VoroniX landing
+screenshot contains that site's aerial background photo; its licence is not stated in the
+VoroniX source and must be confirmed by the student (`../open_items.md` §7).
 
 All texts (from the student's facts), the "YA" photo slot, card line art, typographic tiles,
 favicon, CSS and TypeScript in `src/` were written for this site.
