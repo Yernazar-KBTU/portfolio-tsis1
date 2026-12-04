@@ -91,6 +91,8 @@ recorded here as the brief requires.
 - Choice: CSS/typographic tiles (monograms like "VX", "Py", "TS") in our token colours.
 - Trade-off: less photographic richness; no licensing risk, no image weight, consistent look.
   Real screenshots can replace the tiles later (one field in the content).
+- Update 2026-12-04: in **Projects** the tiles are replaced by real screenshots and a hover
+  preview (D12). The Skills section keeps its monogram tiles.
 
 ## D9 - Teal accent palette instead of orange
 
@@ -135,3 +137,38 @@ recorded here as the brief requires.
   from a visually hidden span; the same text is the `title` tooltip for mouse users.
 - Trade-off: text in 12 px is small, but it is a label, not content; no icon or third-party
   artwork to license (D8). Visitors who do not know MBTI see only a code.
+
+## D12 - Projects: cursor-following screenshot preview instead of static tiles
+
+- Context: the project rows showed typographic tiles (D8). The student wanted the list to feel
+  like dennissnellenberg.com/work: big titles, and a floating preview of the project that follows
+  the cursor. Measured behaviour is in `../prompts/02-projects-hover-preview.md`; no code, class
+  names or images of that site are used.
+- Options: (a) keep the tiles; (b) a static screenshot in every row; (c) one floating preview per
+  section (square card + round "View" button) on hover-capable desktops, with static
+  screenshots everywhere else.
+- Choice: **(c)**. `Projects.astro` renders every row with an inline 16:10 screenshot (lazy,
+  600/960/1200 w `srcset`, alt text) and one `aria-hidden` preview with a vertical strip of
+  tiles. `scripts/projects-preview.ts` runs only when `(hover: hover) and (pointer: fine)` and
+  the window is >= 810 px: it hides the inline thumbnails (via `html.js`, set by the inline
+  bootstrap before first paint, so nothing jumps), lerps the card (k = 12) and the button (k = 7)
+  after the cursor, grows/shrinks them with the measured curves, slides the strip to the hovered
+  row (0.6 s). Hovered row dims to 0.33, title -11 px, meta +11 px. Keyboard focus anchors the
+  preview next to the row; reduced motion anchors it and turns off follow, slide and scaling.
+  Screenshots: Ritm and Smart Campus from local runs, the VoroniX family from their public GitHub
+  READMEs (sources in `content-sources.md`).
+- Trade-offs:
+  - Weight: 5 previews of 13-52 KB WebP (about 200 KB) load only when the section is near the
+    viewport, and only on desktop; phones load one 600/960 w thumbnail per row, lazily.
+    Lighthouse stays 100/100/100/100 on mobile and desktop.
+  - Touch devices: no hover, so no floating preview; they get the inline screenshots, which
+    carry the same information. Nothing depends on hover.
+  - Accessibility: the preview is decorative (`aria-hidden`), rows keep their link names and
+    the thumbnails have alt text. Focused rows are **not** dimmed (the 0.33 hover dim would fail
+    contrast for a keyboard user who is reading the row). The "View" button uses
+    `--c-accent-on-light` (white text 5.98:1) instead of the bright accent the reference
+    measurement suggests, because white on `#3FC1C9` is about 2:1.
+  - Honesty: GitHub README screenshots are less striking than product shots; the VoroniX repo
+    lists a live demo, but its URL is not in about_me, so it was not captured (open item).
+  - Found on the way: the per-element scroll reveal used `autoAlpha` (visibility: hidden), which
+    removed every link below the fold from the Tab order. It now animates opacity only.

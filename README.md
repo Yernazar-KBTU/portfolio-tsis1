@@ -25,12 +25,15 @@ Node.js 20+ and npm. Playwright browsers for the tests: `npx playwright install 
 | `BASE_URL=https://<subdomain> npm run test:live` | run the same suite against the deployed site |
 | `npm run check:content` | scan `dist/` for placeholders, private data and fabricated-claim patterns |
 
-## Test results (local, 2026-12-03)
+## Test results (local, 2026-12-04)
 
-- Playwright: 54 tests in 15 spec files (T01-T17), 54 passed - `tests/results/last_run.txt`, HTML report in
+- Playwright: 61 tests in 16 spec files (T01-T18), 60 passed + 1 skipped by design (the phone-only test on the desktop project) - `tests/results/last_run.txt`, HTML report in
   `tests/results/html/`. Note: `content`, `headers` and `i18n` specs read `dist/`, so run `npm run build` first.
-- Lighthouse 13.7.0 (Google Chrome 158, headless): 100 / 100 / 100 / 100 on `/en/` and `/en/privacy/`,
-  mobile and desktop - `tests/results/lighthouse/`.
+- Lighthouse 13.7.0 (Google Chrome 158, headless): 100 / 100 / 100 / 100 on `/en/` mobile and desktop
+  (2026-12-04, after the projects preview) and on `/en/privacy/` (2026-12-03) - `tests/results/lighthouse/`.
+- If `npm run dev` is already running on port 4321, Playwright reuses it and the CSP test fails (the dev
+  server injects inline styles). Stop it, or test the build on another port:
+  `npx astro preview --port 4322` and `BASE_URL=http://localhost:4322 npx playwright test`.
 
 ## Project structure
 
