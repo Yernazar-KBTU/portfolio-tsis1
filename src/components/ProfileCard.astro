@@ -34,6 +34,21 @@ const t = getDict(locale);
             fetchpriority="high"
           />
         </picture>
+        {/* KBTU photo for the contextual theme (D22). Shown only while html[data-theme-accent="kbtu"];
+            src/scripts/kbtu-theme.ts fills the real src/srcset one screen before Education, so it
+            never competes with the LCP image. Without JS it stays a hidden 1x1 placeholder. */}
+        <picture class="profile__kbtu" data-kbtu-photo>
+          <source data-srcset="/images/kbtu-card.webp" type="image/webp" />
+          <img
+            class="profile__img profile__img--kbtu"
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            data-src="/images/kbtu-card.jpg"
+            alt={t.profile.kbtuPhotoAlt}
+            width="480"
+            height="568"
+            decoding="async"
+          />
+        </picture>
       </div>
       <span class="profile__badge" title={t.profile.mbtiTitle}>
         <span class="sr-only">{t.profile.mbtiTitle}</span>
@@ -140,6 +155,43 @@ const t = getDict(locale);
     height: 100%;
     object-fit: cover;
     object-position: 50% 30%;
+  }
+  /* Contextual KBTU photo (D22): stacked over the profile photo in the same frame. The hidden one is
+     visibility:hidden once the fade is over, so screen readers only meet the photo that is shown. */
+  .profile__img--kbtu {
+    z-index: 2;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.04);
+    object-position: 50% 0%; /* keep the "KBTU" lettering in the wider phone frame */
+  }
+  :global(html[data-theme-accent='kbtu']) .profile__img--kbtu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  :global(html[data-theme-accent='kbtu']) .profile__img:not(.profile__img--kbtu) {
+    visibility: hidden;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .profile__img--kbtu {
+      transition:
+        opacity 0.6s var(--ease-soft),
+        transform 0.6s var(--ease-soft),
+        visibility 0s linear 0.6s;
+    }
+    :global(html[data-theme-accent='kbtu']) .profile__img--kbtu {
+      transition:
+        opacity 0.6s var(--ease-soft),
+        transform 0.6s var(--ease-soft),
+        visibility 0s;
+    }
+    .profile__img:not(.profile__img--kbtu) {
+      transition: visibility 0s;
+    }
+    :global(html[data-theme-accent='kbtu']) .profile__img:not(.profile__img--kbtu) {
+      transition: visibility 0s linear 0.6s;
+    }
   }
   .profile__photo {
     position: relative;

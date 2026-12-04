@@ -29,6 +29,7 @@ export const ru: Dict = {
     name: 'Ерназар Алтынбеков',
     initials: 'ЕА',
     photoAlt: 'Ерназар Алтынбеков',
+    kbtuPhotoAlt: 'Главное здание КБТУ ночью: золотые гирлянды на колоннах, новогодняя ёлка с красными бантами и снег',
     nickname: 'он же Kirishima',
     mbti: 'ENTJ-T',
     mbtiTitle: 'Тип личности по MBTI — ENTJ-T',

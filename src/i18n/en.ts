@@ -32,6 +32,7 @@ export const en = {
     name: 'Yernazar Altynbekov',
     initials: 'YA',
     photoAlt: 'Yernazar Altynbekov',
+    kbtuPhotoAlt: 'KBTU main building at night: gold string lights on the columns, a Christmas tree with red bows and snow',
     nickname: 'aka Kirishima',
     mbti: 'ENTJ-T',
     mbtiTitle: 'Personality type (MBTI): ENTJ-T',

@@ -29,6 +29,7 @@ export const kk: Dict = {
     name: 'Ерназар Алтынбеков',
     initials: 'ЕА',
     photoAlt: 'Ерназар Алтынбеков',
+    kbtuPhotoAlt: 'ҚБТУ бас ғимараты түнде: бағаналардағы алтын шамдар, қызыл бантикті жаңажылдық шырша және қар',
     nickname: 'лақап атым — Kirishima',
     mbti: 'ENTJ-T',
     mbtiTitle: 'MBTI бойынша тұлға типі — ENTJ-T',
