@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import { getDict, locales, localePath, type Locale } from '../../i18n';
+import { contactForm, hasForm } from '../../config/site';
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
@@ -17,11 +18,32 @@ const p = t.privacy;
     <SectionHeading level={1} line1={p.titleLine1} line2={p.titleLine2} />
     <p class="doc__updated">{p.updated}</p>
     {
-      p.sections.map((s) => (
-        <section class="doc__section">
-          <h2>{s.heading}</h2>
-          <p>{s.text}</p>
-        </section>
+      p.sections.map((s, i) => (
+        <>
+          <section class="doc__section">
+            <h2>{s.heading}</h2>
+            <p>{s.text}</p>
+          </section>
+          {i === 0 && hasForm && (
+            <section class="doc__section" id="contact-form">
+              <h2>{p.form.heading}</h2>
+              <dl class="doc__list">
+                {p.form.items.map((item) => (
+                  <div>
+                    <dt>{item.term}</dt>
+                    <dd>{item.text}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p>
+                <a href={contactForm.privacyUrl} target="_blank" rel="noopener noreferrer">
+                  {p.form.policyLink}
+                  <span class="sr-only"> {t.a11y.newTab}</span>
+                </a>
+              </p>
+            </section>
+          )}
+        </>
       ))
     }
     <a class="doc__back" href={localePath(locale)}>← {p.back}</a>
@@ -57,6 +79,23 @@ const p = t.privacy;
   .doc__section p {
     color: var(--c-muted);
     line-height: 1.55;
+  }
+  .doc__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+  }
+  .doc__list dt {
+    font-weight: 600;
+  }
+  .doc__list dd {
+    color: var(--c-muted);
+    line-height: 1.55;
+  }
+  .doc__section a {
+    color: var(--c-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .doc__back {
     align-self: flex-start;

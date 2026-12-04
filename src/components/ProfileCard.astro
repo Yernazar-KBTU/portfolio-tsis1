@@ -2,7 +2,7 @@
 // Sticky profile card (left column on desktop, first block on tablet/phone).
 // Real photo (EXIF stripped, WebP + JPEG); the "YA" initials stay underneath as a fallback.
 import Icon from './Icon.astro';
-import { activeSocials } from '../config/site';
+import { activeSocials, email, hasEmail } from '../config/site';
 import { getDict, type Locale } from '../i18n';
 
 interface Props {
@@ -44,8 +44,18 @@ const t = getDict(locale);
     <p class="profile__nick"><span class="profile__dot" aria-hidden="true"></span>{t.profile.nickname}</p>
     <p class="profile__bio">{t.profile.bio}</p>
     {
-      activeSocials.length > 0 && (
+      (hasEmail || activeSocials.length > 0) && (
         <ul class="profile__social" aria-label={t.a11y.socialLabel}>
+          {hasEmail && (
+            <li>
+              {/* Without JS this jumps to the contact section, where the address is shown; with JS it
+                  becomes a mailto: link on the first interaction (src/scripts/contact.ts). */}
+              <a href="#contact" class="profile__icon" data-email-link data-u={email.user} data-d={email.domain}>
+                <Icon name="email" size={20} />
+                <span class="sr-only">{t.contact.emailLabel}</span>
+              </a>
+            </li>
+          )}
           {activeSocials.map((s) => (
             <li>
               <a href={s.url} target="_blank" rel="noopener noreferrer" class="profile__icon">

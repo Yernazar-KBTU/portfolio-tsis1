@@ -14,19 +14,37 @@ export interface SocialLink {
   url: string;
 }
 
+// Order on the site: e-mail (below) first, then these entries in this order.
 export const socials: SocialLink[] = [
-  { id: 'github', handle: 'Yernazar-KBTU', url: 'https://github.com/Yernazar-KBTU' },
   { id: 'linkedin', handle: 'Yernazar Altynbekov', url: 'https://www.linkedin.com/in/yernazar-altynbekov-20b71b3a1' },
+  { id: 'github', handle: 'Yernazar-KBTU', url: 'https://github.com/Yernazar-KBTU' },
   { id: 'telegram', handle: '', url: '' },
-  { id: 'instagram', handle: '', url: '' }
+  { id: 'instagram', handle: '@e.haitani', url: 'https://www.instagram.com/e.haitani/' }
 ];
 
 export const activeSocials = socials.filter((s) => s.url.trim() !== '');
 
-// Contact e-mail, split in two parts so the address never appears whole in the HTML
-// (it is joined in the browser). Both empty = no e-mail and no contact form on the site.
-export const email = { user: '', domain: '' };
+// Contact e-mail, split in two parts so the address never appears whole in the built HTML or JS
+// (it is joined in the browser on the first interaction; without JS it is shown as "user [at] domain").
+// Both empty = no e-mail row, no e-mail icon and no contact form on the site.
+export const email = { user: 'y_altynbekov', domain: 'kbtu.kz' };
 export const hasEmail = email.user !== '' && email.domain !== '';
+
+// Contact form (decision D13): Web3Forms delivers the message to the e-mail above.
+// accessKey: get it at https://web3forms.com by entering the e-mail address, then paste it here.
+// The key is public by design (it can only send mail to the owner's mailbox).
+// Empty = the form is not rendered (the e-mail row stays).
+export const contactForm = {
+  accessKey: '',
+  endpoint: 'https://api.web3forms.com/submit',
+  privacyUrl: 'https://web3forms.com/privacy'
+};
+// Tests only: the Playwright suite builds a second copy of the site with a fake key
+// (CONTACT_FORM_TEST_KEY) to test the form; fetch is mocked there, nothing is sent.
+const nodeEnv = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env;
+const testKey = nodeEnv?.CONTACT_FORM_TEST_KEY ?? '';
+export const formAccessKey = contactForm.accessKey.trim() || testKey;
+export const hasForm = hasEmail && formAccessKey !== '';
 
 // Project links (language-independent). Keys match projects.items[].key in the dictionaries.
 export const projectLinks: Record<string, string> = {

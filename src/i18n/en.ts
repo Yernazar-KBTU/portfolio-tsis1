@@ -8,7 +8,7 @@ export const en = {
     description:
       '3rd-year Information Systems student at KBTU in Almaty. I build websites that help students prepare for exams, and AI products.',
     privacyTitle: 'Privacy · Yernazar Altynbekov',
-    privacyDescription: 'What this personal website collects (nothing) and how to contact its author.',
+    privacyDescription: 'What this personal website collects, what the contact form sends and how to contact its author.',
     notFoundTitle: 'Page not found · Yernazar Altynbekov',
     notFoundDescription: 'This page does not exist on Yernazar Altynbekov’s website.'
   },
@@ -240,7 +240,7 @@ export const en = {
   contact: {
     titleLine1: 'Let’s',
     titleLine2: 'Connect',
-    intro: 'The easiest way to reach me is through my profiles.',
+    intro: 'Write to me by e-mail or find me on my profiles.',
     linkLabels: {
       github: 'GitHub',
       linkedin: 'LinkedIn',
@@ -248,7 +248,13 @@ export const en = {
       instagram: 'Instagram'
     },
     emailLabel: 'E-mail',
-    privacyNote: 'This site does not collect any data.',
+    emailAt: ' [at] ',
+    copy: 'Copy',
+    copyLabel: 'Copy the e-mail address',
+    copied: 'Copied',
+    copyFailed: 'Could not copy. Please select the address and copy it.',
+    privacyNote: 'This site has no cookies or tracking. The contact form sends your message to me by e-mail.',
+    privacyNoteNoForm: 'This site has no cookies or tracking and does not collect any data.',
     privacyLink: 'Read the privacy statement'
   },
   form: {
@@ -259,14 +265,20 @@ export const en = {
     emailPlaceholder: 'you@example.com',
     messageLabel: 'Message',
     messagePlaceholder: 'Your message',
-    submit: 'Open in my mail app',
-    hint: 'This opens your own e-mail app with the message ready. Nothing is sent from this website.',
+    submit: 'Send message',
+    sending: 'Sending…',
+    success: 'Thanks, I’ll reply within a few days.',
+    error: 'Sorry, the message could not be sent. Please write to me directly:',
+    hint: 'Your message goes to my e-mail through the Web3Forms service and is used only to answer you.',
+    botLabel: 'Leave this box unchecked',
     errors: {
       nameRequired: 'Please enter your name.',
       emailInvalid: 'Please enter a valid e-mail address.',
-      messageShort: 'Please write at least 10 characters.'
+      messageShort: 'Please write at least 10 characters.',
+      messageLong: 'Please keep the message under 2000 characters.'
     },
-    subject: 'Message from your website'
+    subject: 'New message from your portfolio website',
+    fromName: 'Portfolio website'
   },
   footer: {
     copyright: '© 2026 Yernazar Altynbekov',
@@ -276,11 +288,11 @@ export const en = {
   privacy: {
     titleLine1: 'Privacy',
     titleLine2: 'Statement',
-    updated: 'Last updated: 3 December 2026',
+    updated: 'Last updated: 4 December 2026',
     sections: [
       {
         heading: 'What this site collects',
-        text: 'Nothing. There are no cookies, no analytics, no trackers, no accounts and no forms that send data to a server.'
+        text: 'There are no cookies, no analytics, no trackers and no accounts, and nothing is stored in your browser.'
       },
       {
         heading: 'Hosting',
@@ -288,7 +300,7 @@ export const en = {
       },
       {
         heading: 'Links to other sites',
-        text: 'Links to GitHub, LinkedIn and other profiles open those sites; their own privacy policies apply there.'
+        text: 'Links to GitHub, LinkedIn, Instagram and other profiles open those sites; their own privacy policies apply there.'
       },
       {
         heading: 'What I publish about myself',
@@ -296,9 +308,20 @@ export const en = {
       },
       {
         heading: 'Contact',
-        text: 'To ask about this site or about your data, write to me through one of the profiles on the main page.'
+        text: 'To ask about this site or about your data, write to me by e-mail (the address is on the main page) or through one of my profiles.'
       }
     ],
+    form: {
+      heading: 'Contact form',
+      items: [
+        { term: 'What is sent', text: 'Your name, your e-mail address and your message, only when you press “Send message”.' },
+        { term: 'Through whom', text: 'The form-to-e-mail service Web3Forms delivers the message to my mailbox. Their privacy policy applies to this delivery.' },
+        { term: 'Why', text: 'Only to read and answer your message. It is not used for anything else and not shared with anyone.' },
+        { term: 'How long', text: 'The message is kept in my mailbox until you ask me to delete it.' },
+        { term: 'Deletion', text: 'Write to me at the e-mail address on the main page and I will delete your message.' }
+      ],
+      policyLink: 'Web3Forms privacy policy'
+    },
     back: 'Back to the main page'
   },
   notFound: {

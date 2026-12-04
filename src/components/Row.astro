@@ -1,29 +1,33 @@
 ---
 // List row (projects, teaching, education, notes). If `href` is set the whole row is one
 // link with the up-right arrow, like the reference rows; otherwise it is a static block.
+// `deferred`: an <a> without href that a script turns into a link (the e-mail row, decision D13).
 import Icon from './Icon.astro';
 
 interface Props {
   href?: string;
+  deferred?: boolean;
   external?: boolean;
   newTabText?: string;
   linkLabel?: string;
   class?: string;
+  [data: `data-${string}`]: string | boolean | undefined;
 }
-const { href, external = false, newTabText = '', linkLabel, class: className } = Astro.props;
-const Tag = href ? 'a' : 'div';
+const { href, deferred = false, external = false, newTabText = '', linkLabel, class: className, ...rest } = Astro.props;
+const isLink = Boolean(href) || deferred;
+const Tag = isLink ? 'a' : 'div';
 const linkAttrs = href
   ? { href, ...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {}) }
   : {};
 ---
 
-<Tag class:list={['row', href && 'row--link', className]} {...linkAttrs}>
+<Tag class:list={['row', isLink && 'row--link', className]} {...linkAttrs} {...rest}>
   <slot name="media" />
   <div class="row__body">
     <slot />
   </div>
   {
-    href && (
+    isLink && (
       <span class="row__arrow" aria-hidden="true">
         <Icon name="arrow-up-right" size={18} />
       </span>
@@ -62,6 +66,13 @@ const linkAttrs = href
   .row--link:hover,
   .row--link:focus-visible {
     background-color: var(--c-surface);
+  }
+  /* Deferred link while no script has run (no href yet): plain text, no arrow, no hover. */
+  a.row--link:not([href]) .row__arrow {
+    display: none;
+  }
+  a.row--link:not([href]):hover {
+    background-color: transparent;
   }
   .row--link:hover .row__arrow,
   .row--link:focus-visible .row__arrow {
