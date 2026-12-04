@@ -1,5 +1,5 @@
-home mobile Performance 100 | Accessibility 100 | Best Practices 100 | SEO 100 | Agentic Browsing 100 TBT 16 ms LCP 1.4 s CLS 0.001   (2026-12-04, projects preview)
-home desktop Performance 100 | Accessibility 100 | Best Practices 100 | SEO 100 | Agentic Browsing 100 TBT 0 ms LCP 0.5 s CLS 0.000   (2026-12-04, projects preview)
+home mobile Performance 100 | Accessibility 100 | Best Practices 100 | SEO 100 | Agentic Browsing 100 TBT 3 ms LCP 1.6 s CLS 0.000   (2026-12-04, product screenshots, no frame)
+home desktop Performance 100 | Accessibility 100 | Best Practices 100 | SEO 100 | Agentic Browsing 100 TBT 0 ms LCP 0.5 s CLS 0.000   (2026-12-04, product screenshots, no frame)
 privacy mobile Performance 100 | Accessibility 100 | Best Practices 100 | SEO 100 | Agentic Browsing 100 TBT 0 ms LCP 1.5 s CLS 0
 privacy desktop Performance 100 | Accessibility 100 | Best Practices 100 | SEO 100 | Agentic Browsing 100 TBT 0 ms LCP 0.4 s CLS 0
 
