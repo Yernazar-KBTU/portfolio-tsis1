@@ -1,3 +1,11 @@
+2026-12-05 KBTU theme (D22), production build on :4322:
+home mobile    Performance 100 | Accessibility 100 | Best Practices 100 | SEO 92 | Agentic Browsing 100  TBT 55 ms LCP 1.7 s CLS 0.001
+home desktop   Performance 100 | Accessibility 100 | Best Practices 100 | SEO 92 | Agentic Browsing 100  TBT 0 ms LCP 0.6 s CLS 0.000
+SEO 92 = "hreflang": the alternates are relative (href="/en/"); pre-existing since the three languages (D16), not
+caused by the KBTU theme. The KBTU photo is not requested during the page load (lazy, loaded one screen before
+Education). Privacy and form-build reports below were not rerun.
+
+--- 2026-12-04 ---
 home mobile    Performance 100 | Accessibility 100 | Best Practices 100 | SEO 100 | Agentic Browsing 100  TBT 60 ms LCP 1.4 s CLS 0.001  (2026-12-04, e-mail/Instagram/contact form; production build = no Web3Forms key = no form)
 home desktop   Performance 100 | Accessibility 100 | Best Practices 100 | SEO 100 | Agentic Browsing 100  TBT 0 ms LCP 0.5 s CLS 0.000
 privacy mobile Performance 100 | Accessibility 100 | Best Practices 100 | SEO 100 | Agentic Browsing 100  TBT 0 ms LCP 1.7 s CLS 0.000
