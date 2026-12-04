@@ -15,18 +15,19 @@ Status: all items are `public` there. Items marked *confirm* are in `../open_ite
 | School No. 35, Ust-Kamenogorsk, pre-school class to grade 11, graduated with honours, favourite subjects, extra English courses, maths competitions (no results claimed) (`education.items[1]`, `milestones`) | §2, §9 |
 | Completed subjects list, Software Engineering current (`subjects`) | §3 (Cybersecurity left out: `[FILL]`) |
 | Projects VoroniX, VoroniX.ai, VoroniX AI, Ritm, Smart Campus: descriptions and stacks (`projects.items`) | §5 (README facts) |
-| Skills: Python since school, C++, JS, TS, HTML/CSS, React, Git/GitHub, WordPress & Webflow, own AI agents from an LLM API, deep learning basics, AI coding agents, video editing with Alight Motion/CapCut (`skills.items`) | §6 |
+| Skills: Python since school, C++, JS, TS, HTML/CSS, React, WordPress and Webflow (No-code / CMS), Git/GitHub, own AI agents from an LLM API, deep learning basics, AI coding agents, video editing with Alight Motion/CapCut (`skills.items`) | §6 |
 | Languages: Kazakh native, Russian native, English B2, preparing for IELTS (no score) (`skills.languages`) | §7 |
 | Gym: 25 pull-ups, 6 bar muscle-ups, +12 kg x 12, 100 push-ups (`beyond.gym`) | §8 |
 | Startups, self-learning with YouTube, judo and dance a few months in school, films/series, drawing, books (`beyond`) | §8 |
 | Activities: exam-prep websites & sessions (author, tutor), own startups (founder/developer) (`milestones.activities`) | §10 |
+| Activity: website for my own English-language school, WordPress and Webflow, 1st–2nd year at KBTU (`milestones.activities[2]`); no school name, link or calendar years (`[FILL]`) | §6, §10 (updated 2026-12-04) |
 | Plans: IELTS now, master's in the USA next (`milestones.plans`) | §11 |
-| GitHub and LinkedIn links (`config/site.ts`) | §12 |
+| GitHub, LinkedIn, Instagram `@e.haitani`, e-mail `y_altynbekov@kbtu.kz` (shown protected) (`config/site.ts`) | §12 (updated 2026-12-04) |
 | MBTI badge "ENTJ-T" (`profile.mbti`) | §1, shown by the student's decision of 2026-12-04 (D11) |
 
 Not on the site (unknown or private): student ID, phone, address, date of birth, grades/GPA,
 prep-site links, competition results, school graduation year,
-Cybersecurity course, ashborn/MyGame, master's field/year, career goal, Telegram/Instagram/e-mail,
+Cybersecurity course, ashborn/MyGame, master's field/year, career goal, Telegram, name and link of the English school,
 favourite films/books.
 
 ## Project screenshots (`public/images/projects/`, decision D12)

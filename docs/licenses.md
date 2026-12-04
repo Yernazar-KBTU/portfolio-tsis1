@@ -7,9 +7,10 @@
 | Lenis 1.3.27 (+ its `lenis.css`) | smooth scrolling, shipped in the JS/CSS bundle (D14) | MIT | https://github.com/darkroomengineering/lenis |
 | Poppins (via @fontsource/poppins 5.3.0) | Latin text, self-hosted woff2 | SIL Open Font License 1.1 | Indian Type Foundry / Google Fonts |
 | Montserrat (via @fontsource/montserrat 5.3.0) | Cyrillic text for future KZ/RU pages, self-hosted woff2 | SIL Open Font License 1.1 | Julieta Ulanovsky / Google Fonts |
-| Lucide icons (lucide-static 1.87.0) | UI icons (house, graduation-cap, folder-git-2, book-open, code-xml, send, network, arrow-right, arrow-up-right, dumbbell), path data inlined at build time | ISC | https://lucide.dev |
-| Simple Icons 16.39.0 | GitHub, Telegram, Instagram marks (path data inlined) | CC0 1.0 (brand marks remain trademarks of their owners; used only to link to the profiles) | https://simpleicons.org |
-| LinkedIn "in" glyph | drawn for this site in `Icon.astro` (rounded square + letters) | own work | - |
+| Lucide icons (lucide-static 1.87.0) | UI icons (house, graduation-cap, folder-git-2, book-open, code-xml, send, network, arrow-right, arrow-up-right, dumbbell, copy), path data inlined at build time | ISC | https://lucide.dev |
+| Simple Icons 16.39.0 | GitHub and Telegram marks (path data inlined) | CC0 1.0 (brand marks remain trademarks of their owners; used only to link to the profiles) | https://simpleicons.org |
+| LinkedIn "in", Instagram and e-mail glyphs | drawn for this site in `Icon.astro` (2 px strokes: rounded square + letters; rounded square + lens + dot; envelope) | own work (Instagram is a trademark of Meta; the glyph is used only to link to the profile) | - |
+| Web3Forms (service, not code) | delivers contact-form messages to the student's mailbox, only when an access key is set (D13) | free plan, their terms and privacy policy | https://web3forms.com |
 | @playwright/test 1.65.2 | tests (dev only) | Apache-2.0 | https://playwright.dev |
 | @axe-core/playwright 4.14.1 | accessibility tests (dev only) | MPL-2.0 | https://github.com/dequelabs/axe-core-npm |
 | Lighthouse 13.7.0 | audit, run once with `npx` (not a dependency) | Apache-2.0 | https://github.com/GoogleChrome/lighthouse |

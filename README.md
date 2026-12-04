@@ -21,29 +21,40 @@ Node.js 20+ and npm. Playwright browsers for the tests: `npx playwright install 
 | `npm run dev` | dev server at http://localhost:4321/en/ |
 | `npm run build` | copy fonts, build to `dist/`, write CSP hashes into `dist/.htaccess` |
 | `npm run preview` | serve `dist/` at http://localhost:4321 |
-| `npm test` | Playwright + axe test suite against `BASE_URL` (default: local preview, started automatically) |
+| `npm test` | Playwright + axe test suite against `BASE_URL` (default: local preview, started automatically, plus a second build with a fake Web3Forms key on :4323 for the form tests) |
+| `npm run build:formtest` | build `dist-formtest/` with a fake form key (used by the tests; never deploy it) |
 | `BASE_URL=https://<subdomain> npm run test:live` | run the same suite against the deployed site |
 | `npm run check:content` | scan `dist/` for placeholders, private data and fabricated-claim patterns |
 
 ## Test results (local, 2026-12-04)
 
-- Playwright: 69 tests in 17 spec files (T01-T19), 68 passed + 1 skipped by design (the phone-only test on the desktop project) - `tests/results/last_run.txt`, HTML report in
-  `tests/results/html/`. Note: `content`, `headers` and `i18n` specs read `dist/`, so run `npm run build` first.
-- Lighthouse 13.7.0 (Google Chrome 158, headless): 100 / 100 / 100 / 100 on `/en/` mobile and desktop
-  (2026-12-04, after the projects preview) and on `/en/privacy/` (2026-12-03) - `tests/results/lighthouse/`.
+- Playwright: 81 tests in 18 spec files (T01-T21), 80 passed + 1 skipped by design (the phone-only test on the desktop project) - `tests/results/last_run.txt`, HTML report in
+  `tests/results/html/`. Note: `content`, `headers`, `contact` and `i18n` specs read `dist/`, so run `npm run build` first.
+- Lighthouse 13.7.0 (Google Chrome 158, headless): 100 / 100 / 100 / 100 on `/en/` and `/en/privacy/`, mobile and
+  desktop, and on the build with the form (2026-12-04, contact form) - `tests/results/lighthouse/summary.txt`.
 - If `npm run dev` is already running on port 4321, Playwright reuses it and the CSP test fails (the dev
-  server injects inline styles). Stop it, or test the build on another port:
-  `npx astro preview --port 4322` and `BASE_URL=http://localhost:4322 npx playwright test`.
+  server injects inline styles). Stop it, or test the builds on other ports:
+  `npx astro preview --port 4322 --ignore-lock`, `npm run build:formtest && npx astro preview --outDir dist-formtest --port 4323 --ignore-lock`,
+  then `BASE_URL=http://localhost:4322 FORM_BASE_URL=http://localhost:4323 npx playwright test`.
+
+## Contact form (Web3Forms, decision D13)
+
+The form is **not shown** until an access key is set. To turn it on:
+
+1. Open https://web3forms.com, enter `y_altynbekov@kbtu.kz` and confirm the e-mail they send.
+2. Paste the access key into `src/config/site.ts`: `contactForm.accessKey: '<key>'`. The key is public by design.
+3. Set `siteUrl` too (deploy step 5): then visitors without JS are sent back to the site after posting.
+4. `npm run build && npm test`, deploy, and send one test message from the live site.
 
 ## Project structure
 
 ```
 src/i18n/          config.ts (enabled languages), en.ts (ALL visible text), index.ts (registry)
-src/config/site.ts social links, e-mail, project URLs (empty URL = not shown)
+src/config/site.ts social links, e-mail (user + domain), Web3Forms key, project URLs (empty = not shown)
 src/components/    one component per section + Dock, ProfileCard, Row, Icon, SectionHeading
 src/layouts/       Base.astro (html, meta, skip link, dock, footer, motion bootstrap)
 src/pages/         /en/ (home), /en/privacy/, 404, / (redirect to /en/)
-src/scripts/       motion.ts (GSAP), contact.ts (mailto form)
+src/scripts/       motion.ts (GSAP), contact.ts (e-mail links, Copy, Web3Forms form), projects-preview.ts, smooth-scroll.ts
 src/styles/        tokens.css, global.css, fonts.css
 public/            .htaccess, favicon, robots.txt (fonts are copied in at build time)
 tests/             Playwright specs, results/

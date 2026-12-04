@@ -12,7 +12,9 @@ Deployed as static files to InfinityFree. No server code, no database, no login 
 2. **Privacy.** Never publish the student ID, phone, address, date of birth, grades or documents.
 3. **All visible text in `src/i18n/<locale>.ts`.** Components never hard-code text. URLs and
    language-independent data live in `src/config/site.ts`.
-4. **No dead links or icons.** A social entry with an empty URL is not rendered.
+4. **No dead links or icons.** A social entry with an empty URL is not rendered. The contact form is
+   rendered only when `contactForm.accessKey` is set (D13); never ship a form that cannot send.
+   The e-mail address never appears whole in the build (user + domain, joined in the browser).
 5. **Originality.** The layout is inspired by a Framer template; never copy its code, images, icons
    or text. Downloaded reference material stays in `../research/` and is never imported.
 6. **Motion** only animates `transform`/`opacity`; everything is visible without JS and with
@@ -27,7 +29,8 @@ npm install
 npm run dev            # http://localhost:4321/en/
 npm run build          # dist/ (+ CSP hashes in dist/.htaccess)
 npm run preview
-npm test               # Playwright + axe; BASE_URL overrides the target
+npm test               # Playwright + axe; BASE_URL overrides the target, FORM_BASE_URL the form build
+npm run build:formtest # dist-formtest/ with a fake Web3Forms key, for the form tests only
 npm run check:content  # placeholder / private-data scan of dist/
 ```
 
@@ -45,6 +48,7 @@ npm run check:content  # placeholder / private-data scan of dist/
 - No horizontal scroll at 320-1440 px; layout checked at 360, 390, 768, 1024, 1280, 1440.
 - Exactly one `h1` per page, landmarks, skip link, visible focus, keyboard-usable dock.
 - Content readable with JS disabled and with reduced motion.
-- `npm run check:content` reports no `[FILL]`, lorem, TODO, student ID or phone numbers.
+- `npm run check:content` reports no `[FILL]`, lorem, TODO, student ID, phone numbers or plain e-mail address.
+- CSP: external origins only where needed (`api.web3forms.com` in `connect-src` and `form-action`).
 - Every locale file has exactly the keys of `en.ts`.
 - Lighthouse >= 90 in all categories (local preview).
