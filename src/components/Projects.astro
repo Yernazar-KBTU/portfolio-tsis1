@@ -1,5 +1,5 @@
 ---
-// Projects: a list of large titles. Every row also carries an inline 16:10 screenshot; on a
+// Projects carry an inline 16:10 screenshot; on a
 // hover-capable desktop (and only with JS) those thumbnails give way to ONE floating preview per
 // section that follows the cursor (scripts/projects-preview.ts, decision D12).
 import SectionHeading from './SectionHeading.astro';
@@ -33,32 +33,34 @@ const previewIndex = new Map(previewed.map((p, i) => [p.key, i]));
             {g.items.map((p) => {
               const href = projectLinks[p.key] || undefined;
               const pv = projectPreviews[p.key];
+              const index = previewIndex.get(p.key);
+              const thumbnail = pv && (
+                <span class="pthumb">
+                  <picture>
+                    <source
+                      type="image/webp"
+                      srcset={`${pv.image}-600.webp 600w, ${pv.image}-960.webp 960w, ${pv.image}.webp 1200w`}
+                      sizes="(max-width: 809.98px) 92vw, 220px"
+                    />
+                    <img
+                      src={`${pv.image}-600.jpg`}
+                      srcset={`${pv.image}-600.jpg 600w, ${pv.image}-960.jpg 960w, ${pv.image}.jpg 1200w`}
+                      sizes="(max-width: 809.98px) 92vw, 220px"
+                      alt={p.shotAlt}
+                      width="600"
+                      height="375"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </span>
+              );
               const Tag = href ? 'a' : 'div';
               const linkAttrs = href ? { href, target: '_blank', rel: 'noopener noreferrer' } : {};
               return (
-                <li class="pitem">
-                  <Tag class="prow" {...linkAttrs} data-preview={pv ? previewIndex.get(p.key) : undefined}>
-                    {pv && (
-                      <span class="pthumb">
-                        <picture>
-                          <source
-                            type="image/webp"
-                            srcset={`${pv.image}-600.webp 600w, ${pv.image}-960.webp 960w, ${pv.image}.webp 1200w`}
-                            sizes="(max-width: 809.98px) 92vw, 220px"
-                          />
-                          <img
-                            src={`${pv.image}-600.jpg`}
-                            srcset={`${pv.image}-600.jpg 600w, ${pv.image}-960.jpg 960w, ${pv.image}.jpg 1200w`}
-                            sizes="(max-width: 809.98px) 92vw, 220px"
-                            alt={p.shotAlt}
-                            width="600"
-                            height="375"
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        </picture>
-                      </span>
-                    )}
+                <li class:list={["pitem", { "pitem--featured": p.key === "voronix" }]}>
+                  <Tag class="prow" {...linkAttrs} data-preview={index}>
+                    {thumbnail}
                     <div class="prow__main">
                       <h4 class="row-title">{p.name}</h4>
                       <p class="row-text">{p.text}</p>
@@ -131,6 +133,11 @@ const previewIndex = new Map(previewed.map((p, i) => [p.key, i]));
   }
   .pitem:last-child {
     border-bottom: 1px solid var(--c-line);
+  }
+
+  .pitem--featured {
+    background: var(--c-featured-bg);
+    --row-hover-opacity: 1; /* Keep muted copy at AA contrast on the burgundy background. */
   }
 
   /* ---------- Row ---------- */
@@ -221,7 +228,7 @@ const previewIndex = new Map(previewed.map((p, i) => [p.key, i]));
 
   /* ---------- Hover-preview mode (fine pointer, >= 810 px, JS on) ---------- */
   @media (hover: hover) and (pointer: fine) and (min-width: 810px) {
-    :global(html.js) .pthumb {
+    :global(#projects.is-preview) .pthumb {
       display: none;
     }
     :global(html.js) .prow {
@@ -241,7 +248,7 @@ const previewIndex = new Map(previewed.map((p, i) => [p.key, i]));
       justify-content: flex-end;
     }
     :global(html.js) .prow:hover {
-      opacity: 0.33;
+      opacity: var(--row-hover-opacity, 0.33);
     }
     :global(html.js) .prow:hover .prow__main {
       transform: translateX(-11px);
@@ -294,6 +301,7 @@ const previewIndex = new Map(previewed.map((p, i) => [p.key, i]));
     color: #fff;
     font-size: var(--fs-body);
     font-weight: 500;
+    text-align: center;
     transform: translate(-50%, -60%) scale(0);
     transition: transform 0.4s cubic-bezier(0.36, 0, 0.66, 0);
   }

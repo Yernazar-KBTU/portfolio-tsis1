@@ -18,7 +18,6 @@ function init(section: HTMLElement, pp: HTMLElement) {
   const btn = pp.querySelector<HTMLElement>('.pp__btn')!;
   const strip = pp.querySelector<HTMLElement>('[data-pp-strip]')!;
   const tiles = Array.from(strip.children) as HTMLElement[];
-  const rows = Array.from(list.querySelectorAll<HTMLElement>('.prow'));
   const canPreview = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 810px)');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -104,7 +103,9 @@ function init(section: HTMLElement, pp: HTMLElement) {
     }
   };
   const hide = () => {
+    if (!open) return;
     open = false;
+    follow = false;
     anchorRow = null;
     pp.classList.remove('is-open');
   };
@@ -124,44 +125,54 @@ function init(section: HTMLElement, pp: HTMLElement) {
     jump(x, y);
   };
 
-  // ---------- Pointer ----------
-  list.addEventListener('pointerenter', (e) => {
-    if (e.pointerType !== 'mouse' || !canPreview.matches) return;
-    if (!open && !reduce.matches) jump(e.clientX, e.clientY); // grow at the cursor
-  });
-  list.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse' || !canPreview.matches || reduce.matches) return;
-    mouse.x = e.clientX;
-    mouse.y = e.clientY;
-    anchorRow = null;
-    follow = true;
-    kick();
-  });
-  list.addEventListener('pointerleave', (e) => {
-    if (e.pointerType !== 'mouse') return;
-    if (!list.contains(document.activeElement) || !document.activeElement?.matches(':focus-visible')) hide();
-  });
-  rows.forEach((row) => {
-    row.addEventListener('pointerenter', (e) => {
-      if (e.pointerType !== 'mouse' || !canPreview.matches) return;
-      if (reduce.matches) anchorTo(row);
-      else if (!open) jump(e.clientX, e.clientY);
-      show(row);
-    });
-    // ---------- Keyboard ----------
-    row.addEventListener('focus', () => {
-      if (!canPreview.matches || !row.matches(':focus-visible')) return;
+  const previewRow = (el: Element | null) => {
+    const row = el?.closest<HTMLElement>('.prow[data-preview]');
+    return row && list.contains(row) ? row : null;
+  };
+
+  // ---------- Keyboard ----------
+  const keyboardHold = () => {
+    const el = document.activeElement;
+    return el !== null && el.matches(':focus-visible') && previewRow(el) !== null;
+  };
+  list.addEventListener('focusin', (e) => {
+    const el = e.target as HTMLElement;
+    const row = previewRow(el);
+    if (!canPreview.matches || !el.matches(':focus-visible')) return;
+    if (row) {
       anchorTo(row);
       show(row);
-    });
+    } else {
+      hide();
+    }
   });
   list.addEventListener('focusout', (e) => {
     if (!list.contains(e.relatedTarget as Node | null)) hide();
   });
-  // ---------- Content scrolling under a still cursor ----------
-  // Browsers do not reliably fire pointer events when the page scrolls under a mouse that does not
-  // move (Safari never does, Chrome late or not at all). So remember where the mouse is and, on
-  // scroll, hit-test that point ourselves. Same show()/hide() as the pointer path, so both agree.
+
+  // Pointer events and scroll hit-testing use the same project rows.
+  const syncPointer = (el: Element | null, x: number, y: number) => {
+    const row = previewRow(el);
+    if (!list.contains(el)) {
+      if (!keyboardHold()) hide();
+      return;
+    }
+
+    // Keep the preview open between rows.
+    if (reduce.matches) {
+      if (row && anchorRow !== row) anchorTo(row);
+    } else if (row || open) {
+      if (!open) jump(x, y);
+      mouse.x = x;
+      mouse.y = y;
+      anchorRow = null;
+      follow = true;
+      kick();
+    }
+    if (row) show(row);
+  };
+
+  // Safari may not fire pointer events when content scrolls under a still mouse.
   let lastX = 0;
   let lastY = 0;
   let hasPointer = false;
@@ -172,36 +183,20 @@ function init(section: HTMLElement, pp: HTMLElement) {
       lastX = e.clientX;
       lastY = e.clientY;
       hasPointer = true;
+      if (canPreview.matches) syncPointer(e.target as Element, lastX, lastY);
     },
     { passive: true }
   );
-  document.documentElement.addEventListener('pointerleave', () => (hasPointer = false));
+  document.documentElement.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    hasPointer = false;
+    if (!keyboardHold()) hide();
+  });
   window.addEventListener('blur', () => (hasPointer = false));
 
-  const keyboardHold = () => {
-    const a = document.activeElement;
-    return !!a && list.contains(a) && a.matches(':focus-visible');
-  };
   const syncFromPoint = () => {
-    if (!canPreview.matches || !hasPointer) return;
-    const el = document.elementFromPoint(lastX, lastY); // the preview is pointer-events: none
-    const row = el?.closest<HTMLElement>('.prow');
-    if (row && list.contains(row)) {
-      if (reduce.matches) {
-        anchorTo(row);
-      } else {
-        if (!open) jump(lastX, lastY); // grow at the cursor
-        mouse.x = lastX;
-        mouse.y = lastY;
-        anchorRow = null;
-        follow = true;
-        kick();
-      }
-      show(row);
-    } else if (el && list.contains(el)) {
-      // inside the list between rows (group label, divider): keep the current state
-    } else if (open && !keyboardHold()) {
-      hide();
+    if (canPreview.matches && hasPointer) {
+      syncPointer(document.elementFromPoint(lastX, lastY), lastX, lastY);
     }
   };
 

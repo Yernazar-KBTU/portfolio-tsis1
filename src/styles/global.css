@@ -34,6 +34,7 @@ body {
   font-family: var(--font);
   font-size: var(--fs-body);
   line-height: 1.4;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
@@ -201,21 +202,6 @@ html.motion [data-load] {
   font-size: var(--fs-body);
   line-height: 1.1;
   color: var(--c-muted);
-}
-
-.tile-mono {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 60px;
-  height: 60px;
-  border-radius: var(--r-sm);
-  background: #fff;
-  color: var(--c-ink);
-  font-weight: 700;
-  font-size: 1.125rem;
-  letter-spacing: -0.03em;
-  line-height: 1;
 }
 
 @media (min-width: 810px) {

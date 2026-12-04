@@ -16,7 +16,7 @@ interface Props {
 }
 const { locale, title, description, page = '', onHome = false, noindex = false } = Astro.props;
 const t = getDict(locale);
-const canonical = siteUrl ? `${siteUrl}${localePath(locale, page)}` : '';
+const canonical = siteUrl && !noindex ? `${siteUrl}${localePath(locale, page)}` : '';
 ---
 
 <!doctype html>
@@ -32,10 +32,9 @@ const canonical = siteUrl ? `${siteUrl}${localePath(locale, page)}` : '';
     {noindex && <meta name="robots" content="noindex" />}
     {canonical && <link rel="canonical" href={canonical} />}
     {
-      siteUrl &&
-        locales.map((code) => (
+      locales.map((code) => (
           <link rel="alternate" hreflang={localeMeta[code].htmlLang} href={`${siteUrl}${localePath(code, page)}`} />
-        ))
+      ))
     }
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />

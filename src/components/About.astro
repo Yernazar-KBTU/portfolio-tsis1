@@ -26,6 +26,9 @@ const t = getDict(Astro.props.locale);
 </section>
 
 <style>
+  .about:is(:lang(ru), :lang(kk)) {
+    --heading-line-display: inline;
+  }
   .about__text {
     display: flex;
     flex-direction: column;

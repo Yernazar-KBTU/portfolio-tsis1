@@ -36,10 +36,22 @@ const tones = ['teal', 'sand', 'light'];
 </section>
 
 <style>
+  #subjects {
+    container-type: inline-size;
+  }
   .highlights {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.25rem), 1fr));
     gap: var(--s-3);
+  }
+  .highlights:is(:lang(ru), :lang(kk)) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  }
+  @container (calc(36rem + 10px) <= width < calc(54rem + 20px)) {
+    .hcard:last-child:is(:lang(ru), :lang(kk)) {
+      grid-column: 1 / -1;
+      min-height: 0;
+    }
   }
   .hcard {
     display: flex;
@@ -64,6 +76,9 @@ const tones = ['teal', 'sand', 'light'];
     line-height: 1.15;
     text-transform: uppercase;
   }
+  .hcard__name:is(:lang(ru), :lang(kk)) {
+    font-size: 1.125rem;
+  }
   .hcard__text {
     font-size: var(--fs-small);
     line-height: 1.4;
@@ -75,6 +90,7 @@ const tones = ['teal', 'sand', 'light'];
     padding: 0 var(--s-4);
   }
   .chip {
+    max-width: 100%;
     padding: 10px 14px;
     border-radius: 999px;
     background: var(--c-surface);
@@ -92,14 +108,12 @@ const tones = ['teal', 'sand', 'light'];
   .chip__note {
     color: var(--c-accent);
   }
+  .chip--current > span {
+    min-width: 0;
+  }
   @media (max-width: 1079.98px) {
     .chips {
       justify-content: center;
-    }
-  }
-  @media (max-width: 639.98px) {
-    .highlights {
-      grid-template-columns: 1fr;
     }
   }
   @media (max-width: 809.98px) {

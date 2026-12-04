@@ -1,99 +1,282 @@
 ---
+import Icon from './Icon.astro';
 import SectionHeading from './SectionHeading.astro';
+import { aiToolIcons, setupImage, spokenLanguageCodes, techStackIcons } from '../config/site';
 import { getDict, type Locale } from '../i18n';
 
 interface Props {
   locale: Locale;
 }
-const t = getDict(Astro.props.locale);
+const { skills } = getDict(Astro.props.locale);
+const techStack = Object.keys(techStackIcons) as (keyof typeof techStackIcons)[];
+const aiTools = Object.keys(aiToolIcons) as (keyof typeof aiToolIcons)[];
 ---
 
-<section class="section" id="skills" aria-labelledby="skills-title" data-reveal>
-  <SectionHeading id="skills-title" line1={t.skills.titleLine1} line2={t.skills.titleLine2} />
-  <p class="section__intro">{t.skills.intro}</p>
-  <ul class="tiles">
-    {
-      t.skills.items.map((s) => (
-        <li class="tile">
-          <span class="tile-mono" aria-hidden="true">{s.mono}</span>
-          <span class="tile__text">
-            <span class="tile__name">{s.name}</span>
-            <span class="tile__note">{s.note}</span>
-          </span>
-        </li>
-      ))
-    }
-  </ul>
+<section class="section what-i-use" id="skills" aria-labelledby="skills-title" data-reveal>
+  <SectionHeading id="skills-title" line1={skills.titleLine1} line2={skills.titleLine2} />
+  <div class="use-panel setup-panel">
+    <div class="setup-copy">
+      <h3 class="use-title">{skills.setupLabel}</h3>
+      <ul class="setup-devices" role="list">
+        {skills.devices.map((device) => <li>{device}</li>)}
+      </ul>
+    </div>
+    <img {...setupImage} alt={skills.setupImageAlt} loading="lazy" decoding="async" />
+  </div>
 
-  <h3 class="group-label">{t.skills.languagesLabel}</h3>
-  <ul class="langs">
-    {
-      t.skills.languages.map((l) => (
-        <li class="lang-item">
-          <span class="lang-item__name">{l.name}</span>
-          <span class="lang-item__level">{l.level}</span>
-        </li>
-      ))
-    }
-  </ul>
+  <div class="use-tools">
+    <div class="use-panel tech-panel">
+      <h3 class="use-title">{skills.techLabel}</h3>
+      <ul class="tech-grid" role="list">
+        {
+          techStack.map((key) => (
+            <li class="use-tile tech-tile">
+              <span class="tech-icons">
+                {techStackIcons[key].map((icon) => <Icon name={icon} class={`brand--${icon}`} size={30} />)}
+              </span>
+              <span class="tech-name">{skills.tech[key]}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="use-note">{skills.videoEditing}</p>
+    </div>
+
+    <div class="use-panel ai-panel">
+      <h3 class="use-title">{skills.aiLabel}</h3>
+      <ul class="ai-grid" role="list">
+        {
+          aiTools.map((key) => (
+            <li class="use-tile ai-tile">
+              <Icon name={aiToolIcons[key]} class={`brand--${key}`} size={34} />
+              <span class="ai-name">{skills.aiTools[key]}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <ul class="use-note ai-skills" role="list">
+        {skills.aiSkills.map((skill) => <li>{skill}</li>)}
+      </ul>
+    </div>
+  </div>
+
+  <div class="use-panel languages-panel">
+    <h3 class="use-title">{skills.languagesLabel}</h3>
+    <ul class="languages-grid" role="list">
+      {
+        spokenLanguageCodes.map((code) => (
+          <li class="use-tile language-tile">
+            <span class="language-code" aria-hidden="true">{code}</span>
+            <div class="language-copy">
+              <span class="language-name">{skills.languages[code].name}</span>
+              <span class="language-level">{skills.languages[code].level}</span>
+              {code === 'EN' && <span class="language-note">{skills.ielts}</span>}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </section>
 
 <style>
-  .tiles {
+  .what-i-use {
+    --heading-line-display: inline;
+    --heading-ghost: var(--c-ghost-small);
+    container-type: inline-size;
+    gap: var(--s-4);
+    color: var(--c-use-text);
+    overflow-wrap: anywhere;
+  }
+  .what-i-use :global(#skills-title) {
+    margin-bottom: var(--s-2);
+    text-align: start;
+  }
+  .what-i-use :global(.heading__text) {
+    font-size: clamp(2rem, 9.5cqi, 4.5rem);
+  }
+  .what-i-use:lang(kk) :global(.heading__text) {
+    font-size: clamp(2rem, 8cqi, 4.5rem);
+  }
+  .use-panel,
+  .use-tile {
+    min-width: 0;
+    border: 1px solid var(--c-use-line);
+  }
+  .use-panel {
+    padding: var(--s-4);
+    border-radius: var(--r-lg);
+    background: var(--c-use-panel);
+  }
+  .use-title {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-3);
+    margin-bottom: var(--s-4);
+    font-size: clamp(1.25rem, 3.5cqi, 1.625rem);
+    line-height: 1.15;
+    font-weight: 700;
+  }
+  .use-title::before {
+    content: '';
+    flex: 0 0 0.23em;
+    height: 0.84em;
+    margin-inline: 0.17em 0.12em;
+    background: var(--c-accent);
+    transform: skewX(-25deg);
+  }
+  .setup-panel {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0;
+    overflow: hidden;
+    background: var(--c-bg);
+  }
+  .setup-copy {
+    align-self: center;
+    padding: var(--s-5) var(--s-4);
+  }
+  .setup-devices {
+    display: grid;
+    gap: var(--s-2);
+    font-size: var(--fs-body);
+  }
+  .setup-panel img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .use-tools,
+  .tech-grid,
+  .ai-grid,
+  .languages-grid {
+    display: grid;
     gap: var(--s-3);
   }
-  .tile {
+  .use-tools {
+    gap: var(--s-4);
+  }
+  .tech-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .use-tile {
+    border-radius: var(--r-md);
+    background: var(--c-surface);
+  }
+  .tech-tile {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    justify-items: center;
+    align-items: center;
+    gap: var(--s-2);
+    padding: var(--s-3) var(--s-2);
+    text-align: center;
+    font-size: var(--fs-small);
+    line-height: 1.2;
+    font-weight: 600;
+  }
+  .tech-icons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--s-1);
+  }
+  .use-note,
+  .language-level,
+  .language-note {
+    color: var(--c-muted);
+    font-size: var(--fs-small);
+    line-height: 1.4;
+  }
+  .use-note {
+    margin-top: var(--s-4);
+  }
+  .ai-tile,
+  .language-tile {
     display: flex;
     align-items: center;
-    gap: var(--s-4);
-    padding: var(--s-4);
-    border-radius: var(--r-sm);
-  }
-  .tile__text {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-  }
-  .tile__name {
-    font-size: var(--fs-card);
-    font-weight: 600;
-    line-height: 1.2;
-  }
-  .tile__note {
-    font-size: var(--fs-body);
-    color: var(--c-muted);
-  }
-  .langs {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--s-3);
+    padding: var(--s-3);
   }
-  .lang-item {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: var(--s-5) var(--s-4);
-    border-radius: var(--r-sm);
-    background: var(--c-surface);
-    box-shadow: inset 0 0 0 1px var(--c-line);
+  .ai-tile {
+    padding: var(--s-4);
+    font-weight: 600;
+    font-size: var(--fs-lead);
+    line-height: 1.25;
   }
-  .lang-item__name {
+  .ai-tile :global(svg) {
+    flex: none;
+  }
+  .ai-skills {
+    display: grid;
+    gap: var(--s-1);
+    padding-inline-start: var(--s-4);
+    list-style: disc;
+  }
+  .language-code {
+    flex: none;
+    color: var(--c-accent);
     font-size: var(--fs-card);
+    line-height: 1;
+    font-weight: 700;
+  }
+  .language-copy {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+    padding-inline-start: var(--s-3);
+    border-inline-start: 1px solid var(--c-use-line);
+  }
+  .language-name {
+    font-size: var(--fs-small);
+    line-height: 1.2;
     font-weight: 600;
   }
-  .lang-item__level {
-    color: var(--c-muted);
-  }
-  @media (max-width: 559.98px) {
-    .tiles,
-    .langs {
-      grid-template-columns: 1fr;
+  .what-i-use :global(.brand--typescript) { color: var(--c-brand-typescript); }
+  .what-i-use :global(.brand--javascript) { color: var(--c-brand-javascript); }
+  .what-i-use :global(.brand--react) { color: var(--c-brand-react); }
+  .what-i-use :global(.brand--python) { color: var(--c-brand-python); }
+  .what-i-use :global(.brand--cplusplus) { color: var(--c-brand-cplusplus); }
+  .what-i-use :global(.brand--html5) { color: var(--c-brand-html5); }
+  .what-i-use :global(.brand--css) { color: var(--c-brand-css); }
+  .what-i-use :global(.brand--git) { color: var(--c-brand-git); }
+  .what-i-use :global(.brand--webflow) { color: var(--c-brand-webflow); }
+  .what-i-use :global(.brand--claude) { color: var(--c-brand-claude); }
+
+  @container (max-width: 15em) {
+    .tech-grid {
+      grid-template-columns: minmax(0, 1fr);
     }
-    .tile__name {
-      font-size: 1.25rem;
+  }
+  @container (min-width: 32em) {
+    .setup-panel {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      align-items: center;
+    }
+    .setup-copy {
+      padding-inline: var(--s-6) var(--s-2);
+    }
+    .setup-panel img {
+      mask-image: linear-gradient(to right, transparent, var(--c-bg) 12%);
+    }
+    .tech-grid,
+    .languages-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @container (min-width: 37.5em) {
+    .use-tools {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+  }
+  @container (min-width: 41em) {
+    .languages-panel {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: var(--s-4);
+    }
+    .languages-panel .use-title {
+      margin-bottom: 0;
     }
   }
 </style>

@@ -58,6 +58,23 @@ export const projectLinks: Record<string, string> = {
 // Numbers used by the count-up animation; the text around them is in the dictionaries.
 export const heroStats = [24, 0, 3] as const;
 
+// Icon names resolved by Icon.astro. Labels are keyed by the same IDs in the dictionaries.
+export const techStackIcons = {
+  typescript: ['typescript'],
+  javascript: ['javascript'],
+  react: ['react'],
+  python: ['python'],
+  cplusplus: ['cplusplus'],
+  web: ['html5', 'css'],
+  git: ['git', 'github'],
+  wordpress: ['wordpress'],
+  webflow: ['webflow']
+} as const;
+
+export const aiToolIcons = { claude: 'claude', chatgpt: 'message-circle' } as const;
+export const spokenLanguageCodes = ['KZ', 'RU', 'EN'] as const;
+export const setupImage = { src: '/images/what-i-use-devices.webp', width: 960, height: 720 };
+
 // Project screenshots (decision D12). `image` is the path without extension: the files are
 // <image>.webp/.jpg (1200x750, hover preview) and <image>-600 / -960 .webp/.jpg (inline thumbnail srcset).
 // The screenshot fills the preview card and the thumbnail edge to edge (no frame, no tile colour).

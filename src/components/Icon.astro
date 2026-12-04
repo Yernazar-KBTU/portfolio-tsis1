@@ -1,11 +1,14 @@
 ---
 // Inline SVG icons, resolved at build time (no icon font, no extra request).
-// UI icons: Lucide (ISC). Brand marks: Simple Icons (CC0) for GitHub and Telegram.
+// UI icons: Lucide (ISC). Brand marks: Simple Icons (CC0).
 // Own glyphs drawn here, all in the same 2 px stroke style: LinkedIn "in" (Simple Icons removed it),
 // Instagram (rounded square, lens, flash dot) and e-mail (envelope).
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
-import { siGithub, siTelegram } from 'simple-icons';
+import {
+  siClaude, siCplusplus, siCss, siGit, siGithub, siHtml5, siJavascript,
+  siPython, siReact, siTelegram, siTypescript, siWebflow, siWordpress
+} from 'simple-icons';
 
 interface Props {
   name: string;
@@ -15,8 +18,19 @@ interface Props {
 const { name, size = 20, class: className } = Astro.props;
 
 const brands: Record<string, string> = {
+  claude: siClaude.path,
+  cplusplus: siCplusplus.path,
+  css: siCss.path,
+  git: siGit.path,
   github: siGithub.path,
-  telegram: siTelegram.path
+  html5: siHtml5.path,
+  javascript: siJavascript.path,
+  python: siPython.path,
+  react: siReact.path,
+  telegram: siTelegram.path,
+  typescript: siTypescript.path,
+  webflow: siWebflow.path,
+  wordpress: siWordpress.path
 };
 
 const own: Record<string, string> = {

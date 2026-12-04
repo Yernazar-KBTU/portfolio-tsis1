@@ -15,7 +15,7 @@ const p = t.privacy;
 
 <Base locale={locale} title={t.meta.privacyTitle} description={t.meta.privacyDescription} page="privacy/">
   <main id="main" class="doc" tabindex="-1" data-load>
-    <SectionHeading level={1} line1={p.titleLine1} line2={p.titleLine2} />
+    <SectionHeading class="doc__heading" level={1} line1={p.titleLine1} line2={p.titleLine2} />
     <p class="doc__updated">{p.updated}</p>
     {
       p.sections.map((s, i) => (
@@ -46,7 +46,7 @@ const p = t.privacy;
         </>
       ))
     }
-    <a class="doc__back" href={localePath(locale)}>← {p.back}</a>
+    <a class="doc__back" href={localePath(locale)}><span aria-hidden="true">←</span> {p.back}</a>
   </main>
 </Base>
 
@@ -61,6 +61,17 @@ const p = t.privacy;
   }
   .doc:focus {
     outline: none;
+  }
+  .doc:lang(en) {
+    --fs-h1: clamp(2.875rem, min(15.8cqi, 1.2rem + 6.6vw), 6.875rem);
+  }
+  .doc:lang(ru) {
+    /* The longest word is just over 14 em in the heading font. */
+    --fs-h1: clamp(1.125rem, 6.7cqi, 3rem);
+    --heading-ghost: var(--c-ghost-small);
+  }
+  .doc:lang(kk) {
+    --fs-h1: clamp(1.5rem, 14.8cqi, 5.625rem);
   }
   .doc__updated {
     color: var(--c-muted);

@@ -1,6 +1,4 @@
 ---
-// Renders only the enabled locales (src/i18n/config.ts). With one locale it shows "EN" as the
-// current language and no links (no dead KZ/RU entries).
 import { getDict, locales, localeMeta, localePath, type Locale } from '../i18n';
 
 interface Props {
@@ -18,7 +16,7 @@ const t = getDict(locale);
       return (
         <li>
           {code === locale ? (
-            <span class="lang__item is-current" lang={meta.htmlLang} aria-current="true" title={`${t.lang.current}: ${meta.name}`}>
+            <span class="lang__item is-current" lang={meta.htmlLang} aria-current="true" title={t.lang.current}>
               <span aria-hidden="true">{meta.label}</span>
               <span class="sr-only">{`${t.lang.current}: ${meta.name}`}</span>
             </span>
@@ -34,10 +32,24 @@ const t = getDict(locale);
   }
 </ul>
 
+<script>
+  // The translated home pages render the same sections and IDs from a shared template.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch] a')) {
+    const home = link.getAttribute('href');
+    if (!home || !/^\/[a-z]{2}\/$/.test(home)) continue;
+    link.addEventListener('click', () => {
+      const hash = location.hash;
+      const target = Array.from(document.querySelectorAll<HTMLElement>('main[id], main [id]'))
+        .find((element) => `#${encodeURIComponent(element.id)}` === hash);
+      link.href = target ? home + hash : home;
+    });
+  }
+</script>
+
 <style>
   .lang {
     display: flex;
-    gap: 4px;
+    gap: 2px;
   }
   .lang__item {
     display: grid;
@@ -54,10 +66,23 @@ const t = getDict(locale);
   }
   a.lang__item:hover {
     background: var(--c-surface-2);
-    color: #fff;
+    color: var(--c-text);
   }
   .lang__item.is-current {
     color: var(--c-ink);
     background: var(--c-accent);
+  }
+  @media (max-width: 809.98px) {
+    .lang__item {
+      min-width: 28px;
+      height: 40px;
+      padding-inline: 3px;
+    }
+  }
+  @media (max-width: 389.98px) {
+    .lang__item {
+      min-width: 25px;
+      padding-inline: 2px;
+    }
   }
 </style>

@@ -14,35 +14,45 @@ const Tag = level === 1 ? 'h1' : 'h2';
 
 <Tag class:list={['heading', `heading--${level}`, className]} id={id}>
   <slot name="before" />
-  <span class="heading__line">{line1}</span>
-  <span class="heading__line heading__line--ghost">{line2}</span>
+  <span class="heading__text">
+    <span class="heading__line">{line1}</span>{' '}
+    <span class="heading__line heading__line--ghost">{line2}</span>
+  </span>
 </Tag>
 
 <style>
   .heading {
-    display: flex;
-    flex-direction: column;
+    container-type: inline-size;
+    inline-size: 100%;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: normal;
-    overflow-wrap: anywhere;
-    hyphens: manual;
   }
-  .heading--1 {
+  .heading__text {
+    display: block;
+    line-height: 1;
+    overflow-wrap: break-word; /* emergency wrap when enlarged text exceeds the column */
+  }
+  .heading--1 .heading__text {
     font-size: var(--fs-h1);
-    line-height: 1;
   }
-  .heading--2 {
+  .heading--2 .heading__text {
     font-size: var(--fs-h2);
-    line-height: 1;
+  }
+  .heading--2:lang(ru) {
+    --fs-h2: var(--fs-h2-ru);
+  }
+  .heading--2:lang(kk) {
+    --fs-h2: var(--fs-h2-kk);
+  }
+  .heading__line {
+    display: var(--heading-line-display, block);
   }
   .heading__line--ghost {
-    color: var(--c-ghost);
+    color: var(--heading-ghost, var(--c-ghost));
   }
   @media (max-width: 1079.98px) {
     .heading {
       text-align: center;
-      align-items: center;
     }
   }
 </style>

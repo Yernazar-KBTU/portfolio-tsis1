@@ -163,6 +163,7 @@ const t = getDict(locale);
   }
 
   .profile__name {
+    max-width: 100%;
     font-size: var(--fs-name);
     font-weight: 700;
     line-height: 1.1;
@@ -186,7 +187,7 @@ const t = getDict(locale);
     background: var(--c-accent-on-light);
   }
   .profile__bio {
-    max-width: 280px;
+    max-width: min(100%, 280px);
     font-size: var(--fs-lead);
     font-weight: 500;
     line-height: 1.3;

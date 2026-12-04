@@ -1,44 +1,68 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Locator, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { HOME } from './helpers';
+import { getDict, locales } from '../src/i18n';
+import { projectLinks } from '../src/config/site';
 
 // T18 Projects hover preview (decision D12)
 const card = (page: Page) => page.locator('[data-pp-card]');
-const row = (page: Page, i: number) => page.locator(`.prow[data-preview="${i}"]`);
+const activeImage = (page: Page) => page.locator('.pp__tile.is-active img');
+const row = (page: Page, key: keyof typeof projectLinks) => page.locator(`.prow[href="${projectLinks[key]}"]`);
 
-async function hoverRow(page: Page, i: number, fx = 0.5) {
-  const r = row(page, i);
-  await r.scrollIntoViewIfNeeded();
-  const box = (await r.boundingBox())!;
+async function hoverRow(page: Page, zone: Locator, fx = 0.5) {
+  await zone.scrollIntoViewIfNeeded();
+  const box = (await zone.boundingBox())!;
   await page.mouse.move(box.x + box.width * fx, box.y + box.height / 2, { steps: 6 });
   return box;
 }
 
 test.describe('T18 projects hover preview (desktop)', () => {
-  test.beforeEach(({}, info) => test.skip(info.project.name !== 'chromium', 'desktop pointer only'));
+  test.beforeEach(({}, info) => test.skip(info.project.name === 'mobile', 'desktop pointer only'));
 
   test('hover shows the preview with the matching image; leaving the list hides it', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto(HOME, { waitUntil: 'networkidle' });
     await expect(card(page)).toBeHidden();
 
-    await hoverRow(page, 0);
+    await hoverRow(page, row(page, 'voronixAi'));
     await expect(card(page)).toBeVisible();
-    await expect(page.locator('.pp__tile.is-active')).toHaveAttribute('data-key', 'voronix');
-    await expect(page.locator('.pp__tile.is-active img')).toHaveAttribute('src', /\/images\/projects\/voronix\.webp$/);
+    await expect(page.locator('.pp__tile.is-active')).toHaveAttribute('data-key', 'voronixAi');
+    await expect(activeImage(page)).toHaveAttribute('src', /\/images\/projects\/voronixAi\.webp$/);
 
-    await hoverRow(page, 3);
-    await expect(page.locator('.pp__tile.is-active img')).toHaveAttribute('src', /\/images\/projects\/ritm\.webp$/);
+    await hoverRow(page, row(page, 'ritm'));
+    await expect(activeImage(page)).toHaveAttribute('src', /\/images\/projects\/ritm\.webp$/);
 
-    const list = (await page.locator('[data-plist]').boundingBox())!;
-    await page.mouse.move(list.x - 60, list.y + list.height / 2, { steps: 4 });
+    await expect(page.locator('[data-pp-btn]')).toBeVisible();
+    await page.mouse.move(5, 5, { steps: 4 });
     await expect(card(page)).toBeHidden({ timeout: 2000 });
+  });
+
+  test('VoroniX uses the shared preview and follows the mouse across its row', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto(HOME, { waitUntil: 'networkidle' });
+    const voronix = row(page, 'voronix');
+
+    await hoverRow(page, voronix, 0.25);
+    await expect(card(page)).toBeVisible();
+    await expect(activeImage(page)).toHaveAttribute('src', /\/images\/projects\/voronix\.webp$/);
+    await expect(page.locator('[data-pp-btn]')).toBeVisible();
+    await expect(voronix).toHaveCSS('opacity', '1');
+    const follower = page.locator('.pp__card');
+    const x = () => follower.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
+    const initialX = await x();
+    const box = await hoverRow(page, voronix, 0.75);
+    await expect.poll(x).toBeGreaterThan(initialX + box.width / 4);
+
+    await hoverRow(page, row(page, 'voronixAi'));
+    await expect(activeImage(page)).toHaveAttribute('src', /\/images\/projects\/voronixAi\.webp$/);
+    await hoverRow(page, voronix);
+    await expect(activeImage(page)).toHaveAttribute('src', /\/images\/projects\/voronix\.webp$/);
   });
 
   test('no frame: every preview image fills its tile edge to edge', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' }); // no scale transition: measure the settled card
     await page.goto(HOME);
-    await hoverRow(page, 0);
+    await hoverRow(page, row(page, 'voronixAi'));
     await expect(card(page)).toBeVisible();
     const gaps = await page.evaluate(() =>
       [...document.querySelectorAll<HTMLElement>('.pp__tile')].map((tile) => {
@@ -63,74 +87,61 @@ test.describe('T18 projects hover preview (desktop)', () => {
   test('scrolling the list under a still cursor opens, switches and closes the preview', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto(HOME, { waitUntil: 'networkidle' });
-    const Y = 450;
-    // Park the list ~250 px below a fixed cursor point; the cursor sits above the list.
-    const x = await page.evaluate((Y) => {
-      const list = document.querySelector('[data-plist]')!;
-      window.scrollTo(0, list.getBoundingClientRect().top + window.scrollY - Y - 250);
-      const r = list.getBoundingClientRect();
-      return Math.round(r.left + r.width * 0.4);
-    }, Y);
-    await page.waitForTimeout(300);
-    await page.mouse.move(x, Y);
+    const voronix = row(page, 'voronix');
+    const next = row(page, 'voronixAi');
+    const box = (await voronix.boundingBox())!;
+    const x = Math.round(box.x + box.width / 2);
+    const y = 450;
+    const list = page.locator('[data-plist]');
+    await list.evaluate((el, y) => {
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - y - 200, behavior: 'instant' });
+    }, y);
+    await page.mouse.move(x, y);
     await expect(card(page)).toBeHidden();
-    // From here on, act like Safari: content scrolling under a still cursor fires no pointer or mouse
-    // events at all (Chromium sends synthetic ones, which would hide the bug). Capture listeners on
-    // window also see enter/leave events, which do not bubble.
+    // Suppress synthetic mouse events so only the scroll hit test can update the preview.
     await page.evaluate(() => {
       for (const type of ['pointerover', 'pointerenter', 'pointermove', 'pointerout', 'pointerleave', 'mouseover', 'mouseenter', 'mousemove', 'mouseout', 'mouseleave'])
         window.addEventListener(type, (e) => e.stopImmediatePropagation(), { capture: true });
     });
 
-    // What is under the cursor right now: row index, -1 = inside the list between rows, null = outside.
-    const under = () =>
-      page.evaluate(([x, Y]) => {
-        const el = document.elementFromPoint(x, Y);
-        const row = el?.closest<HTMLElement>('.prow[data-preview]');
-        if (row) return Number(row.dataset.preview);
-        return el?.closest('[data-plist]') ? -1 : null;
-      }, [x, Y] as const);
-    const activeIndex = () =>
-      page.evaluate(() => [...document.querySelectorAll('.pp__tile')].findIndex((t) => t.classList.contains('is-active')));
-    // Wheel (no mouse.move) until `done` is true for what is under the cursor.
-    const wheelUntil = async (done: (u: number | null) => boolean) => {
-      for (let i = 0; i < 80; i++) {
-        if (done(await under())) return;
-        await page.mouse.wheel(0, 40);
-        await page.waitForTimeout(40);
-      }
-      throw new Error('never reached');
+    const scrollUnderCursor = async (target: Locator) => {
+      await target.evaluate((el, y) => {
+        const r = el.getBoundingClientRect();
+        window.scrollTo({ top: r.top + window.scrollY + r.height / 2 - y, behavior: 'instant' });
+      }, y);
+      await expect.poll(() => target.evaluate((el, { x, y }) => el.contains(document.elementFromPoint(x, y)), { x, y })).toBe(true);
     };
 
-    await wheelUntil((u) => u === 0);
+    await scrollUnderCursor(voronix);
     await expect(card(page)).toBeVisible();
-    await expect.poll(activeIndex).toBe(0);
+    await expect(activeImage(page)).toHaveAttribute('src', /\/images\/projects\/voronix\.webp$/);
 
-    await wheelUntil((u) => u === 1);
-    await expect.poll(activeIndex).toBe(1);
+    await scrollUnderCursor(next);
     await expect(card(page)).toBeVisible();
+    await expect(activeImage(page)).toHaveAttribute('src', /\/images\/projects\/voronixAi\.webp$/);
+    await expect(page.locator('[data-pp-btn]')).toBeVisible();
 
-    await wheelUntil((u) => u === null);
-    await expect(card(page)).toBeHidden({ timeout: 2000 });
+    await scrollUnderCursor(page.locator('#education'));
+    await expect(card(page)).toBeHidden();
   });
 
   test('keyboard focus shows the preview; the preview is aria-hidden', async ({ page }) => {
     await page.goto(HOME, { waitUntil: 'networkidle' });
-    await row(page, 1).focus();
+    await row(page, 'voronix').focus();
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Tab');
-    await expect(row(page, 1)).toBeFocused();
+    await expect(row(page, 'voronix')).toBeFocused();
     await expect(card(page)).toBeVisible();
-    await expect(page.locator('.pp__tile.is-active')).toHaveAttribute('data-key', 'voronixAi');
+    await expect(page.locator('.pp__tile.is-active')).toHaveAttribute('data-key', 'voronix');
     await expect(page.locator('[data-pp]')).toHaveAttribute('aria-hidden', 'true');
     // rows keep their own accessible link names
-    await expect(row(page, 1)).toHaveAccessibleName(/VoroniX\.ai/);
+    await expect(row(page, 'voronix')).toHaveAccessibleName(/VoroniX/);
   });
 
   test('reduced motion: the preview does not follow the mouse', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(HOME);
-    const box = await hoverRow(page, 2, 0.15);
+    const box = await hoverRow(page, row(page, 'voronix'), 0.15);
     await expect(card(page)).toBeVisible();
     const a = await card(page).boundingBox();
     await page.mouse.move(box.x + box.width * 0.8, box.y + 10, { steps: 6 });
@@ -142,7 +153,7 @@ test.describe('T18 projects hover preview (desktop)', () => {
   test('axe: no serious or critical issues with the preview open', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(HOME);
-    await hoverRow(page, 0);
+    await hoverRow(page, row(page, 'voronixAi'));
     await expect(card(page)).toBeVisible();
     await page.mouse.move(5, 5); // axe the settled list, not the dimmed hovered row
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']).analyze();
@@ -161,7 +172,7 @@ test.describe('T18 projects hover preview (desktop)', () => {
       document.querySelectorAll('.pthumb img').forEach((el) => set.add(el.getAttribute('src')!));
       return [...set];
     });
-    expect(urls.length).toBeGreaterThanOrEqual(30); // 5 projects x (1200, 960, 600) x (webp + jpg)
+    expect(urls.length).toBe(30); // 5 projects x (1200, 960, 600) x (webp + jpg)
     for (const u of urls) {
       const res = await request.get(u);
       expect(res.status(), u).toBe(200);
@@ -178,7 +189,7 @@ test('T18 project images are product screenshots, not GitHub captures @mobile', 
       alt: el.getAttribute('alt') ?? ''
     }))
   );
-  expect(imgs.length).toBeGreaterThanOrEqual(15);
+  expect(imgs.length).toBe(15);
   for (const { refs, alt } of imgs) {
     expect(refs, refs).not.toMatch(/github/i);
     expect(alt, alt).not.toMatch(/github|readme/i);
@@ -190,9 +201,9 @@ test('T18 mobile: no floating preview, every row has an inline thumbnail @mobile
   await page.goto(HOME);
   await expect(card(page)).toBeHidden();
   await expect(page.locator('[data-pp]')).toBeHidden();
-  const rows = page.locator('.prow');
+  const rows = page.locator('[data-plist] [data-preview]');
   const n = await rows.count();
-  expect(n).toBeGreaterThanOrEqual(5);
+  expect(n).toBe(5);
   for (let i = 0; i < n; i++) {
     const img = rows.nth(i).locator('.pthumb img');
     await img.scrollIntoViewIfNeeded();
@@ -210,3 +221,47 @@ test('T18 mobile: no floating preview, every row has an inline thumbnail @mobile
     expect(fit).toBeLessThanOrEqual(1);
   }
 });
+
+for (const javaScriptEnabled of [true, false]) {
+  test.describe(`VoroniX project row (JS ${javaScriptEnabled ? 'on' : 'off'})`, () => {
+    test.use({ javaScriptEnabled, reducedMotion: 'reduce' });
+
+    for (const locale of locales) {
+      test(`uses the ordinary GitHub link and project metadata in ${locale} @mobile`, async ({ page }, info) => {
+        const dict = getDict(locale);
+        const project = dict.projects.items.find((p) => p.key === 'voronix')!;
+        await page.goto(`/${locale}/#projects`);
+
+        const list = page.locator('#projects');
+        const voronix = row(page, 'voronix');
+        await expect(list.locator('li.pitem--featured')).toHaveCount(1);
+        await expect(list.locator('li.pitem--featured > a.prow')).toHaveAttribute('href', projectLinks.voronix);
+        await expect(voronix).toHaveAttribute('target', '_blank');
+        await expect(voronix.getByRole('heading', { name: 'VoroniX', exact: true })).toBeVisible();
+        await expect(voronix.locator('.row-text')).toHaveText(project.text);
+        await expect(voronix.locator('.row-sub')).toHaveText(project.kind);
+        await expect(voronix.locator('.chip')).toHaveText(project.stack.split(', '));
+        await expect(list.locator('details')).toHaveCount(0);
+
+        const items = list.locator('li.pitem');
+        const links = Object.values(projectLinks);
+        await expect(items).toHaveCount(links.length);
+        for (const [index, href] of links.entries()) {
+          const item = items.nth(index);
+          await expect(item.locator('a.prow')).toHaveAttribute('href', href);
+          await expect(item).toHaveCSS('background-color', href === projectLinks.voronix ? 'rgb(74, 24, 37)' : 'rgba(0, 0, 0, 0)');
+        }
+
+        if (info.project.name === 'mobile' || !javaScriptEnabled) {
+          await expect(card(page)).toBeHidden();
+          const thumbnail = voronix.locator('.pthumb img');
+          await thumbnail.scrollIntoViewIfNeeded();
+          await expect(thumbnail).toBeVisible();
+          await expect(thumbnail).toHaveAttribute('alt', project.shotAlt);
+          await expect.poll(() => thumbnail.evaluate((img: HTMLImageElement) => img.naturalWidth && img.currentSrc))
+            .toMatch(/\/images\/projects\/voronix(?:-600|-960)?\.(?:webp|jpg)$/);
+        }
+      });
+    }
+  });
+}

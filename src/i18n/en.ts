@@ -25,7 +25,7 @@ export const en = {
     teaching: 'Teaching',
     projects: 'Projects',
     education: 'Education',
-    skills: 'Skills',
+    skills: 'What I Use',
     contact: 'Contact'
   },
   profile: {
@@ -97,7 +97,7 @@ export const en = {
         shotAlt: 'VoroniX landing page: “Your business, in flow.” above the live preview of a booking chat',
         name: 'VoroniX',
         kind: 'AI CRM for appointment businesses',
-        text: 'For salons, barbershops and clinics. Clients write in Telegram, WhatsApp or Instagram; the AI answers only from the CRM data, books the visit, sends a prepayment link and moves the deal through the funnel. Many businesses on one server, each with its own data, time zone and currency.',
+        text: 'A CRM with an AI assistant that books appointments for salons, barbershops and clinics.',
         stack: 'TypeScript'
       },
       {
@@ -176,30 +176,34 @@ export const en = {
     current: { name: 'Software Engineering', note: 'Now, fall 2026 · this website is my TSIS for it' }
   },
   skills: {
-    titleLine1: 'Skills &',
-    titleLine2: 'Languages',
-    intro: 'I learn new things by myself and try them in practice.',
-    items: [
-      { mono: 'Py', name: 'Python', note: 'Since school' },
-      { mono: 'C++', name: 'C++', note: 'Programming' },
-      { mono: 'JS', name: 'JavaScript', note: 'Websites, Ritm' },
-      { mono: 'TS', name: 'TypeScript', note: 'VoroniX, Smart Campus' },
-      { mono: '</>', name: 'HTML & CSS', note: 'Base of my websites' },
-      { mono: 'Re', name: 'React', note: 'Smart Campus' },
-      { mono: 'WP', name: 'WordPress', note: 'No-code / CMS' },
-      { mono: 'Wf', name: 'Webflow', note: 'No-code / CMS' },
-      { mono: 'Git', name: 'Git & GitHub', note: 'All my repositories' },
-      { mono: 'AI', name: 'Own AI agents', note: 'From an LLM API key to an agent' },
-      { mono: 'DL', name: 'Deep learning', note: 'Basics, still learning' },
-      { mono: 'Ag', name: 'AI coding agents', note: 'Workspaces, rules, own skills' },
-      { mono: 'Vd', name: 'Video editing', note: 'Alight Motion, CapCut' }
-    ],
+    titleLine1: 'What',
+    titleLine2: 'I Use',
+    setupLabel: 'My setup',
+    setupImageAlt: 'Illustration of my MacBook, iPhone, AirPods and Magic Mouse',
+    devices: ['MacBook Air 15″ · M2 · Midnight', 'iPhone 15 Pro · Black Titanium', 'AirPods 4', 'Magic Mouse · Black'],
+    techLabel: 'Tech stack',
+    tech: {
+      typescript: 'TypeScript',
+      javascript: 'JavaScript',
+      react: 'React',
+      python: 'Python',
+      cplusplus: 'C++',
+      web: 'HTML & CSS',
+      git: 'Git & GitHub',
+      wordpress: 'WordPress',
+      webflow: 'Webflow'
+    },
+    videoEditing: 'Video editing · Alight Motion, CapCut',
+    aiLabel: 'AI tools',
+    aiTools: { claude: 'Claude Pro', chatgpt: 'ChatGPT Pro' },
+    aiSkills: ['Building my own AI agents with LLM APIs', 'AI coding agents', 'Deep learning basics'],
     languagesLabel: 'Languages',
-    languages: [
-      { name: 'Kazakh', level: 'Native' },
-      { name: 'Russian', level: 'Native' },
-      { name: 'English', level: 'B2 · preparing for IELTS' }
-    ]
+    languages: {
+      KZ: { name: 'Kazakh', level: 'Native' },
+      RU: { name: 'Russian', level: 'Native' },
+      EN: { name: 'English', level: 'B2' }
+    },
+    ielts: 'Preparing for IELTS'
   },
   beyond: {
     titleLine1: 'Beyond',

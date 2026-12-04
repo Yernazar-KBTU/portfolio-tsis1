@@ -1,17 +1,18 @@
 ---
 // "/" -> "/<default locale>/". Works without JS (meta refresh) and gives a visible link.
-import { defaultLocale, localePath } from '../i18n';
+import { defaultLocale, getDict, localeMeta, localePath } from '../i18n';
+const t = getDict(defaultLocale);
 const target = localePath(defaultLocale);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={localeMeta[defaultLocale].htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="refresh" content={`0; url=${target}`} />
     <meta name="robots" content="noindex" />
-    <title>Yernazar Altynbekov</title>
+    <title>{t.profile.name}</title>
     <link rel="canonical" href={target} />
     <style>
       body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #151312; color: #fff; font-family: system-ui, sans-serif; }
@@ -19,6 +20,6 @@ const target = localePath(defaultLocale);
     </style>
   </head>
   <body>
-    <p><a href={target}>Yernazar Altynbekov →</a></p>
+    <p><a href={target}>{t.profile.name} <span aria-hidden="true">→</span></a></p>
   </body>
 </html>

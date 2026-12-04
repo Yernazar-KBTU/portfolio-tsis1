@@ -85,6 +85,12 @@ const cards = [
     flex-direction: column;
     gap: var(--s-3);
   }
+  .hero__info:lang(ru) {
+    --fs-h1: clamp(2rem, 10cqi, 4.5rem);
+  }
+  .hero__info:lang(kk) {
+    --fs-h1: clamp(2rem, 9cqi, 4.25rem);
+  }
   .hero__lead {
     max-width: 470px;
     font-size: var(--fs-lead);
@@ -92,8 +98,10 @@ const cards = [
     color: var(--c-muted);
   }
   .stats {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+    width: 100%;
+    max-width: 530px;
     gap: var(--s-8);
   }
   .stat {
@@ -115,10 +123,11 @@ const cards = [
 
   .hero__cards {
     display: grid;
-    grid-template-columns: 300fr 366fr;
+    grid-template-columns: minmax(0, 300fr) minmax(0, 366fr);
     gap: var(--s-7);
   }
   .fcard {
+    container-type: inline-size;
     position: relative;
     isolation: isolate;
     overflow: hidden;
@@ -182,6 +191,16 @@ const cards = [
   .fcard__title {
     padding-right: 44px;
   }
+  @container (max-width: 14.5rem) {
+    .fcard__title:is(:lang(ru), :lang(kk)) {
+      padding-right: 0;
+      font-size: clamp(1.25rem, 12.5cqi, var(--fs-card));
+    }
+    .fcard__btn:is(:lang(ru), :lang(kk)) {
+      position: static;
+      align-self: flex-end;
+    }
+  }
   .fcard:hover .fcard__btn,
   .fcard:focus-visible .fcard__btn {
     background: var(--c-ink);
@@ -202,8 +221,7 @@ const cards = [
       max-width: 560px;
     }
     .stats {
-      justify-content: center;
-      width: min(100%, 480px);
+      max-width: 480px;
       margin-inline: auto;
     }
     .stat {
@@ -216,11 +234,10 @@ const cards = [
       gap: 70px;
     }
     .stats {
-      gap: 26px;
-      flex-wrap: nowrap;
+      gap: var(--s-3) var(--s-1);
     }
-    .stat {
-      flex: 1;
+    .stats:lang(kk) {
+      column-gap: 0;
     }
     .stat__label {
       font-size: var(--fs-small);
@@ -232,7 +249,7 @@ const cards = [
       min-height: 212px;
     }
   }
-  @media (max-width: 559.98px) {
+  @media (max-width: 35rem) {
     .hero__cards {
       grid-template-columns: 1fr;
     }

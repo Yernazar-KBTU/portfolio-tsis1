@@ -7,8 +7,8 @@
 | Lenis 1.3.27 (+ its `lenis.css`) | smooth scrolling, shipped in the JS/CSS bundle (D14) | MIT | https://github.com/darkroomengineering/lenis |
 | Poppins (via @fontsource/poppins 5.3.0) | Latin text, self-hosted woff2 | SIL Open Font License 1.1 | Indian Type Foundry / Google Fonts |
 | Montserrat (via @fontsource/montserrat 5.3.0) | Cyrillic text for future KZ/RU pages, self-hosted woff2 | SIL Open Font License 1.1 | Julieta Ulanovsky / Google Fonts |
-| Lucide icons (lucide-static 1.87.0) | UI icons (house, graduation-cap, folder-git-2, book-open, code-xml, send, network, arrow-right, arrow-up-right, dumbbell, copy), path data inlined at build time | ISC | https://lucide.dev |
-| Simple Icons 16.39.0 | GitHub and Telegram marks (path data inlined) | CC0 1.0 (brand marks remain trademarks of their owners; used only to link to the profiles) | https://simpleicons.org |
+| Lucide icons (lucide-static 1.87.0) | UI icons and the neutral `message-circle` glyph for ChatGPT Pro, SVG inlined at build time | ISC | https://lucide.dev |
+| Simple Icons 16.39.0 | GitHub and Telegram profile marks, plus TypeScript, JavaScript, React, Python, C++, HTML5, CSS, Git, GitHub, WordPress, Webflow and Claude in What I Use. SVG paths are inlined at build time. | CC0 1.0 (brand marks remain trademarks of their owners) | https://simpleicons.org |
 | LinkedIn "in", Instagram and e-mail glyphs | drawn for this site in `Icon.astro` (2 px strokes: rounded square + letters; rounded square + lens + dot; envelope) | own work (Instagram is a trademark of Meta; the glyph is used only to link to the profile) | - |
 | Web3Forms (service, not code) | delivers contact-form messages to the student's mailbox, only when an access key is set (D13) | free plan, their terms and privacy policy | https://web3forms.com |
 | @playwright/test 1.65.2 | tests (dev only) | Apache-2.0 | https://playwright.dev |
@@ -32,6 +32,9 @@ Layout, rhythm, colour mood and motion are inspired by the Framer template "Sawa
 used; the study notes are in `../research/SAWAD_NOTES.md`.
 
 ## Own work
+
+`public/images/what-i-use-devices.webp` is an optimized copy of the user-supplied
+`what-i-use-devices.jpg`, a generated illustration of the four devices listed in My setup.
 
 Project screenshots in `public/images/projects/` are captures of the student's own products
 (sources and licences in `content-sources.md`, "Project screenshots"). The VoroniX landing

@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#f46c38"/><text x="32" y="42" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="#151312">YA</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="0" y="0" width="64" height="64" rx="13" fill="#fff"/>
+  <polygon fill="#000" points="9,17 17,17 25,31 33,17 41,17 29,39 29,48 21,48 21,39"/>
+  <polygon fill="#000" points="33,48 45,21 51,21 62,48 54,48 48,31 41,48"/>
+  <polygon fill="#000" points="39,39 56,39 58,45 37,45"/>
+</svg>

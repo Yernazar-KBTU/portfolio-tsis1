@@ -9,6 +9,7 @@
   --c-text: #ffffff;
   --c-muted: #998f8f;          /* 5.89:1 on bg */
   --c-ghost: #666468;          /* 3.16:1 on bg, large text only (decisions D7) */
+  --c-ghost-small: #858187;    /* 4.84:1 on bg */
   --c-accent: #3fc1c9;         /* bright teal on dark bg: links, active nav, chips */
   --c-accent-hover: #35a9b0;
   --c-accent-fill: #1f8a91;    /* filled teal surfaces with white text */
@@ -18,11 +19,29 @@
   --c-ink: #151312;            /* text on teal / sand / white */
   --c-card: #ffffff;
   --c-card-muted: #6a6b6e;     /* 5.33:1 on white */
+  --c-featured-bg: #4a1825;   /* wine tone based on the profile photo background */
+
+  /* What I Use */
+  --c-use-panel: #1b1817;
+  --c-use-text: #f5ece4;
+  --c-use-line: rgb(245 236 228 / 0.13);
+  --c-brand-typescript: #478cdd;
+  --c-brand-javascript: #f7df1e;
+  --c-brand-react: #61dafb;
+  --c-brand-python: #579cdc;
+  --c-brand-cplusplus: #569de0;
+  --c-brand-html5: #ef683c;
+  --c-brand-css: #ad87ef;
+  --c-brand-git: #f7654b;
+  --c-brand-webflow: #4d8aff;
+  --c-brand-claude: #e78d6a;
 
   /* type */
   --font: "Site Sans", "Site Sans Fallback", system-ui, sans-serif;
-  --fs-h1: clamp(3.25rem, 1.2rem + 6.6vw, 6.875rem);   /* 52 -> 110 */
-  --fs-h2: clamp(2.625rem, 1.2rem + 4.7vw, 5.625rem);  /* 42 -> 90 */
+  --fs-h1: clamp(3.25rem, min(15.8cqi, 1.2rem + 6.6vw), 6.875rem);
+  --fs-h2: clamp(2.625rem, min(15.7cqi, 1.2rem + 4.7vw), 5.625rem);
+  --fs-h2-ru: clamp(1.5rem, 11.5cqi, 5rem);
+  --fs-h2-kk: clamp(1.5rem, 12.6cqi, 5.25rem);
   --fs-stat: 4.375rem;    /* 70, 50 on phones (measured) */
   --fs-name: 2.25rem;     /* 36 */
   --fs-title: clamp(1.125rem, 0.75rem + 1vw, 1.625rem);/* 18 -> 26 */

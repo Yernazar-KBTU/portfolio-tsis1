@@ -15,8 +15,9 @@ Status: all items are `public` there. Items marked *confirm* are in `../open_ite
 | School No. 35, Ust-Kamenogorsk, pre-school class to grade 11, graduated with honours, favourite subjects, extra English courses, maths competitions (no results claimed) (`education.items[1]`, `milestones`) | §2, §9 |
 | Completed subjects list, Software Engineering current (`subjects`) | §3 (Cybersecurity left out: `[FILL]`) |
 | Projects VoroniX, VoroniX.ai, VoroniX AI, Ritm, Smart Campus: descriptions and stacks (`projects.items`) | §5 (README facts) |
-| Skills: Python since school, C++, JS, TS, HTML/CSS, React, WordPress and Webflow (No-code / CMS), Git/GitHub, own AI agents from an LLM API, deep learning basics, AI coding agents, video editing with Alight Motion/CapCut (`skills.items`) | §6 |
-| Languages: Kazakh native, Russian native, English B2, preparing for IELTS (no score) (`skills.languages`) | §7 |
+| What I Use: Python, C++, JS, TS, HTML/CSS, React, WordPress, Webflow, Git/GitHub, own AI agents from an LLM API, deep learning basics, AI coding agents, video editing with Alight Motion/CapCut (`skills.tech`, `skills.aiSkills`, `skills.videoEditing`) | §6 |
+| MacBook Air 15″ · M2 · Midnight, iPhone 15 Pro · Black Titanium, AirPods 4, Magic Mouse · Black, Claude Pro and ChatGPT Pro (`skills.devices`, `skills.aiTools`) | Owner's confirmation in the What I Use brief |
+| Languages: Kazakh native, Russian native, English B2, preparing for IELTS (no score) (`skills.languages`, `skills.ielts`) | §7 |
 | Gym: 25 pull-ups, 6 bar muscle-ups, +12 kg x 12, 100 push-ups (`beyond.gym`) | §8 |
 | Startups, self-learning with YouTube, judo and dance a few months in school, films/series, drawing, books (`beyond`) | §8 |
 | Activities: exam-prep websites & sessions (author, tutor), own startups (founder/developer) (`milestones.activities`) | §10 |
