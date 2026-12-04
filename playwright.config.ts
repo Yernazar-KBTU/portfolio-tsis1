@@ -17,7 +17,15 @@ export default defineConfig({
   use: { baseURL: BASE_URL, trace: 'retain-on-failure' },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
-    { name: 'mobile', use: { ...devices['Pixel 7'], viewport: { width: 390, height: 844 } }, grep: /@mobile/ }
+    { name: 'mobile', use: { ...devices['Pixel 7'], viewport: { width: 390, height: 844 } }, grep: /@mobile/ },
+    // T23 browser compatibility (tests/compat.spec.ts). Needs `npx playwright install webkit`.
+    // Firefox is opt-in (COMPAT_FIREFOX=1): its headless build could not create a profile in the sandbox of
+    // the 2026-12-05 run.
+    ...(process.env.COMPAT_FIREFOX
+      ? [{ name: 'firefox', use: { ...devices['Desktop Firefox'], viewport: { width: 1440, height: 900 } }, grep: /@compat/ }]
+      : []),
+    { name: 'webkit', use: { ...devices['Desktop Safari'], viewport: { width: 1440, height: 900 } }, grep: /@compat/ },
+    { name: 'iphone', use: { ...devices['iPhone 13'] }, grep: /@compat/ }
   ],
   webServer: isLocal
     ? [
