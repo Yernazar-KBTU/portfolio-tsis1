@@ -31,5 +31,8 @@ used; the study notes are in `../research/SAWAD_NOTES.md`.
 
 ## Own work
 
+Project screenshots in `public/images/projects/` are captures of the student's own projects
+(sources and licences in `content-sources.md`, "Project screenshots").
+
 All texts (from the student's facts), the "YA" photo slot, card line art, typographic tiles,
 favicon, CSS and TypeScript in `src/` were written for this site.
