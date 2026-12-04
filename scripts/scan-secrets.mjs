@@ -46,7 +46,12 @@ for (const line of patch.split('\n')) {
   if (!line.startsWith('+') || line.startsWith('+++')) continue;
   if (/\.(png|jpe?g|webp|avif|woff2?)$/.test(file)) continue;
   const text = line.slice(1);
-  for (const [name, re] of rules) if (re.test(text)) findings.push([name, `${commit} ${file}`, text.trim().slice(0, 140)]);
+  for (const [name, re] of rules) {
+    if (!re.test(text)) continue;
+    // never repeat the private value itself in the output
+    const shown = name === 'Student ID' ? text.trim().replace(re, '[redacted ID]') : text.trim();
+    findings.push([name, `${commit} ${file}`, shown.slice(0, 140)]);
+  }
   for (const m of text.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g)) {
     const e = m[0].toLowerCase();
     if (allowedEmails.has(e) || /@(example|users\.noreply\.github)\./.test(e) || /\.(png|svg|webp|jpg|woff2?)$/.test(e)) continue;

@@ -13,6 +13,9 @@
 | Web3Forms (service, not code) | delivers contact-form messages to the student's mailbox, only when an access key is set (D13) | free plan, their terms and privacy policy | https://web3forms.com |
 | @playwright/test 1.65.2 | tests (dev only) | Apache-2.0 | https://playwright.dev |
 | @axe-core/playwright 4.14.1 | accessibility tests (dev only) | MPL-2.0 | https://github.com/dequelabs/axe-core-npm |
+| Mermaid 12.4.1 | renders the UML/Mermaid diagrams of `docs/report/` locally (dev only, `scripts/render-diagrams.mjs`) | MIT | https://mermaid.js.org |
+| marked 18.4.0 | Markdown → HTML for the README banner and the submission PDFs (dev only, `scripts/build-submission.mjs`) | MIT | https://marked.js.org |
+| Playwright WebKit / Chromium browser builds | test browsers (T23) and PDF rendering (dev only) | Apache-2.0 (Playwright); WebKit LGPL/BSD | https://playwright.dev |
 | Lighthouse 13.7.0 | audit, run once with `npx` (not a dependency) | Apache-2.0 | https://github.com/GoogleChrome/lighthouse |
 
 ## Agent skills used while building (not shipped)
