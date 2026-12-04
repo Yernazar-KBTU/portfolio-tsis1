@@ -7,3 +7,4 @@ test-results/
 playwright-report/
 tests/results/screens/
 .DS_Store
+.env.deploy
