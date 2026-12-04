@@ -8,7 +8,7 @@ const rules = [
   ['placeholder [FILL]', /\[FILL/i],
   ['lorem ipsum', /lorem/i],
   ['TODO/FIXME', /\b(TODO|FIXME|TBD)\b/],
-  ['student ID', /24B031629/i],
+  ['student ID', /\b\d{2}B\d{6}\b/i],
   ['phone number', /\+?7[\s-]?\(?7\d{2}\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}/],
   ['template claim: years of experience', /years of experience/i],
   ['template claim: clients', /(\+\s?\d+\s+clients|worldwide clients|happy clients|projects completed)/i],

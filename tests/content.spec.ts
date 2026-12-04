@@ -11,7 +11,7 @@ test.describe('T09 content truth and privacy', () => {
     ['[FILL] placeholder', /\[FILL/i],
     ['lorem ipsum', /lorem ipsum/i],
     ['TODO', /\bTODO\b/],
-    ['student ID', /24B031629/i],
+    ['student ID', /\b\d{2}B\d{6}\b/i],
     ['phone number', /\+7[\s(-]*7\d{2}/],
     ['template numbers', /years of experience|projects completed|worldwide clients/i],
     ['template text', /Aaabad|Templyo|PixelForge|NajmAI/i],
