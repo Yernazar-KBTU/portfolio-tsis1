@@ -4,6 +4,9 @@ import { defineConfig, devices } from '@playwright/test';
 //   BASE_URL=https://<subdomain>.freedev.app npm run test:live
 const BASE_URL = process.env.BASE_URL ?? 'http://localhost:4321';
 const isLocal = !process.env.BASE_URL;
+// Second local build with a fake Web3Forms key, only for the contact-form tests (tests/contact.spec.ts).
+// The production build has no key, so it renders no form. fetch to Web3Forms is mocked in the tests.
+export const FORM_PORT = 4323;
 
 export default defineConfig({
   testDir: './tests',
@@ -17,6 +20,14 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 7'], viewport: { width: 390, height: 844 } }, grep: /@mobile/ }
   ],
   webServer: isLocal
-    ? { command: 'npm run preview', url: 'http://localhost:4321/en/', reuseExistingServer: true, timeout: 60_000 }
+    ? [
+        { command: 'npm run preview', url: 'http://localhost:4321/en/', reuseExistingServer: true, timeout: 60_000 },
+        {
+          command: `npm run build:formtest && npx astro preview --outDir dist-formtest --port ${FORM_PORT} --ignore-lock`,
+          url: `http://localhost:${FORM_PORT}/en/`,
+          reuseExistingServer: false,
+          timeout: 120_000
+        }
+      ]
     : undefined
 });

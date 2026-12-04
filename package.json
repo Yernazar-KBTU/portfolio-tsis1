@@ -9,6 +9,7 @@
     "dev": "npm run fonts && astro dev",
     "build": "npm run fonts && astro build && node scripts/postbuild.mjs",
     "preview": "astro preview --port 4321",
+    "build:formtest": "CONTACT_FORM_TEST_KEY=00000000-0000-4000-8000-000000000000 astro build --outDir dist-formtest && node scripts/postbuild.mjs dist-formtest",
     "test": "playwright test",
     "test:live": "playwright test --project=chromium",
     "check:content": "node scripts/check-content.mjs"

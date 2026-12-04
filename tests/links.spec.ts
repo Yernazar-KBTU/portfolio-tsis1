@@ -14,6 +14,7 @@ test('T04 every internal link resolves and every new-tab link is safe', async ({
       expect(a.href.trim(), `empty href on ${p}`).not.toBe('');
       expect(a.href).not.toBe('#');
       if (a.target === '_blank') expect(a.rel).toContain('noopener');
+      if (a.href.startsWith('mailto:')) continue; // e-mail links are checked in contact.spec.ts
       if (/^https?:/.test(a.href)) external.add(a.href);
       else if (a.href.startsWith('#')) {
         const id = a.href.slice(1);
@@ -28,6 +29,6 @@ test('T04 every internal link resolves and every new-tab link is safe', async ({
   // external links: only https, only the expected hosts
   for (const href of external) {
     expect(href.startsWith('https://')).toBe(true);
-    expect(new URL(href).hostname).toMatch(/(^|\.)github\.com$|(^|\.)linkedin\.com$/);
+    expect(new URL(href).hostname).toMatch(/(^|\.)github\.com$|(^|\.)linkedin\.com$|(^|\.)instagram\.com$|(^|\.)web3forms\.com$/);
   }
 });

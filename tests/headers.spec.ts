@@ -17,6 +17,20 @@ test.describe('T17 server config and CSP', () => {
     expect(h).toContain('Options -Indexes');
   });
 
+  test('CSP allows Web3Forms only in connect-src and form-action', () => {
+    const csp = htaccess().match(/Content-Security-Policy "([^"]+)"/)![1];
+    const directives = Object.fromEntries(
+      csp.split(';').map((d) => d.trim()).filter(Boolean).map((d) => [d.split(/\s+/)[0], d.split(/\s+/).slice(1)])
+    );
+    expect(directives['connect-src']).toEqual(["'self'", 'https://api.web3forms.com']);
+    expect(directives['form-action']).toEqual(["'self'", 'https://api.web3forms.com']);
+    for (const [name, values] of Object.entries(directives)) {
+      if (name === 'connect-src' || name === 'form-action') continue;
+      expect(values.join(' '), name).not.toContain('web3forms');
+    }
+    expect(csp).not.toContain('mailto:');
+  });
+
   test('pages run under the production CSP without violations', async ({ page }) => {
     const csp = htaccess().match(/Content-Security-Policy "([^"]+)"/)![1].replace(' upgrade-insecure-requests', '');
     await page.route('**/*', async (route) => {

@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-formtest/
 .astro/
 public/fonts/
 test-results/
