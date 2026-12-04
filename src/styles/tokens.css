@@ -107,3 +107,40 @@
 
 /* Breakpoints (same ranges as the reference):
    phone < 810px | tablet 810-1079px | desktop small 1080-1439px | desktop >= 1440px */
+
+/* ---------- Contextual KBTU accent theme (decisions D22) ----------
+   While the visitor reads Education + Subjects, src/scripts/kbtu-theme.ts sets
+   html[data-theme-accent="kbtu"]. Only the accent tokens change: background, text, the white card and
+   the layout stay. Colours come from the student's KBTU photo (gold string lights, red bows, snow);
+   contrast checked in D22. Registering the tokens as <color> lets the browser interpolate them, so every
+   place that uses them fades together. Browsers without @property switch instantly (fallback). */
+@property --c-accent { syntax: '<color>'; inherits: true; initial-value: #3fc1c9; }
+@property --c-accent-hover { syntax: '<color>'; inherits: true; initial-value: #35a9b0; }
+@property --c-accent-fill { syntax: '<color>'; inherits: true; initial-value: #1f8a91; }
+@property --c-accent-on-light { syntax: '<color>'; inherits: true; initial-value: #136e74; }
+@property --c-accent-pill { syntax: '<color>'; inherits: true; initial-value: #e1eeed; }
+@property --c-sand { syntax: '<color>'; inherits: true; initial-value: #e9dcc0; }
+@property --c-featured-bg { syntax: '<color>'; inherits: true; initial-value: #4a1825; }
+
+:root[data-theme-accent='kbtu'] {
+  --c-accent: #e8b64a;          /* gold string light: 9.90:1 on bg, ink on it 9.90:1 */
+  --c-accent-hover: #d4a23c;    /* 7.97:1 on bg */
+  --c-accent-fill: #c8323a;     /* bow red: white text 5.29:1 */
+  --c-accent-on-light: #8a5f0e; /* deep gold: 5.64:1 on white, 4.76:1 on the pill (#9a6b12 gave 3.96) */
+  --c-accent-pill: #f6ebd3;
+  --c-sand: #efe6d8;            /* warm snow: ink 14.98:1 */
+  --c-featured-bg: #45141a;     /* VoroniX row, deep bow red: muted text 4.88:1, white 15.35:1 */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    transition:
+      --c-accent 0.6s var(--ease-soft),
+      --c-accent-hover 0.6s var(--ease-soft),
+      --c-accent-fill 0.6s var(--ease-soft),
+      --c-accent-on-light 0.6s var(--ease-soft),
+      --c-accent-pill 0.6s var(--ease-soft),
+      --c-sand 0.6s var(--ease-soft),
+      --c-featured-bg 0.6s var(--ease-soft);
+  }
+}
