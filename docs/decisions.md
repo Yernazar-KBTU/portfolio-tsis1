@@ -95,6 +95,8 @@ recorded here as the brief requires.
   Real screenshots can replace the tiles later (one field in the content).
 - Update 2026-12-04: in **Projects** the tiles are replaced by real screenshots and a hover
   preview (D12). The Skills section keeps its monogram tiles.
+- Update 2026-12-05: the Skills section became "What I Use" (D18) and now shows brand marks from
+  Simple Icons instead of monograms, on the student's request. The trademark note above still applies.
 
 ## D9 - Teal accent palette instead of orange
 
@@ -280,3 +282,102 @@ Date: 2026-12-04 (prompt 04). Replaces D3.
   is off for reduced motion, and touch is untouched); scroll position is animated by JS, so a
   heavy main thread would make wheel scrolling stutter where native scrolling would not (TBT stays
   under 20 ms, Lighthouse 100). Back/Forward use the browser's own scroll restoration.
+
+## D15 - Monochrome "Split YA" favicon
+
+- Context: the favicon was "YA" set in Arial on the old orange (`#f46c38`) square, left over from the first
+  design; it no longer matched the teal design and depended on a system font. Recorded 2026-12-05 from
+  ChatGPT/Codex prompt 08 (evidence 15).
+- Options: (a) keep the orange text icon; (b) white-on-black monogram; (c) four black-and-white sketches by
+  ChatGPT: №1 "Split YA", №2 "Kirishima" (ChatGPT's recommendation), №3 terminal, №4 spark
+  (`evidence/chatgpt-codex/0[1-4]-*.svg`).
+- Choice: **№1 "Split YA"** (the student's pick): black offset Y and A drawn as polygons on a white rounded square
+  (`public/favicon.svg`, 64×64 viewBox, no font).
+- Trade-off: black on white is plain and does not echo the teal accent, but it reads at 16 px in light and dark
+  browser tabs and has no font dependency. The "YA" initials on the profile card are a separate element and did not
+  change.
+
+## D16 - Three full languages: EN, RU, KZ
+
+- Context: TSIS01 requires Kazakh, Russian and English versions. CLAUDE.md said "English only for now" for the
+  first run; ChatGPT/Codex prompt 09 (2026-12-04) explicitly lifted that (evidence 16).
+- Choice: `locales = ['en', 'ru', 'kk']` in `src/i18n/config.ts`, full dictionaries `ru.ts` and `kk.ts` with the
+  same keys as `en.ts` (enforced by `tests/i18n.spec.ts`); routes `/en/`, `/ru/`, `/kk/`; language code `kk`
+  (ISO 639-1, `lang="kk"`, `hreflang="kk"`) but the visible label **KZ**, which people in Kazakhstan expect;
+  per-locale 404 pages (`src/pages/[lang]/404.astro`); the switcher keeps the current page and, with JS, a
+  shared section anchor. English stays the default and `/` redirects to `/en/`.
+- Trade-off: three dictionaries to keep in sync; the RU and KZ texts are machine-written (Codex) and still need
+  the student's proofreading (open item). Long Cyrillic words broke the English-tuned layout, fixed in D19.
+
+## D17 - VoroniX as a burgundy row, not an expandable card
+
+- Context: the student wanted the main project to stand out, in the burgundy of his profile-photo background.
+  Prompt 09 (2026-12-04) built a separate featured card with a native `<details>` disclosure ("Подробнее о
+  VoroniX") holding a README summary and its own GitHub link (evidence 16-17).
+- What went wrong: prompt 09 allowed switching the cursor-following preview off for the featured card, so VoroniX
+  (the first and most important row) lost the screenshot preview that every other row has (D12). Prompt 10
+  restored the preview on the card head and hid it over the disclosure and the link. Two minutes later the student
+  decided the expansion was not worth it.
+- Options: (a) expandable card with a preview zone on its head (prompt 10); (b) an ordinary project row with only
+  a different background (prompt 11).
+- Choice: **(b)**. VoroniX goes through the same `<li>`/`.prow`/link/preview code as the other projects, with one
+  modifier class `pitem--featured` and the token `--c-featured-bg: #4a1825` (a lighter wine tone based on the
+  photo background `#300201`). The row stays fully opaque on hover so the description keeps 4.61:1 contrast.
+  `projects.featured` was removed from all dictionaries.
+- Why the expandable version was dropped: it broke the consistency of the list (one row behaved differently from
+  the rest), it needed a second preview zone, extra hit-testing and hide/show rules around the disclosure, and the
+  README summary was a long, translated, unverified-by-the-student text about a team project. The student preferred
+  "as before, just burgundy". The full README stays one click away on GitHub.
+- Trade-off: less information about VoroniX on the page itself; much less code and no special cases in the
+  preview script.
+
+## D18 - "What I Use" replaces "Skills & Languages"
+
+- Context: the student found the skills block boring and wanted a personal "what I use" block with his devices,
+  AI subscriptions, stack and languages. ChatGPT made four mock-ups; the student chose the one with separate panels
+  and logos (`evidence/chatgpt-codex/what-i-use-with-logos.png`). Prompt 13, 2026-12-05 (evidence 19).
+- Choice: four panels under the existing `#skills` anchor: **My setup** (MacBook Air 15″ M2 Midnight, iPhone 15
+  Pro Black Titanium, AirPods 4, Magic Mouse Black, with one illustration `public/images/what-i-use-devices.webp`,
+  28 KB), **Tech stack** (Simple Icons marks with live-text names), **AI tools** (Claude Pro with its Simple Icons
+  mark; ChatGPT Pro with a neutral Lucide chat icon because Simple Icons has no OpenAI mark and the OpenAI brand
+  rules were not checked), **Languages** (KZ / RU / EN with levels and the IELTS note, see D20). All labels are
+  dictionary text; icons that repeat a label are `aria-hidden`.
+- Trade-off: brand marks are trademarks (used only to name the tool, not to suggest endorsement; recorded in
+  `docs/licenses.md`); the device picture is an AI-generated illustration, not a photo of the student's own
+  devices. The device and subscription facts come from the student's chat with ChatGPT, not yet from
+  `about/about_me.md` (open item, CLAUDE.md rule 1).
+
+## D19 - Headings sized by column width for long Cyrillic words
+
+- Context: after D16 the RU/KZ pages broke words mid-word ("ОБРАЗОВАН / ИЕ"), the hero took four lines and a course
+  name overflowed its card (prompt 12, evidence 18).
+- Choice: heading sizes follow the width of their column (container-based sizing) instead of the viewport, with
+  `:lang()` tweaks for RU/KZ; ordinary words in headings may not be split (no `overflow-wrap: anywhere` there);
+  the Subjects grid picks its column count from the section width; text is never hidden with `overflow: hidden`.
+  Guarded by the "localized headings and card text" tests (DOM-Range text bounds, whole-word checks, 320-1920 px,
+  200% root font size).
+- Trade-off: RU/KZ headings are visibly smaller than the English ones; on narrow phones `(404)` may take a third
+  line.
+
+## D20 - Language cards with CSS flag strips
+
+- Context: on the live site the "Languages" heading shared a row with the three cards and broke as "Language" +
+  "s"; the student also wanted the KZ/RU/EN badges in flag colours instead of plain teal (prompt 14, evidence 21).
+- Choice: the heading sits above the cards on its own line; the grid is `auto-fit` with a 11rem minimum; each code
+  is a small plain-text badge with a decorative `::after` strip drawn in CSS from six `--c-flag-*` tokens
+  (KZ sky blue with a gold dot, RU white/blue/red bands, EN navy with red/white crosses). No emoji, no images, no
+  external resources; the badge is `aria-hidden` and the language name next to it is real text.
+- Trade-off: the strips are simplified symbols, not accurate flags (the Union Jack especially). The cards show
+  languages the student speaks; they are not a language switcher.
+
+## D21 - Private GitHub repository and InfinityFree hosting at yernazar.freedev.app
+
+- Context: CLAUDE.md rule 7 said "do not create a GitHub remote or push; the student does that later". On
+  2026-12-05 the student asked ChatGPT to create a repository and later to publish the site for free (evidence 20).
+- Choice: private repository `Yernazar-KBTU/portfolio-tsis1` (`main`, first commit pushed `b788073`); hosting on
+  the InfinityFree free plan at **https://yernazar.freedev.app** (the subdomain picked by ChatGPT after "make a nice
+  link"; fallback was `kirishima.freedev.app`), deployed by uploading a ZIP of `dist/` to `htdocs`. GitHub Pages
+  was not used: it needs a public repository on the free plan, and TSIS01 asks for InfinityFree.
+- Trade-off: the deploy is manual (ZIP upload in the file manager), so the live site can lag behind `main`; the
+  first push put prompts 08-13 into one large commit (34 files) instead of small Conventional Commits, and it is
+  not rewritten because it is already pushed. Later commits are small again (`03f9caf`).
