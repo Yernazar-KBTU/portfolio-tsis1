@@ -1,10 +1,11 @@
 ---
 // Inline SVG icons, resolved at build time (no icon font, no extra request).
-// UI icons: Lucide (ISC). Brand marks: Simple Icons (CC0). LinkedIn: own "in" glyph
-// (Simple Icons removed it), drawn here.
+// UI icons: Lucide (ISC). Brand marks: Simple Icons (CC0) for GitHub and Telegram.
+// Own glyphs drawn here, all in the same 2 px stroke style: LinkedIn "in" (Simple Icons removed it),
+// Instagram (rounded square, lens, flash dot) and e-mail (envelope).
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
-import { siGithub, siTelegram, siInstagram } from 'simple-icons';
+import { siGithub, siTelegram } from 'simple-icons';
 
 interface Props {
   name: string;
@@ -15,8 +16,14 @@ const { name, size = 20, class: className } = Astro.props;
 
 const brands: Record<string, string> = {
   github: siGithub.path,
-  telegram: siTelegram.path,
-  instagram: siInstagram.path
+  telegram: siTelegram.path
+};
+
+const own: Record<string, string> = {
+  linkedin:
+    '<rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7M7 7v.01M11 17v-7M11 13.5c0-2 1.2-3.5 3-3.5s3 1.2 3 3.2V17" />',
+  instagram: '<rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.25"/><path d="M17.5 6.5v.01"/>',
+  email: '<rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M3 7l9 6.25L21 7"/>'
 };
 
 let body = '';
@@ -24,9 +31,8 @@ let filled = false;
 if (brands[name]) {
   body = `<path d="${brands[name]}"/>`;
   filled = true;
-} else if (name === 'linkedin') {
-  body =
-    '<rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7M7 7v.01M11 17v-7M11 13.5c0-2 1.2-3.5 3-3.5s3 1.2 3 3.2V17" />';
+} else if (own[name]) {
+  body = own[name];
 } else {
   const require = createRequire(import.meta.url);
   const file = require.resolve(`lucide-static/icons/${name}.svg`);
