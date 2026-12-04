@@ -27,7 +27,7 @@ Node.js 20+ and npm. Playwright browsers for the tests: `npx playwright install 
 
 ## Test results (local, 2026-12-04)
 
-- Playwright: 64 tests in 16 spec files (T01-T18), 63 passed + 1 skipped by design (the phone-only test on the desktop project) - `tests/results/last_run.txt`, HTML report in
+- Playwright: 65 tests in 16 spec files (T01-T18), 64 passed + 1 skipped by design (the phone-only test on the desktop project) - `tests/results/last_run.txt`, HTML report in
   `tests/results/html/`. Note: `content`, `headers` and `i18n` specs read `dist/`, so run `npm run build` first.
 - Lighthouse 13.7.0 (Google Chrome 158, headless): 100 / 100 / 100 / 100 on `/en/` mobile and desktop
   (2026-12-04, after the projects preview) and on `/en/privacy/` (2026-12-03) - `tests/results/lighthouse/`.

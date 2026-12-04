@@ -183,3 +183,10 @@ recorded here as the brief requires.
   Trade-off: a full-bleed screenshot shows less of a page than a framed one would let you
   scale down, so each capture is cropped to its hero or main screen. The VoroniX image depends on
   a background photo whose licence is not stated in the VoroniX source (open item).
+- **Update 2026-12-04: scrolling under a still cursor.** Browsers do not reliably fire pointer events
+  when the page scrolls under a mouse that does not move (Safari never; Chrome late), so the preview
+  did not open, switch or close until the mouse moved. The script now remembers the last mouse
+  position and, on `scroll` (one rAF per frame) and `scrollend` (120 ms timeout where missing),
+  hit-tests it with `elementFromPoint`: row -> open/switch, between rows -> keep, outside -> close
+  (unless a row has keyboard focus). It uses the same `show()`/`hide()` as the pointer listeners,
+  which stay for the fastest response. The site uses native scrolling (no Lenis/ScrollSmoother).

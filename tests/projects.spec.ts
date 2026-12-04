@@ -60,6 +60,60 @@ test.describe('T18 projects hover preview (desktop)', () => {
     expect(Math.abs(c.width / c.height - 1.6)).toBeLessThan(0.01);
   });
 
+  test('scrolling the list under a still cursor opens, switches and closes the preview', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto(HOME, { waitUntil: 'networkidle' });
+    const Y = 450;
+    // Park the list ~250 px below a fixed cursor point; the cursor sits above the list.
+    const x = await page.evaluate((Y) => {
+      const list = document.querySelector('[data-plist]')!;
+      window.scrollTo(0, list.getBoundingClientRect().top + window.scrollY - Y - 250);
+      const r = list.getBoundingClientRect();
+      return Math.round(r.left + r.width * 0.4);
+    }, Y);
+    await page.waitForTimeout(300);
+    await page.mouse.move(x, Y);
+    await expect(card(page)).toBeHidden();
+    // From here on, act like Safari: content scrolling under a still cursor fires no pointer or mouse
+    // events at all (Chromium sends synthetic ones, which would hide the bug). Capture listeners on
+    // window also see enter/leave events, which do not bubble.
+    await page.evaluate(() => {
+      for (const type of ['pointerover', 'pointerenter', 'pointermove', 'pointerout', 'pointerleave', 'mouseover', 'mouseenter', 'mousemove', 'mouseout', 'mouseleave'])
+        window.addEventListener(type, (e) => e.stopImmediatePropagation(), { capture: true });
+    });
+
+    // What is under the cursor right now: row index, -1 = inside the list between rows, null = outside.
+    const under = () =>
+      page.evaluate(([x, Y]) => {
+        const el = document.elementFromPoint(x, Y);
+        const row = el?.closest<HTMLElement>('.prow[data-preview]');
+        if (row) return Number(row.dataset.preview);
+        return el?.closest('[data-plist]') ? -1 : null;
+      }, [x, Y] as const);
+    const activeIndex = () =>
+      page.evaluate(() => [...document.querySelectorAll('.pp__tile')].findIndex((t) => t.classList.contains('is-active')));
+    // Wheel (no mouse.move) until `done` is true for what is under the cursor.
+    const wheelUntil = async (done: (u: number | null) => boolean) => {
+      for (let i = 0; i < 80; i++) {
+        if (done(await under())) return;
+        await page.mouse.wheel(0, 40);
+        await page.waitForTimeout(40);
+      }
+      throw new Error('never reached');
+    };
+
+    await wheelUntil((u) => u === 0);
+    await expect(card(page)).toBeVisible();
+    await expect.poll(activeIndex).toBe(0);
+
+    await wheelUntil((u) => u === 1);
+    await expect.poll(activeIndex).toBe(1);
+    await expect(card(page)).toBeVisible();
+
+    await wheelUntil((u) => u === null);
+    await expect(card(page)).toBeHidden({ timeout: 2000 });
+  });
+
   test('keyboard focus shows the preview; the preview is aria-hidden', async ({ page }) => {
     await page.goto(HOME, { waitUntil: 'networkidle' });
     await row(page, 1).focus();

@@ -158,14 +158,73 @@ function init(section: HTMLElement, pp: HTMLElement) {
   list.addEventListener('focusout', (e) => {
     if (!list.contains(e.relatedTarget as Node | null)) hide();
   });
-  // Keep an anchored preview next to its row while the page scrolls.
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (open && anchorRow) anchorTo(anchorRow);
+  // ---------- Content scrolling under a still cursor ----------
+  // Browsers do not reliably fire pointer events when the page scrolls under a mouse that does not
+  // move (Safari never does, Chrome late or not at all). So remember where the mouse is and, on
+  // scroll, hit-test that point ourselves. Same show()/hide() as the pointer path, so both agree.
+  let lastX = 0;
+  let lastY = 0;
+  let hasPointer = false;
+  document.addEventListener(
+    'pointermove',
+    (e) => {
+      if (e.pointerType !== 'mouse') return;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      hasPointer = true;
     },
     { passive: true }
   );
+  document.documentElement.addEventListener('pointerleave', () => (hasPointer = false));
+  window.addEventListener('blur', () => (hasPointer = false));
+
+  const keyboardHold = () => {
+    const a = document.activeElement;
+    return !!a && list.contains(a) && a.matches(':focus-visible');
+  };
+  const syncFromPoint = () => {
+    if (!canPreview.matches || !hasPointer) return;
+    const el = document.elementFromPoint(lastX, lastY); // the preview is pointer-events: none
+    const row = el?.closest<HTMLElement>('.prow');
+    if (row && list.contains(row)) {
+      if (reduce.matches) {
+        anchorTo(row);
+      } else {
+        if (!open) jump(lastX, lastY); // grow at the cursor
+        mouse.x = lastX;
+        mouse.y = lastY;
+        anchorRow = null;
+        follow = true;
+        kick();
+      }
+      show(row);
+    } else if (el && list.contains(el)) {
+      // inside the list between rows (group label, divider): keep the current state
+    } else if (open && !keyboardHold()) {
+      hide();
+    }
+  };
+
+  let scrollRaf = 0;
+  let scrollEndTimer = 0;
+  const hasScrollEnd = 'onscrollend' in window;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (open && anchorRow) anchorTo(anchorRow); // keyboard / reduced motion: stay next to the row
+      if (!scrollRaf)
+        scrollRaf = requestAnimationFrame(() => {
+          scrollRaf = 0;
+          syncFromPoint();
+        });
+      if (!hasScrollEnd) {
+        window.clearTimeout(scrollEndTimer);
+        scrollEndTimer = window.setTimeout(syncFromPoint, 120);
+      }
+    },
+    { passive: true }
+  );
+  if (hasScrollEnd) window.addEventListener('scrollend', syncFromPoint, { passive: true });
 
   // ---------- Mode switch (resize, docking a mouse, etc.) ----------
   const applyMode = () => {
