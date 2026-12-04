@@ -31,8 +31,10 @@ export const en = {
   profile: {
     name: 'Yernazar Altynbekov',
     initials: 'YA',
-    photoAlt: 'Photo placeholder with the initials YA',
+    photoAlt: 'Yernazar Altynbekov',
     nickname: 'aka Kirishima',
+    mbti: 'ENTJ-T',
+    mbtiTitle: 'Personality type (MBTI): ENTJ-T',
     bio: 'Information Systems student at KBTU, Almaty. From Ust-Kamenogorsk.'
   },
   hero: {

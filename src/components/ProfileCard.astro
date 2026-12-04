@@ -1,6 +1,6 @@
 ---
 // Sticky profile card (left column on desktop, first block on tablet/phone).
-// Photo slot shows the initials "YA" until a photo is chosen (CLAUDE.md rule 3).
+// Real photo (EXIF stripped, WebP + JPEG); the "YA" initials stay underneath as a fallback.
 import Icon from './Icon.astro';
 import { activeSocials } from '../config/site';
 import { getDict, type Locale } from '../i18n';
@@ -14,17 +14,31 @@ const t = getDict(locale);
 
 <aside class="profile" aria-label={t.a11y.profileLabel} data-load data-profile>
   <div class="profile__card">
-    <div class="profile__photo" role="img" aria-label={t.profile.photoAlt}>
-      <span class="profile__initials" aria-hidden="true">{t.profile.initials}</span>
-      <span class="corner corner--tl" aria-hidden="true"></span>
-      <span class="corner corner--tr" aria-hidden="true"></span>
-      <span class="corner corner--bl" aria-hidden="true"></span>
-      <span class="corner corner--br" aria-hidden="true"></span>
-      <svg class="profile__rings" viewBox="0 0 240 284" aria-hidden="true" focusable="false">
-        <circle cx="120" cy="142" r="70" />
-        <circle cx="120" cy="142" r="100" />
-        <circle cx="120" cy="142" r="130" />
-      </svg>
+    <svg class="profile__arcs" viewBox="0 0 344 520" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M-20 120 C 40 40, 110 10, 190 -20" />
+      <path d="M-20 330 C 30 300, 40 250, 20 200" />
+    </svg>
+    <div class="profile__frame">
+      <div class="profile__photo">
+        <span class="profile__initials" aria-hidden="true">{t.profile.initials}</span>
+        <picture>
+          <source srcset="/images/profile.webp" type="image/webp" />
+          <img
+            class="profile__img"
+            src="/images/profile.jpg"
+            alt={t.profile.photoAlt}
+            width="480"
+            height="568"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </picture>
+      </div>
+      <span class="profile__badge" title={t.profile.mbtiTitle}>
+        <span class="sr-only">{t.profile.mbtiTitle}</span>
+        <span aria-hidden="true">{t.profile.mbti}</span>
+      </span>
     </div>
     <p class="profile__name">{t.profile.name}</p>
     <p class="profile__nick"><span class="profile__dot" aria-hidden="true"></span>{t.profile.nickname}</p>
@@ -60,6 +74,9 @@ const t = getDict(locale);
     }
   }
   .profile__card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -70,6 +87,50 @@ const t = getDict(locale);
     color: var(--c-ink);
     text-align: center;
   }
+  .profile__arcs {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--c-accent-fill);
+    stroke-width: 1.5;
+    stroke-dasharray: 6 6;
+    opacity: 0.7;
+  }
+  .profile__frame {
+    position: relative;
+    margin-bottom: var(--s-2);
+  }
+  .profile__badge {
+    position: absolute;
+    left: -10px;
+    bottom: -10px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: var(--c-accent-on-light); /* white 12 px text needs 4.5:1 */
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    white-space: nowrap;
+    box-shadow: 0 0 0 3px var(--c-card);
+  }
+  .profile__img {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
   .profile__photo {
     position: relative;
     width: 240px;
@@ -79,8 +140,7 @@ const t = getDict(locale);
     display: grid;
     place-items: center;
     background:
-      radial-gradient(120% 90% at 30% 15%, #ff8a55 0%, var(--c-accent) 45%, #b8431a 100%);
-    margin-bottom: var(--s-2);
+      radial-gradient(120% 90% at 30% 15%, var(--c-accent) 0%, var(--c-accent-fill) 55%, var(--c-accent-on-light) 100%);
   }
   .profile__initials {
     position: relative;
@@ -91,29 +151,6 @@ const t = getDict(locale);
     line-height: 1;
     color: var(--c-ink);
   }
-  .profile__rings {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    fill: none;
-    stroke: rgb(21 19 18 / 0.18);
-    stroke-width: 1;
-    stroke-dasharray: 3 5;
-  }
-  .corner {
-    position: absolute;
-    width: 18px;
-    height: 18px;
-    border-color: var(--c-ink);
-    border-style: solid;
-    border-width: 0;
-    z-index: 1;
-  }
-  .corner--tl { top: 14px; left: 14px; border-top-width: 2px; border-left-width: 2px; }
-  .corner--tr { top: 14px; right: 14px; border-top-width: 2px; border-right-width: 2px; }
-  .corner--bl { bottom: 14px; left: 14px; border-bottom-width: 2px; border-left-width: 2px; }
-  .corner--br { bottom: 14px; right: 14px; border-bottom-width: 2px; border-right-width: 2px; }
 
   .profile__name {
     font-size: var(--fs-name);
@@ -127,7 +164,7 @@ const t = getDict(locale);
     gap: 8px;
     padding: 6px 12px;
     border-radius: 999px;
-    background: rgb(21 19 18 / 0.06);
+    background: var(--c-accent-pill);
     font-size: var(--fs-small);
     font-weight: 600;
     color: var(--c-accent-on-light);
@@ -170,11 +207,14 @@ const t = getDict(locale);
     }
   }
   @media (max-width: 809.98px) {
-    .profile__photo {
+    .profile__frame {
       width: 100%;
       max-width: 260px;
-      height: 185px;
       margin-bottom: 0;
+    }
+    .profile__photo {
+      width: 100%;
+      height: 240px;
     }
     .profile__initials {
       font-size: 72px;
