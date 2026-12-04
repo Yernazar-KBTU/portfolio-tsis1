@@ -1,5 +1,5 @@
-home mobile Performance 100 | Accessibility 100 | Best Practices 100 | SEO 100 | Agentic Browsing 100 TBT 30 ms LCP 1.7 s CLS 0
-home desktop Performance 100 | Accessibility 100 | Best Practices 100 | SEO 100 | Agentic Browsing 100 TBT 0 ms LCP 0.4 s CLS 0
+home mobile Performance 100 | Accessibility 100 | Best Practices 100 | SEO 100 | Agentic Browsing 100 TBT 16 ms LCP 1.4 s CLS 0.001   (2026-12-04, projects preview)
+home desktop Performance 100 | Accessibility 100 | Best Practices 100 | SEO 100 | Agentic Browsing 100 TBT 0 ms LCP 0.5 s CLS 0.000   (2026-12-04, projects preview)
 privacy mobile Performance 100 | Accessibility 100 | Best Practices 100 | SEO 100 | Agentic Browsing 100 TBT 0 ms LCP 1.5 s CLS 0
 privacy desktop Performance 100 | Accessibility 100 | Best Practices 100 | SEO 100 | Agentic Browsing 100 TBT 0 ms LCP 0.4 s CLS 0
 
@@ -8,3 +8,4 @@ Note: a first mobile run with Playwright's "Chrome for Testing" build gave Perfo
 (TBT 2.8 s from one 2.95 s "Unattributable" task, not from the site's scripts: the site script was 155 ms).
 The same page in the installed Google Chrome gave 100 twice (TBT 30-50 ms), and /en/privacy/ was 100 in both
 browsers. Taken as an artefact of the test browser build; re-check on the live site with PageSpeed Insights.
+Re-run 2026-12-04 for /en/ only (mobile + desktop), local `astro preview --port 4322`, same Lighthouse/Chrome; /en/privacy/ unchanged since 2026-12-03.
