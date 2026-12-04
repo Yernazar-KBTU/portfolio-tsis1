@@ -39,7 +39,7 @@ const previewIndex = new Map(previewed.map((p, i) => [p.key, i]));
                 <li class="pitem">
                   <Tag class="prow" {...linkAttrs} data-preview={pv ? previewIndex.get(p.key) : undefined}>
                     {pv && (
-                      <span class={`pthumb tone--${pv.tone}`}>
+                      <span class="pthumb">
                         <picture>
                           <source
                             type="image/webp"
@@ -96,7 +96,7 @@ const previewIndex = new Map(previewed.map((p, i) => [p.key, i]));
               {previewed.map((p) => {
                 const pv = projectPreviews[p.key];
                 return (
-                  <div class={`pp__tile tone--${pv.tone}`} data-key={p.key}>
+                  <div class="pp__tile" data-key={p.key}>
                     <img data-src={`${pv.image}.webp`} alt="" width="1200" height="750" decoding="async" />
                   </div>
                 );
@@ -193,22 +193,18 @@ const previewIndex = new Map(previewed.map((p, i) => [p.key, i]));
   .pthumb {
     grid-area: thumb;
     display: block;
-    padding: 5%;
-    border-radius: var(--r-md);
+    aspect-ratio: 16 / 10;
+    border-radius: var(--r-lg);
     overflow: hidden;
+    box-shadow: 0 0 0 1px var(--c-line);
   }
   .pthumb img {
     display: block;
     width: 100%;
-    height: auto;
-    border-radius: 4px;
-    box-shadow: 0 6px 18px rgb(0 0 0 / 0.25);
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
   }
-  .tone--teal { background: #123f42; }
-  .tone--deep { background: #16343d; }
-  .tone--moss { background: #1c3a35; }
-  .tone--paper { background: #d8d5cf; }
-  .tone--mint { background: #cfe6dc; }
 
   @media (max-width: 809.98px) {
     .prow {
@@ -279,12 +275,12 @@ const previewIndex = new Map(previewed.map((p, i) => [p.key, i]));
     z-index: 41;
   }
   .pp__inner {
-    width: clamp(10em, 27.5vw, 25em);
-    aspect-ratio: 1;
+    width: clamp(16em, 32vw, 30em);
+    aspect-ratio: 16 / 10;
     overflow: hidden;
     border-radius: var(--r-lg);
     background: var(--c-bg);
-    box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.6), 0 0 0 1px var(--c-line);
+    box-shadow: 0 30px 70px -18px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(255 255 255 / 0.1);
     transform: translate(-50%, -52%) scale(0);
     transition: transform 0.4s cubic-bezier(0.36, 0, 0.66, 0);
   }
@@ -315,19 +311,16 @@ const previewIndex = new Map(previewed.map((p, i) => [p.key, i]));
     transition: transform 0.6s cubic-bezier(0.45, 0, 0.55, 1); /* ~ power2.inOut */
   }
   .pp__tile {
-    display: grid;
-    place-items: center;
     flex: none;
     width: 100%;
-    aspect-ratio: 1;
-    padding: 11%;
+    aspect-ratio: 16 / 10;
   }
   .pp__tile img {
     display: block;
     width: 100%;
-    height: auto;
-    border-radius: 6px;
-    box-shadow: 0 12px 30px rgb(0 0 0 / 0.35);
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
   }
 
   @media (prefers-reduced-motion: reduce) {

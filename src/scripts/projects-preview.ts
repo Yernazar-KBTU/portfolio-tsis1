@@ -1,4 +1,4 @@
-// Projects hover preview (decision D12). One square card + one round "View" button per section.
+// Projects hover preview (decision D12). One 16:10 card + one round "View" button per section.
 // - Fine pointer, >= 810 px: the card and the button follow the cursor with a lerp loop
 //   (card k = 12, button k = 7, so the button runs ahead); the card grows in when the cursor enters
 //   the list and shrinks out when it leaves; the screenshot strip slides to the hovered row.
@@ -115,10 +115,12 @@ function init(section: HTMLElement, pp: HTMLElement) {
     anchorRow = row;
     follow = false;
     const r = row.getBoundingClientRect();
-    const size = cardInner.offsetWidth;
+    const w = cardInner.offsetWidth;
+    const h = cardInner.offsetHeight;
     const gap = 32;
-    const x = r.left - gap - size >= 16 ? r.left - gap - size / 2 : r.right - size / 2 - 24;
-    const y = Math.min(Math.max(r.top + r.height / 2, size * 0.52 + 16), window.innerHeight - size * 0.48 - 16);
+    const x = r.left - gap - w >= 16 ? r.left - gap - w / 2 : r.right - w / 2 - 24;
+    // the card sits at translate(-50%, -52%) around this point
+    const y = Math.min(Math.max(r.top + r.height / 2, h * 0.52 + 16), window.innerHeight - h * 0.48 - 16);
     jump(x, y);
   };
 

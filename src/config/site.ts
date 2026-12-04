@@ -42,17 +42,16 @@ export const heroStats = [24, 0, 3] as const;
 
 // Project screenshots (decision D12). `image` is the path without extension: the files are
 // <image>.webp/.jpg (1200x750, hover preview) and <image>-600 / -960 .webp/.jpg (inline thumbnail srcset).
-// `tone` picks the solid tile colour the screenshot sits on (CSS classes .tone--<tone> in
-// Projects.astro: no inline styles, the CSP forbids them). A project without an entry shows no image.
+// The screenshot fills the preview card and the thumbnail edge to edge (no frame, no tile colour).
+// A project without an entry shows no image.
 // Sources and licences: docs/content-sources.md, "Project screenshots".
 export interface ProjectPreview {
   image: string;
-  tone: 'teal' | 'deep' | 'moss' | 'paper' | 'mint';
 }
 export const projectPreviews: Record<string, ProjectPreview> = {
-  voronix: { image: '/images/projects/voronix', tone: 'teal' },
-  voronixAi: { image: '/images/projects/voronixAi', tone: 'deep' },
-  voronixModel: { image: '/images/projects/voronixModel', tone: 'moss' },
-  ritm: { image: '/images/projects/ritm', tone: 'paper' },
-  smartCampus: { image: '/images/projects/smartCampus', tone: 'mint' }
+  voronix: { image: '/images/projects/voronix' },
+  voronixAi: { image: '/images/projects/voronixAi' },
+  voronixModel: { image: '/images/projects/voronixModel' },
+  ritm: { image: '/images/projects/ritm' },
+  smartCampus: { image: '/images/projects/smartCampus' }
 };
