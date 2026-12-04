@@ -35,6 +35,31 @@ test.describe('T18 projects hover preview (desktop)', () => {
     await expect(card(page)).toBeHidden({ timeout: 2000 });
   });
 
+  test('no frame: every preview image fills its tile edge to edge', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' }); // no scale transition: measure the settled card
+    await page.goto(HOME);
+    await hoverRow(page, 0);
+    await expect(card(page)).toBeVisible();
+    const gaps = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('.pp__tile')].map((tile) => {
+        const t = tile.getBoundingClientRect();
+        const i = tile.querySelector('img')!.getBoundingClientRect();
+        return { key: tile.dataset.key, dw: Math.abs(t.width - i.width), dh: Math.abs(t.height - i.height), dx: Math.abs(t.left - i.left), dy: Math.abs(t.top - i.top), padding: getComputedStyle(tile).padding };
+      })
+    );
+    expect(gaps.length).toBe(5);
+    for (const g of gaps) {
+      expect(g.dw, g.key).toBeLessThanOrEqual(1);
+      expect(g.dh, g.key).toBeLessThanOrEqual(1);
+      expect(g.dx, g.key).toBeLessThanOrEqual(1);
+      expect(g.dy, g.key).toBeLessThanOrEqual(1);
+      expect(g.padding, g.key).toBe('0px');
+    }
+    // the card is the tile: same 16:10 box
+    const c = (await card(page).boundingBox())!;
+    expect(Math.abs(c.width / c.height - 1.6)).toBeLessThan(0.01);
+  });
+
   test('keyboard focus shows the preview; the preview is aria-hidden', async ({ page }) => {
     await page.goto(HOME, { waitUntil: 'networkidle' });
     await row(page, 1).focus();
@@ -91,6 +116,21 @@ test.describe('T18 projects hover preview (desktop)', () => {
   });
 });
 
+test('T18 project images are product screenshots, not GitHub captures @mobile', async ({ page }) => {
+  await page.goto(HOME);
+  const imgs = await page.evaluate(() =>
+    [...document.querySelectorAll('#projects img, #projects source')].map((el) => ({
+      refs: [el.getAttribute('src'), el.getAttribute('data-src'), el.getAttribute('srcset')].filter(Boolean).join(' '),
+      alt: el.getAttribute('alt') ?? ''
+    }))
+  );
+  expect(imgs.length).toBeGreaterThanOrEqual(15);
+  for (const { refs, alt } of imgs) {
+    expect(refs, refs).not.toMatch(/github/i);
+    expect(alt, alt).not.toMatch(/github|readme/i);
+  }
+});
+
 test('T18 mobile: no floating preview, every row has an inline thumbnail @mobile', async ({ page }, info) => {
   test.skip(info.project.name !== 'mobile', 'phone layout');
   await page.goto(HOME);
@@ -107,5 +147,12 @@ test('T18 mobile: no floating preview, every row has an inline thumbnail @mobile
     await expect(img).toHaveAttribute('width', '600');
     await expect(img).toHaveAttribute('height', '375');
     await expect(img).toHaveAttribute('loading', 'lazy');
+    // no frame: the image fills its 16:10 thumbnail box
+    const fit = await img.evaluate((el) => {
+      const a = el.getBoundingClientRect();
+      const b = el.closest('.pthumb')!.getBoundingClientRect();
+      return Math.max(Math.abs(a.width - b.width), Math.abs(a.height - b.height), Math.abs(b.width / b.height - 1.6) * 100);
+    });
+    expect(fit).toBeLessThanOrEqual(1);
   }
 });
