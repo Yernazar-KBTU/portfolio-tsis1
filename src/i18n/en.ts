@@ -39,8 +39,8 @@ export const en = {
   },
   hero: {
     srName: 'Yernazar Altynbekov,',
-    titleLine1: 'Student &',
-    titleLine2: 'Builder',
+    titleLine1: 'Sleep?',
+    titleLine2: 'Not found (404)',
     lead: '3rd-year Information Systems student at KBTU. I build websites that help students prepare for exams, and AI products.',
     statsLabel: 'In numbers',
     stats: ['Students prepared online', 'Failed the Statistics final', 'Exam-prep websites'],
