@@ -32,7 +32,22 @@ npm run preview
 npm test               # Playwright + axe; BASE_URL overrides the target, FORM_BASE_URL the form build
 npm run build:formtest # dist-formtest/ with a fake Web3Forms key, for the form tests only
 npm run check:content  # placeholder / private-data scan of dist/
+npm run test:live      # with BASE_URL=https://yernazar.freedev.app
+node scripts/test-local.mjs        # suite against previews on :4322/:4323 (when astro dev holds :4321)
+node scripts/render-diagrams.mjs   # docs/report/uml/*.mmd -> out/*.svg + png
+node scripts/readme-assets.mjs     # README screenshots + banner (preview on :4322)
+node scripts/scan-secrets.mjs      # full git-history scan before publishing
+node scripts/build-submission.mjs  # TSIS #01 PDFs and text files into ../submission/
+bash scripts/deploy-ftp.sh         # FTP upload of dist/ (reads .env.deploy, asks for the password)
 ```
+
+## Documentation map
+
+- `docs/decisions.md` D1-D22 (every change of a default needs a new D-entry).
+- `docs/report/`: requirements (FR/NFR/US/AC IDs), content-privacy, design (+ `uml/*.mmd`), traceability
+  (every AC → test → result), manual-test-form, security-scan. A new feature needs an FR, an AC and a test,
+  and a row in `traceability.md`.
+- `docs/licenses.md`: add every new library, font, icon set or image source.
 
 ## Conventions
 
@@ -51,4 +66,7 @@ npm run check:content  # placeholder / private-data scan of dist/
 - `npm run check:content` reports no `[FILL]`, lorem, TODO, student ID, phone numbers or plain e-mail address.
 - CSP: external origins only where needed (`api.web3forms.com` in `connect-src` and `form-action`).
 - Every locale file has exactly the keys of `en.ts`.
-- Lighthouse >= 90 in all categories (local preview).
+- Lighthouse >= 90 in all categories (local preview; release v1.0: 100 in all four).
+- WebKit compatibility tests (`@compat`, T23) pass in the `webkit` and `iphone` projects.
+- `node scripts/scan-secrets.mjs` reports nothing new: no secrets, no private e-mail, no literal student ID
+  (use the generic pattern), `.env.deploy` stays ignored.
