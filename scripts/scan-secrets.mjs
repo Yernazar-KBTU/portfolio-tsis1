@@ -23,11 +23,19 @@ const rules = [
   ['Access key value', /\baccessKey\s*:\s*['"][^'"]{8,}['"]/],
   ['Phone number (KZ)', /(\+7|\b8)[\s(-]*7\d{2}[\s)-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}\b/]
 ];
+const ids = new Set();
 const aboutPath = path.join(root, '..', 'about', 'about_me.md');
 if (fs.existsSync(aboutPath)) {
   const m = fs.readFileSync(aboutPath, 'utf8').match(/Student ID \| (\S+) \|/);
-  if (m) rules.push(['Student ID', new RegExp(m[1].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))]);
+  if (m) ids.add(m[1]);
 }
+// title-page data of the submission PDFs, kept outside the repository
+const identityPath = path.join(root, '..', 'reference', 'submission-style', 'submission-identity.json');
+if (fs.existsSync(identityPath)) {
+  const sid = JSON.parse(fs.readFileSync(identityPath, 'utf8')).studentId;
+  if (sid) ids.add(sid);
+}
+for (const sid of ids) rules.push(['Student ID', new RegExp(sid.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))]);
 
 const commits = git('rev-list', '--all').trim().split('\n');
 const files = new Set(git('log', '--all', '--name-only', '--format=').split('\n').filter(Boolean));
