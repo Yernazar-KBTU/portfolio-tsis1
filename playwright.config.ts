@@ -4,6 +4,8 @@ import { defineConfig, devices } from '@playwright/test';
 //   BASE_URL=https://<subdomain>.freedev.app npm run test:live
 const BASE_URL = process.env.BASE_URL ?? 'http://localhost:4321';
 const isLocal = !process.env.BASE_URL;
+const isRemote = !/\/\/(localhost|127\.0\.0\.1)[:/]/.test(BASE_URL);
+const RESULTS = isRemote ? 'tests/results/live' : 'tests/results';
 // Second local build with a fake Web3Forms key, only for the contact-form tests (tests/contact.spec.ts).
 // The production build has no key, so it renders no form. fetch to Web3Forms is mocked in the tests.
 export const FORM_PORT = 4323;
@@ -13,8 +15,11 @@ export default defineConfig({
   outputDir: './test-results',
   timeout: 45_000,
   fullyParallel: true,
-  reporter: [['list'], ['json', { outputFile: 'tests/results/results.json' }], ['html', { outputFolder: 'tests/results/html', open: 'never' }]],
-  use: { baseURL: BASE_URL, trace: 'retain-on-failure' },
+  // Runs against the deployed site keep their results apart from the local release run (tests/results/live/).
+  reporter: [['list'], ['json', { outputFile: `${RESULTS}/results.json` }], ['html', { outputFolder: `${RESULTS}/html`, open: 'never' }]],
+  // Live runs: pass the host's one-time cookie check first and reuse its cookie (tests/live-setup.ts).
+  ...(isRemote ? { globalSetup: './tests/live-setup.ts' } : {}),
+  use: { baseURL: BASE_URL, trace: 'retain-on-failure', ...(isRemote ? { storageState: '.auth/live-state.json' } : {}) },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
     { name: 'mobile', use: { ...devices['Pixel 7'], viewport: { width: 390, height: 844 } }, grep: /@mobile/ },

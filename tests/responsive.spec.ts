@@ -174,11 +174,12 @@ test.describe('localized headings and card text', () => {
     test(`${locale} reflows with a 200% root font size on a small screen`, async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 800 });
       await page.goto(`/${locale}/`);
-      await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+      // CSSOM instead of an injected <style>: the live site's CSP (style-src 'self') blocks inline style tags.
+      await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
       await page.evaluate(() => document.fonts.ready);
       await checkTextBounds(page, homeCopy);
       await page.goto(`/${locale}/privacy/`);
-      await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+      await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
       await page.evaluate(() => document.fonts.ready);
       await checkTextBounds(page, 'h1 .heading__line, .doc__section h2, .doc__section p');
     });
