@@ -35,7 +35,7 @@ From `../.claude/skills/` (sources and commits in `../.claude/skills/SOURCE.txt`
 | KBTU logo (`docs/report/assets/kbtu-logo.jpg`) | KBTU logo, used for the university title page only (report PDFs), not on the website | logo of Kazakh-British Technical University, used as on the student's other KBTU submissions | supplied by the student |
 | Times New Roman, Courier New | fonts of the submission PDFs, installed with macOS (not embedded in the website) | system fonts | macOS |
 
-The UML figures in `docs/report/uml/*.svg` are drawn by own code (`scripts/uml-draw.js`); the `*.mmd` files are
+The UML figures in `docs/report/uml/*.svg` and the wireframes are drawn by own code (`scripts/diagram-style.js`, `scripts/uml-draw.js`; Arial or Helvetica from the system); the `*.mmd` files are
 plain Mermaid text (the GitHub README renders its Mermaid block on GitHub, no local Mermaid package is used).
 
 ## Design reference

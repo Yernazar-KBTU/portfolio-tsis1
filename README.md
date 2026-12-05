@@ -51,7 +51,7 @@ with an AI-assisted, test-driven workflow.
 | Motion | GSAP 3 + ScrollTrigger, Lenis |
 | Fonts and icons | Poppins + Montserrat (self-hosted, OFL), Lucide, Simple Icons |
 | Tests | Playwright (Chromium, WebKit desktop, iPhone), @axe-core/playwright, Lighthouse |
-| Docs | Markdown, own SVG diagram renderer (`scripts/uml-draw.js`), Mermaid models (`*.mmd`) |
+| Docs | Markdown, own SVG diagram renderer (`scripts/diagram-style.js` + `scripts/uml-draw.js`), Mermaid models (`*.mmd`) |
 | Hosting | InfinityFree free plan, `yernazar.freedev.app` |
 
 ## Architecture
@@ -101,7 +101,7 @@ npm test                    # Playwright + axe (builds a form-test copy on :4323
 | `npm run check:content` | scan `dist/` for `[FILL]`, lorem, TODO, student IDs, phone numbers, plain e-mail |
 | `npm run test:live` | run the suite against `BASE_URL` (e.g. `BASE_URL=https://yernazar.freedev.app`) |
 | `node scripts/test-local.mjs` | run the suite against previews on :4322 / :4323 (when `astro dev` occupies :4321) |
-| `node scripts/render-diagrams.mjs` | draw the UML figures `docs/report/uml/*.svg`; fails if a label overlaps a line or box |
+| `node scripts/render-diagrams.mjs` | draw the UML figures and wireframes in one style; fails on an overlapping label or crossing lines |
 | `node scripts/readme-assets.mjs` | screenshots and banner for this README (needs a preview on :4322) |
 | `node scripts/scan-secrets.mjs` | scan the full git history for tokens, keys, passwords and private data |
 | `node scripts/build-submission.mjs` | build the TSIS #01 PDFs into `../submission/` |
@@ -128,7 +128,8 @@ npm test                    # Playwright + axe (builds a form-test copy on :4323
    `node scripts/launch-shots.mjs` for framed screenshots of the live site in `docs/report/launch/`.
 
 Live check of v1.0 (2026-12-05): release files identical on the server, HTTPS + security headers + 404 OK,
-122 live tests passed, 8 skipped by design, 2 failed (server-side image re-encoding, 1 intermittent);
+123 live tests passed, 8 skipped by design (rerun 17:55); the image-size check notes that the host re-encodes uploaded
+JPEGs, so two images are slightly above the 150 KB budget on the live site (the release files are within budget);
 details in [`docs/report/launch/README.md`](docs/report/launch/README.md).
 
 Hosting limits: no SSH or server-side Node, daily hit and file-count limits, a JavaScript cookie check on the

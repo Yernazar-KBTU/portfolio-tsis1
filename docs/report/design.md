@@ -1,10 +1,9 @@
 # T3 - Software design and UML
 
-The figures are plain SVG files in `uml/`, drawn by `node scripts/render-diagrams.mjs` from the layout code in
-`scripts/uml-draw.js` (Playwright Chromium measures every label in Times New Roman, sizes the boxes from the text,
-draws orthogonal connectors and stops with an error if a label overlaps a line, a box or another label). The same
-models are kept in Mermaid notation in `uml/*.mmd` for editing in any Mermaid tool. Wireframes are hand-drawn SVG
-files in `wireframes/`.
+All figures are SVG files drawn by `scripts/render-diagrams.mjs` in one style (`scripts/diagram-style.js`): rounded
+nodes in charcoal or the site teal (`#1f8a91`) with white text and number badges, and one design width, so all print
+at the same scale. The run fails if a label overlaps a line, box or label, or if two connectors cross. The Mermaid
+models are in `uml/*.mmd`.
 
 ## 1. Sitemap
 
@@ -12,15 +11,16 @@ Figure source: [`uml/sitemap.svg`](uml/sitemap.svg), Mermaid version [`uml/sitem
 
 ![Sitemap of yernazar.freedev.app](uml/sitemap.svg)
 
-One home node stands for the three language homes `/en/`, `/ru/` and `/kk/`, because all three have the same ten
-sections, the same privacy page and the same 404 page. `/` is a static redirect to `/en/`; any unknown URL gets
-`/404.html` through `ErrorDocument` in `.htaccess`.
+Level 1 has the three page types: the home page (01), the privacy page (02) and the 404 page (03). One home node
+stands for the three language homes `/en/`, `/ru/` and `/kk/`, because all three have the same ten sections
+(level 2, 01.1-01.10 in scroll order). The small charcoal nodes are the real URLs of the privacy and 404 pages.
+`/` is a static redirect to `/en/`; any unknown URL gets `/404.html` through `ErrorDocument` in `.htaccess`.
 
 ## 2. Low-fidelity wireframes
 
-| Desktop (1440 px) | Phone (390 px) |
-|---|---|
-| ![Desktop wireframe](wireframes/wireframe-desktop.svg) | ![Phone wireframe](wireframes/wireframe-mobile.svg) |
+Figure source: [`wireframes/wireframes.svg`](wireframes/wireframes.svg)
+
+![Low-fidelity wireframes, desktop 1440 px and phone 390 px](wireframes/wireframes.svg)
 
 Desktop: two columns, a sticky profile card on the left (only when the window is at least 780 px tall), the
 content column on the right and a fixed dock with the language selector at the top. Phone: one column, the

@@ -36,7 +36,7 @@ npm run test:live      # with BASE_URL=https://yernazar.freedev.app; results go 
 node scripts/test-local.mjs        # suite against previews on :4322/:4323 (when astro dev holds :4321)
 node scripts/test-local.mjs --live # same as test:live without the env variable
 node scripts/launch-shots.mjs      # framed HTTPS screenshots of the live site -> docs/report/launch/
-node scripts/render-diagrams.mjs   # draw docs/report/uml/*.svg (+ out/*.png), fails on overlapping labels
+node scripts/render-diagrams.mjs   # draw docs/report/uml/*.svg + wireframes (+ out/*.png), fails on overlaps or crossings
 node scripts/readme-assets.mjs     # README screenshots + banner (preview on :4322)
 node scripts/scan-secrets.mjs      # full git-history scan before publishing
 node scripts/build-submission.mjs  # TSIS #01 PDFs and text files into ../submission/
