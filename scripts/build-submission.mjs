@@ -25,9 +25,10 @@ const SITE = 'https://yernazar.freedev.app';
 const REPO = 'https://github.com/Yernazar-KBTU/portfolio-tsis1';
 const TAG = 'v1.0-submission';
 const git = (...a) => execFileSync('git', ['-C', root, ...a], { encoding: 'utf8' }).trim();
-const commit = git('rev-parse', 'HEAD');
-const short = commit.slice(0, 7);
 const tagCommit = (() => { try { return execFileSync('git', ['-C', root, 'rev-list', '-n', '1', TAG], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return ''; } })();
+// The submitted release is the tagged commit; later commits (e.g. the copy of MORNING_REPORT.md) do not change it.
+const commit = tagCommit || git('rev-parse', 'HEAD');
+const short = commit.slice(0, 7);
 const now = new Date();
 const almaty = new Date(now.getTime() + 5 * 3600e3).toISOString().replace('T', ' ').slice(0, 16);
 const dateLong = new Date(now.getTime() + 5 * 3600e3).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
