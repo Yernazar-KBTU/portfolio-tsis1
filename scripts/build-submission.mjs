@@ -164,7 +164,9 @@ function md(text, baseDir, { num = null, toc = null } = {}) {
 // A heading never stays alone at a page bottom: the heading, an optional intro paragraph and the next figure, short
 // table or paragraph are kept on one page. Long tables (more than 25 rows) may still break between rows.
 function keep(html) {
-  return html.replace(/(<h[2-4]>(?:(?!<\/h[2-4]>)[\s\S])*<\/h[2-4]>\s*)((?:<p>(?:(?!<\/p>)[\s\S])*<\/p>\s*)?)(<figure>[\s\S]*?<\/figure>|<table>[\s\S]*?<\/table>|<p>(?:(?!<\/p>)[\s\S])*<\/p>)/g,
+  // a line that introduces a figure ("Part 1 ...:", "Figure source: ...") stays with the figure
+  html = html.replace(/(<p>(?:(?!<\/p>)[\s\S])*<\/p>\s*)(<figure>[\s\S]*?<\/figure>)/g, '<div class="keep">$1$2</div>');
+  return html.replace(/(<h[2-4]>(?:(?!<\/h[2-4]>)[\s\S])*<\/h[2-4]>\s*)((?:<p>(?:(?!<\/p>)[\s\S])*<\/p>\s*)?)(<div class="keep">[\s\S]*?<\/div>|<figure>[\s\S]*?<\/figure>|<table>[\s\S]*?<\/table>|<p>(?:(?!<\/p>)[\s\S])*<\/p>)/g,
     (m, h, p, el) => (el.startsWith('<table') && (el.match(/<tr>/g) ?? []).length > 25 ? m : `<div class="keep">${h}${p}${el}</div>`));
 }
 
