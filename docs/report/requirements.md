@@ -136,7 +136,7 @@ requirement, (G3) be a top-3 site among about 70 student sites, (G4) leave verif
 | B13 | GitHub repository and InfinityFree launch | NFR-05 | Must | v3 | done (v1.0 uploaded and checked live 2026-12-05) |
 | B14 | KBTU contextual theme | FR-03 | Could | v3 | done |
 | B15 | Engineering docs, traceability, WebKit tests, submission package | all | Must | v4 | done in this release |
-| B16 | Manual user test with another person | NFR-02, AC-22 | Must | v4 | **student to do** |
+| B16 | Manual user test with another person | NFR-02, AC-22 | Must | v4 | done (5 December 2026) |
 | B17 | Web3Forms key, prep-site links, `[FILL]` facts | FR-05, FR-14 | Could | later | open (open_items.md) |
 
 ## 7. Iterations
@@ -146,7 +146,7 @@ requirement, (G3) be a top-3 site among about 70 student sites, (G4) leave verif
 | **v1 - Sawad build** | 2026-12-03 | Claude Code (Opus 5.5), Codex CLI review | Reference study, plan, Astro site in English, 4 pages, 54 tests, Lighthouse 100; tag `first-ai-output` = `7b54189`, branch/tag `design-01-sawad` | Codex design review: 4 accepted / 4 corrected / 1 rejected (page order, count-up removed, stat size…); Claude self-review: 7 accepted / 2 corrected / 3 rejected (form limits, no-JS form hidden, SSL-first deploy) |
 | **v2 - teal, projects, contact** | 2026-12-04 | Claude Code | Teal palette (D9), headline "Sleep? / Not found (404)" (D10), photo + ENTJ-T badge (D11), product screenshots with cursor-following preview (D12), Lenis smooth scroll (D14), protected e-mail + Instagram + optional Web3Forms form (D13); 81 tests | Student reviews: GitHub-page screenshots replaced by product screenshots and the frame removed; preview fixed for scrolling under a still cursor; dock-offset bug fixed |
 | **v3 - three languages, What I Use, KBTU theme, launch** | 2026-12-04 22:27 → 2026-12-05 02:25 | ChatGPT (planner) + Codex CLI (`gpt-6.2-sol`), then Claude Code | Favicon (D15), RU + KZ (D16), VoroniX burgundy row (D17), What I Use (D18), Cyrillic heading sizing (D19), flag cards (D20), private repo + InfinityFree launch at yernazar.freedev.app (D21), KBTU theme (D22); 145 tests | VoroniX expandable card built and dropped by the student (D17); KBTU theme start moved later after "the picture changes a bit too early" (evidence 24) |
-| **v4 - release** | 2026-12-05 | Claude Code | `siteUrl` fix (SEO), WebKit tests (T23), engineering docs, README, submission package, tag `v1.0-submission` | release uploaded by the student and checked live (122 pass, 2 findings: server image re-encode, host bot check; see `launch/README.md`); manual test pending |
+| **v4 - release** | 2026-12-05 | Claude Code | `siteUrl` fix (SEO), WebKit tests (T23), engineering docs, README, submission package, tag `v1.0-submission` | release uploaded by the student and checked live (123 pass; the host re-encodes JPEGs and runs a bot check; see `launch/README.md`); manual test done on 5 December (no defects reported) |
 
 ### Teacher supervision checkpoints
 

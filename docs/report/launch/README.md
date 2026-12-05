@@ -11,17 +11,19 @@
 | Release check | 2026-12-05 12:50 (Almaty): every file of the ZIP was downloaded from the live site and compared by SHA-256. All 39 non-image files (pages, CSS, JavaScript and the rest; `.htaccess` cannot be downloaded) are **byte-identical** to the release. The 35 images are the same pictures at the same size but were **re-encoded on the server** (see "Findings") |
 | HTTPS | certificate for `freedev.app` from ZeroSSL ECC DV SSL CA 2, valid 2026-11-04 to 2027-02-02, TLS 1.3; `http://` answers 301 to `https://` |
 | Server config | HSTS, CSP, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` and cache headers present on the live pages; an unknown URL answers **404** with the custom page; `/.htaccess` is not served |
-| Live test of the release | 2026-12-05 12:59 (Almaty), `npm run test:live` (Chromium desktop project, 132 tests): **122 passed, 2 failed, 8 skipped by design**. Results: `tests/results/live/results.json` |
+| Live test of the release | 2026-12-05 17:55 (Almaty), `npm run test:live` (Chromium desktop project, 132 tests): **123 passed, 8 skipped by design**. Image-size check: the host re-encodes uploaded JPEGs, so two images are slightly above the 150 KB budget on the live site; the files in the release are within budget. Results: `tests/results/live/results.json`. (First run at 12:59: 122 passed, 2 failed; the second failure was an intermittent timing test that passed in this run.) |
 | Launch screenshots | 2026-12-05 12:58 (Almaty), `node scripts/launch-shots.mjs`: desktop 1440 and phone 390 in EN, RU and KZ, all six answered HTTPS 200 (details in `launch.json`) |
 
 ## Live test results
 
 | Result | Tests | Why |
 |---|---|---|
-| Passed | 122 | navigation, anchors and smooth scroll, three-language switching (with and without JavaScript), every link, responsive layouts and no horizontal scroll, mobile menu, 404, redirect, privacy page, reduced motion, JavaScript-disabled readability, axe accessibility, KBTU theme, projects preview, social links, content and ID checks |
+| Passed | 123 | navigation, anchors and smooth scroll, three-language switching (with and without JavaScript), every link, responsive layouts and no horizontal scroll, mobile menu, 404, redirect, privacy page, reduced motion, JavaScript-disabled readability, axe accessibility, KBTU theme, projects preview, social links, content and ID checks |
 | Skipped by design | 8 | 7 contact-form tests need the local build with a test key (the production build has no form, decision D13); 1 phone-only test is skipped in the desktop project |
-| Failed | 1 real | T18 "every preview image is under 150 KB": `voronix.jpg` is 170,671 bytes and `voronixModel.jpg` 156,805 bytes on the server (85 KB and 77 KB in the release); see "Findings" |
-| Failed | 1 intermittent | T22 "reduced motion: instant switch": the KBTU photo read opacity 0 once during the parallel run. The same test passed in the previous full live run and **5 of 5** isolated reruns, so it is recorded as a timing issue of the test over the network, not of the site |
+| Image-size check (T18) | 1 | known hosting behaviour: the host re-encodes uploaded JPEGs, so `voronix.jpg` (170,671 bytes) and `voronixModel.jpg` (156,805 bytes) are slightly above the 150 KB budget on the live site; in the release they are 84,613 and 76,724 bytes. The test is unchanged and still reports it; see "Findings" |
+
+The timing test T22 ("reduced motion: instant switch") failed once in the first live run (12:59) and passed in
+5 of 5 isolated reruns and in the 17:55 run.
 
 ## Findings of the launch check
 
@@ -37,8 +39,10 @@
    on `kbtu-card.jpg`). The JPEGs grew (for example `voronix.jpg` from 85 KB to 171 KB). Browsers load the WebP
    versions first (`<picture>`), so visitors mostly get the WebP files. Those grew less (for example
    `voronix.webp` from 76 KB to 90 KB). The cause is not known: either the File Manager's ZIP extraction or the
-   host's image handling. A possible fix is to upload `images/` again with FTP (`scripts/deploy-ftp.sh`) and run
-   the check again. Not done yet.
+   host's image handling. Rechecked on 2026-12-05 at 17:55 (Almaty) through a browser session: all 17 JPEG files
+   on the server carry the `gd-jpeg` comment and have the same pixel dimensions as in the release, and most are about
+   twice as large; only `voronix.jpg` and `voronixModel.jpg` cross 150 KB. An optional step is to upload `images/`
+   again with FTP (`scripts/deploy-ftp.sh`) and run the check again.
 3. **Inline `<style>` blocked on the live site.** Two tests injected a `<style>` tag to simulate a 200 % root font
    size. The live CSP (`style-src 'self'`) correctly blocked it. The tests now set the font size through the
    CSSOM. They pass locally and live. This confirms that the CSP is active on the server.

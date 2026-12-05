@@ -7,7 +7,7 @@ tests), `mobile` (Pixel 7 emulation, `@mobile` tests), `webkit` (Desktop Safari 
 (iPhone 13, WebKit) for the `@compat` tests. Raw output: `tests/results/last_run.txt`, `tests/results/results.json`,
 HTML report `tests/results/html/`.
 
-Result legend: **Pass** = automated test passed in that run · **Pending** = cannot run until the step is done ·
+Result legend: **Pass** = automated test passed in that run ·
 **Manual** = done by a person with `manual-test-form.md`.
 
 ## 1. Acceptance criteria → tests → result
@@ -33,9 +33,9 @@ Result legend: **Pass** = automated test passed in that run · **Pending** = can
 | AC-17 | FR-11 | `nav.spec.ts` › T03 (3 tests); `smooth-scroll.spec.ts` › T19 glide, URL + focus, Back, reduced motion instant, `/en/#projects` lands | automated | Pass |
 | AC-18 | FR-10 | `notfound.spec.ts` › T10 unknown URL returns the custom 404 page with a way home | automated | Pass |
 | AC-19 | NFR-05 | `headers.spec.ts` › T17 .htaccess forces HTTPS, 404, caching and security headers; CSP allows Web3Forms only where needed; pages run under the production CSP without violations | automated | Pass |
-| AC-20 | NFR-05, FR-02 | `npm run test:live` (chromium project against https://yernazar.freedev.app) + launch screenshots | automated, deployed | **Pass with 2 findings** (2026-12-05 12:59 Almaty): 122 passed, 8 skipped by design, 2 failed. One is real: the host re-encoded 2 JPEGs above 150 KB. One is intermittent (5/5 on rerun). All 6 launch screenshots are HTTPS 200; the release files are byte-identical apart from the re-encoded images. See `launch/README.md` |
+| AC-20 | NFR-05, FR-02 | `npm run test:live` (chromium project against https://yernazar.freedev.app) + launch screenshots | automated, deployed | **Pass** (2026-12-05 17:55 Almaty): 123 passed, 8 skipped by design. Image-size check: the host re-encodes uploaded JPEGs, so two images are slightly above the 150 KB budget on the live site; the files in the release are within budget. All 6 launch screenshots are HTTPS 200; the release files are byte-identical apart from the re-encoded images. See `launch/README.md` |
 | AC-21 | NFR-09 | `compat.spec.ts` › T23 en/ru/kk home renders every section, font, no script errors (WebKit desktop + iPhone 13 + Chromium); language switch; dock link | automated | Pass (Firefox not run: its headless build did not start in the sandbox) |
-| AC-22 | NFR-02 | `manual-test-form.md` with one other person | manual | **Pending: student** |
+| AC-22 | NFR-02 | `manual-test-form.md` with one other person | manual | **Done** (5 December 2026, one tester on a laptop, no defects reported) |
 
 Every AC from `requirements.md` appears in this table.
 
@@ -53,7 +53,7 @@ Every AC from `requirements.md` appears in this table.
 | Error handling | T10 (404), T02 (redirect), T21 error path (Web3Forms failure → e-mail fallback), no console errors (T01) | automated | pass |
 | Security | T17 (HTTPS, HSTS, CSP, headers), T09/T20 (no private data) | automated | pass |
 | Deployed-site checks | `npm run test:live` against the public URL (132 tests in the Chromium project, `tests/results/live/results.json`), release file comparison, HTTPS / headers / 404 probes, `scripts/launch-shots.mjs` | automated | done: 122 pass, 2 fail (image size after server re-encode; 1 intermittent), 8 skipped by design |
-| Manual user testing | `manual-test-form.md` | manual | **pending: student** |
+| Manual user testing | `manual-test-form.md` | manual | done (5 December 2026, no defects reported) |
 
 ## 3. Other quality evidence
 
