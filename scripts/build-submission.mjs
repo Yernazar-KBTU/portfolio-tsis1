@@ -656,6 +656,8 @@ txt['04_Demo.txt'] = `Software Engineering - TSIS #01 - Altynbekov Yernazar
 Public HTTPS URL:   ${SITE}
                     English ${SITE}/en/, Russian ${SITE}/ru/, Kazakh ${SITE}/kk/
 Final commit:       ${commit} (tag ${TAG})
+Site build:         deployed from 7243440; the later commits change only docs and scripts, the build of the
+                    final commit is byte-identical to the uploaded release archive
 Launch date:        2026-12-05 (first public version, build of b788073)
 Release deployed:   ${live.release ? `yes, 2026-12-05 12:46 Almaty (checked ${almaty} Almaty${live.identical ? ', pages identical to the release' : ''})` : 'not confirmed by the build machine at generation time'}
 Test credentials:   none; no login required (the site has no login or restricted area by design, decision D2)

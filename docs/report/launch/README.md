@@ -6,7 +6,7 @@
 | Hosting | InfinityFree free plan, free subdomain `freedev.app`, files in `htdocs/` |
 | First launch | 2026-12-05 00:47 (Almaty), build of commit `b788073`, uploaded as a ZIP through the File Manager by the ChatGPT planner session with the student logged in (evidence 20) |
 | Checks of the first launch | 2026-12-05 01:20 by Claude Code: `/` → `/en/`, `/ru/`, `/kk/` answer 200 with the right `lang`, `.htaccess` security headers present, favicon is the repository one (evidence 22) |
-| Release | tag `v1.0-submission` → `7243440`; archive `release/portfolio-tsis1-v1.0.zip` (75 files incl. `.htaccess`, 1,366,545 bytes, SHA-256 `117ed0ae…f979e82f`) |
+| Release | deployed build of `7243440`; tag `v1.0-submission` was moved on 5 December 2026 to the final documentation commit (`src/` and `public/` unchanged, the build is byte-identical to the archive); archive `release/portfolio-tsis1-v1.0.zip` (75 files incl. `.htaccess`, 1,366,545 bytes, SHA-256 `117ed0ae…f979e82f`) |
 | Release upload | **done** by the student through the InfinityFree File Manager; files on the server are dated 2026-12-05 12:46 (Almaty, HTTP `Last-Modified`) |
 | Release check | 2026-12-05 12:50 (Almaty): every file of the ZIP was downloaded from the live site and compared by SHA-256. All 39 non-image files (pages, CSS, JavaScript and the rest; `.htaccess` cannot be downloaded) are **byte-identical** to the release. The 35 images are the same pictures at the same size but were **re-encoded on the server** (see "Findings") |
 | HTTPS | certificate for `freedev.app` from ZeroSSL ECC DV SSL CA 2, valid 2026-11-04 to 2027-02-02, TLS 1.3; `http://` answers 301 to `https://` |

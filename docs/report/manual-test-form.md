@@ -7,7 +7,7 @@ help, then the student did tasks 9-10 himself on a laptop.
 - Date and time: 5 December 2026; time not recorded
 - Device / browser: her laptop; browser not recorded. The form asked for the tester's phone; the test was done on a
   laptop instead.
-- Site URL and commit: https://yernazar.freedev.app, release commit 7243440 (tag `v1.0-submission`, see `04_Demo.txt`)
+- Site URL and commit: https://yernazar.freedev.app, the deployed release built from commit 7243440 (the site files are the same at tag `v1.0-submission`, see `04_Demo.txt`)
 
 | # | Task read to the tester | Expected | Done without help? | Time | What they said / what went wrong |
 |---|---|---|---|---|---|
