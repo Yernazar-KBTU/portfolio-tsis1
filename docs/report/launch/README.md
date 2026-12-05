@@ -12,7 +12,7 @@
 | HTTPS | certificate for `freedev.app` from ZeroSSL ECC DV SSL CA 2, valid 2026-11-04 to 2027-02-02, TLS 1.3; `http://` answers 301 to `https://` |
 | Server config | HSTS, CSP, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` and cache headers present on the live pages; an unknown URL answers **404** with the custom page; `/.htaccess` is not served |
 | Live test of the release | 2026-12-05 17:55 (Almaty), `npm run test:live` (Chromium desktop project, 132 tests): **123 passed, 8 skipped by design**. Image-size check: the host re-encodes uploaded JPEGs, so two images are slightly above the 150 KB budget on the live site; the files in the release are within budget. Results: `tests/results/live/results.json`. (First run at 12:59: 122 passed, 2 failed; the second failure was an intermittent timing test that passed in this run.) |
-| Launch screenshots | 2026-12-05 12:58 (Almaty), `node scripts/launch-shots.mjs`: desktop 1440 and phone 390 in EN, RU and KZ, all six answered HTTPS 200 (details in `launch.json`) |
+| Launch screenshots | 2026-12-05 12:58 (Almaty), `node scripts/launch-shots.mjs`: the hero in EN, RU and KZ, desktop and phone, all six HTTPS 200 (`launch.json`). Report set: 2026-12-05 19:22 (Almaty), `node scripts/live-shots.mjs`: eleven different views, all from the live site over HTTPS (`shots/shots.json`) |
 
 ## Live test results
 
@@ -49,15 +49,33 @@ The timing test T22 ("reduced motion: instant switch") failed once in the first 
 
 ## Screenshots of the live site
 
-Taken with Playwright Chromium from the public URL. Headless Chromium has no address bar, so the frame (padlock and URL) is
-drawn by `scripts/launch-shots.mjs` around the real screenshot. The padlock is drawn only when that page answered
-over HTTPS with a certificate Chromium accepted in the same session. Unframed originals are in `raw/`.
+Taken on 2026-12-05 at 19:22 (Almaty, 14:22 UTC) with `node scripts/live-shots.mjs` from https://yernazar.freedev.app (all eleven from the live
+site, none from the local preview). Each browser context first opens `/en/` once to pass the host's cookie check
+(finding 1), then loads the shot's page and scrolls in small steps like a reader, so the scroll animations run.
+Desktop: Chromium 1440 × 900. Phone: WebKit with the iPhone 13 profile. Headless browsers have no address bar, so the
+frame (padlock and URL) is drawn by the script around the real screenshot; the padlock is drawn only when that page
+answered over HTTPS with a certificate the browser accepted. Every shot also passes a check before it is saved (for
+example: the preview card is open with its image loaded; `data-theme-accent="kbtu"` is set and the KBTU photo is
+visible; the section text contains Kazakh letters). URL, HTTP status, TLS and check result: `shots/shots.json`;
+unframed originals: `shots/raw/`.
 
-| | Desktop 1440 | Phone 390 |
-|---|---|---|
-| EN | [live-en-desktop.png](live-en-desktop.png) | [live-en-phone.png](live-en-phone.png) |
-| RU | [live-ru-desktop.png](live-ru-desktop.png) | [live-ru-phone.png](live-ru-phone.png) |
-| KZ | [live-kk-desktop.png](live-kk-desktop.png) | [live-kk-phone.png](live-kk-phone.png) |
+The first launch set (`live-{en,ru,kk}-{desktop,phone}.png`, the hero in three languages, taken 12:58 with
+`scripts/launch-shots.mjs`, details in `launch.json`) stays in this folder because evidence 27 and the submission
+checklist refer to it; it is no longer shown in the report.
+
+| # | View | Language | Device | Page |
+|---|---|---|---|---|
+| 1 | Hero with the profile card, first screen | English | desktop 1440 | [shots/01-desktop-en-hero.png](shots/01-desktop-en-hero.png) |
+| 2 | Projects, cursor-following preview over a hovered row | English | desktop 1440 | [shots/02-desktop-en-projects-preview.png](shots/02-desktop-en-projects-preview.png) |
+| 3 | Education with the KBTU theme (KBTU photo, gold accent) | English | desktop 1440 | [shots/03-desktop-en-education-kbtu.png](shots/03-desktop-en-education-kbtu.png) |
+| 4 | What I Use (skills and tools) | English | desktop 1440 | [shots/04-desktop-en-skills.png](shots/04-desktop-en-skills.png) |
+| 5 | Contact ("Let's connect") | English | desktop 1440 | [shots/05-desktop-en-contact.png](shots/05-desktop-en-contact.png) |
+| 6 | About | Russian | desktop 1440 | [shots/06-desktop-ru-about.png](shots/06-desktop-ru-about.png) |
+| 7 | Subjects (Kazakh letters) | Kazakh | desktop 1440 | [shots/07-desktop-kk-subjects.png](shots/07-desktop-kk-subjects.png) |
+| 8 | Custom 404 page for an unknown URL (HTTP 404) | English | desktop 1440 | [shots/08-desktop-en-404.png](shots/08-desktop-en-404.png) |
+| 9 | Hero with the dock | English | iPhone 13 | [shots/09-phone-en-hero.png](shots/09-phone-en-hero.png) |
+| 10 | Projects with inline thumbnails | Kazakh | iPhone 13 | [shots/10-phone-kk-projects.png](shots/10-phone-kk-projects.png) |
+| 11 | Privacy page | English | iPhone 13 | [shots/11-phone-en-privacy.png](shots/11-phone-en-privacy.png) |
 
 ## Hosting limitations (InfinityFree free plan)
 

@@ -35,7 +35,8 @@ npm run check:content  # placeholder / private-data scan of dist/
 npm run test:live      # with BASE_URL=https://yernazar.freedev.app; results go to tests/results/live/
 node scripts/test-local.mjs        # suite against previews on :4322/:4323 (when astro dev holds :4321)
 node scripts/test-local.mjs --live # same as test:live without the env variable
-node scripts/launch-shots.mjs      # framed HTTPS screenshots of the live site -> docs/report/launch/
+node scripts/live-shots.mjs        # 11 framed HTTPS screenshots of the live site -> docs/report/launch/shots/ (report set)
+node scripts/launch-shots.mjs      # first launch set (hero EN/RU/KZ) -> docs/report/launch/
 node scripts/render-diagrams.mjs   # draw docs/report/uml/*.svg + wireframes (+ out/*.png), fails on overlaps or crossings
 node scripts/readme-assets.mjs     # README screenshots + banner (preview on :4322)
 node scripts/scan-secrets.mjs      # full git-history scan before publishing

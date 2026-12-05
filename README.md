@@ -125,7 +125,7 @@ npm test                    # Playwright + axe (builds a form-test copy on :4323
    File Manager (upload `release/portfolio-tsis1-v1.0.zip`, then *Extract* into `htdocs`) or FTP with
    `bash scripts/deploy-ftp.sh` (host and user in `.env.deploy`, the password is asked, never stored).
 4. `BASE_URL=https://yernazar.freedev.app npm run test:live` (or `node scripts/test-local.mjs --live`), then
-   `node scripts/launch-shots.mjs` for framed screenshots of the live site in `docs/report/launch/`.
+   `node scripts/live-shots.mjs` for the eleven framed report screenshots of the live site in `docs/report/launch/shots/` (`launch-shots.mjs`: the first launch set).
 
 Live check of v1.0 (2026-12-05): release files identical on the server, HTTPS + security headers + 404 OK,
 123 live tests passed, 8 skipped by design (rerun 17:55); the image-size check notes that the host re-encodes uploaded

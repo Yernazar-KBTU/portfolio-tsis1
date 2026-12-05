@@ -120,7 +120,6 @@ const wrapTxt = (s, ind, width = 112) => s.split(' ').reduce((lines, w) => {
   return lines;
 }, [ind]).join('\n');
 const IMG_NOTE = 'Image-size check: the host re-encodes uploaded JPEGs, so two images are slightly above the 150 KB budget on the live site; the files in the release are within budget.';
-const launchInfo = (() => { try { return JSON.parse(fs.readFileSync(path.join(root, 'docs/report/launch/launch.json'), 'utf8')); } catch { return null; } })();
 async function repoVisibility() {
   try {
     const r = await fetch(REPO, { method: 'HEAD', signal: AbortSignal.timeout(15000) });
@@ -132,10 +131,9 @@ const lh = lighthouse();
 const live = await liveState();
 const liveRun = liveTests();
 const visibility = await repoVisibility();
-const liveShots = fs.existsSync(path.join(root, 'docs/report/launch'))
-  ? fs.readdirSync(path.join(root, 'docs/report/launch')).filter((f) => f.endsWith('.png'))
-      .sort((a, b) => ['en', 'ru', 'kk'].findIndex((l) => a.includes(`-${l}-`)) - ['en', 'ru', 'kk'].findIndex((l) => b.includes(`-${l}-`)) || a.localeCompare(b))
-  : [];
+// Launch screenshots: the set of eleven distinct views from scripts/live-shots.mjs (docs/report/launch/shots/).
+const shotSet = (() => { try { return JSON.parse(fs.readFileSync(path.join(root, 'docs/report/launch/shots/shots.json'), 'utf8')); } catch { return null; } })();
+const liveShots = shotSet?.shots ?? [];
 
 // ---------- Markdown → HTML ----------
 marked.setOptions({ gfm: true });
@@ -224,10 +222,11 @@ figcaption{font-size:10pt;font-style:italic;margin-top:4pt;text-align:center}
 td img{display:block;margin:0 auto}
 .chapter{break-before:page;page-break-before:always}
 .note{font-size:10pt;font-style:italic;color:var(--grey)}
-.shots{display:grid;grid-template-columns:1fr 1fr;gap:8pt}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:8pt;margin-bottom:8pt;break-inside:avoid;page-break-inside:avoid}
 .shots.phones{grid-template-columns:repeat(3,1fr)}
 .shots figure{margin:0}
-.shots img{border:.5pt solid var(--rule)}
+.shots img{border:.5pt solid var(--rule);width:100%;height:auto}
+.shots figcaption{font-size:8.5pt;line-height:1.3}
 /* contents */
 .toc{list-style:none;padding:0;margin:0}
 .toc li{display:flex;align-items:baseline;margin:0 0 3pt}
@@ -482,15 +481,12 @@ const lhHtml = Object.keys(lh).length
   : '';
 
 const fig = (src, cap) => { figureNo += 1; return `<figure><img src="${pathToFileURL(path.join(root, src)).href}" alt=""><figcaption>Figure ${figureNo}. ${esc(cap)}</figcaption></figure>`; };
-const langName = { en: 'English', ru: 'Russian', kk: 'Kazakh' };
-const liveFig = (f) => {
-  const [, l, kind] = f.match(/^live-(\w+)-(\w+)\.png$/) ?? [];
-  return fig(`docs/report/launch/${f}`, l ? `Live site over HTTPS, /${l}/ (${langName[l]}), ${kind === 'desktop' ? 'desktop 1440 px' : 'phone 390 px'}` : f);
-};
+const shotFig = (r) => fig(`docs/report/launch/${r.framed}`,
+  `${r.shows[0].toUpperCase()}${r.shows.slice(1)}. ${r.language}, ${r.device.startsWith('desktop') ? 'desktop 1440 px' : 'phone, iPhone 13 (390 px)'}, ${r.source === 'live' ? 'live site' : 'local preview of the release build'}, ${new URL(r.url).pathname}${r.status !== 200 ? ` (HTTP ${r.status})` : ''}.`);
+// One grid per row, so the rows can break across pages (two desktop shots per row, three phone shots per row).
+const shotRows = (list, n, cls) => Array.from({ length: Math.ceil(list.length / n) }, (_, i) => `<div class="${cls}">${list.slice(i * n, i * n + n).map(shotFig).join('')}</div>`).join('');
 const shotsHtml = () => liveShots.length
-  ? `<p>Taken ${esc(launchInfo?.takenAt?.replace('T', ' ').slice(0, 16) ?? '')} UTC from ${SITE}. The browser frame is drawn around the real screenshot; the padlock is drawn only for a page that answered over HTTPS with a valid certificate (${esc(launchInfo?.shots?.[0]?.tls ? `${launchInfo.shots[0].tls.issuer}, ${launchInfo.shots[0].tls.protocol}` : 'see launch.json')}).</p>
-<div class="shots">${liveShots.filter((f) => f.includes('desktop')).map(liveFig).join('')}</div>
-<div class="shots phones">${liveShots.filter((f) => f.includes('phone')).map(liveFig).join('')}</div>`
+  ? `${shotRows(liveShots.filter((r) => r.device.startsWith('desktop')), 2, 'shots')}${shotRows(liveShots.filter((r) => !r.device.startsWith('desktop')), 3, 'shots phones')}`
   : '<p>No live screenshots found.</p>';
 
 const liveLine = live.release
