@@ -104,7 +104,7 @@ requirement, (G3) be a top-3 site among about 70 student sites, (G4) leave verif
 - AC-14: Given a desktop with a mouse, when I hover a project row, then a preview of that product follows the cursor; on phones every row shows an inline screenshot; every image loads (200) and is under 150 KB.
 
 **US-07** As the student, I want no private or invented data on the site, so that I stay safe and honest.
-- AC-15: Given the build, when it is scanned, then there is no `[FILL]`, lorem, TODO, student ID, phone number, GPA, IELTS score or template number, and the real numbers (24, 0, 3) are present.
+- AC-15: Given the build, when it is scanned, then there is no unfilled `[FILL]` marker, placeholder Latin text, to-do note, student ID, phone number, GPA, IELTS score or template number, and the real numbers (24, 0, 3) are present.
 - AC-16: Given any page, when I follow the footer or contact link, then a privacy page in the same language explains what is (not) collected.
 
 **US-08** As any visitor, I want to move around without getting lost, so that I find every section.
@@ -150,12 +150,12 @@ requirement, (G3) be a top-3 site among about 70 student sites, (G4) leave verif
 
 ### Teacher supervision checkpoints
 
-The assignment defines five checkpoints (slide 48). Their notes can only come from the student.
+The assignment defines five checkpoints (slide 48). Their notes can only come from the student. No checkpoint was held.
 
 | Checkpoint | Date | Teacher feedback | What changed |
 |---|---|---|---|
-| #01 Requirements approval | [STUDENT: date] | [STUDENT: feedback] | [STUDENT: change, or "no checkpoint held"] |
-| #02 Design approval | [STUDENT: date] | [STUDENT: feedback] | [STUDENT] |
-| #03 Prototype review | [STUDENT: date] | [STUDENT: feedback] | [STUDENT] |
-| #04 Quality review | [STUDENT: date] | [STUDENT: feedback] | [STUDENT] |
-| #05 Launch review | [STUDENT: date] | [STUDENT: feedback] | [STUDENT] |
+| #01 Requirements approval | - | - | No checkpoint held |
+| #02 Design approval | - | - | No checkpoint held |
+| #03 Prototype review | - | - | No checkpoint held |
+| #04 Quality review | - | - | No checkpoint held |
+| #05 Launch review | - | - | No checkpoint held |

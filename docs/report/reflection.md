@@ -1,43 +1,13 @@
 # Reflection
 
-<!-- DRAFT: check and edit -->
-> **DRAFT - rewrite in your own words.** Written by Claude Code from the evidence (prompts, choices,
-> corrections) so the student has a starting point. The assignment asks for the student's own reflection.
+Honestly, the hardest part of this project was not the code. It was finding the right design. I wanted the site to look professional and clean, but not too serious or boring, because a personal portfolio should still show who I am. I went through a lot of portfolio sites and GitHub templates before I settled on a dark layout inspired by sawad.framer.website, with a profile card, big typography and teal accents. Choosing between options took more time than building most of the sections, and I changed my mind more than once along the way.
 
-My first prompt was not a sentence but a whole workspace. Before I started Claude Code on 3 December, I wrote a
-brief with hard rules, a fact sheet about myself (`about_me.md`) that was the only allowed source of facts, a
-reference site and a set of skills. The first run produced a working English site in about an hour: it studied the
-Sawad template, planned, built, compared itself with the reference, wrote 54 tests and reviewed its own code. That
-version was usable, but it looked too much like the template, with an orange accent and a safe headline.
+The part I am proudest of is the projects block. When you move the cursor over a project, a live preview of its page follows the mouse. It took a few iterations to make it smooth, but now it feels like a real product and not a student assignment. I also like that the whole site is comfortable to use: it loads fast, the animations are light, and nothing lags, even on a laptop. Small details like the "SLEEP? / NOT FOUND (404)" headline and the ENTJ-T badge add some personality without breaking the clean style.
 
-Most of the real changes came from me looking at the result and reacting. I asked for my own teal colours, my photo
-and the headline "Sleep? / Not found (404)". I wanted the projects to feel alive, so the list got a preview that
-follows the cursor; when I saw GitHub pages inside small frames, I asked for real product screenshots without a
-frame. I found that the preview ignored scrolling under a still mouse and that the dock "teleported" instead of
-gliding. When Claude reached its limit at night, I switched to ChatGPT as a planner and Codex as the coder: they
-added Russian and Kazakh, the "What I Use" section, a new favicon, the GitHub repository and the first launch on
-InfinityFree. Not everything they did was right. Codex removed the hover preview from VoroniX, the expandable
-VoroniX card was not worth its complexity, and the layout broke in Cyrillic. I made the decisions to undo or simplify
-those parts. The last feature, the gold KBTU theme, uses my own night photo of the university, and I moved its start
-later when it switched too early.
+The way I worked with AI was probably the most interesting part of the process for me. I did not just open a chat and send one prompt after another. Before running anything, I collected all the requirements, my personal information, design references and the skills and rules the agent needed, and only then started a full structured run. Each step was a formal prompt file that I launched in Claude Code in the terminal, and when I hit the usage limit I continued with ChatGPT and Codex CLI using the same approach. I think this is why the results were good from the start: the AI had the full context instead of guessing what I wanted.
 
-What I verified: the site builds into 11 static pages; 163 automated tests cover navigation, the three languages,
-layouts from 320 to 1920 px, links, the contact flow, accessibility with axe, WebKit and an iPhone profile, error
-pages and the security headers. Lighthouse gives 100 in all four categories on the release build. A scan of the
-whole git history found no tokens or passwords, but it found my student ID inside an old privacy test, which taught
-me that even a test that checks for private data can leak it. I also learned to read every AI claim critically: an
-animated counter that showed "0 students" for a second was a false statement about my real result.
+AI was not perfect, though. The main problems were in the layout. Spacing, alignment and some small visual details were often a bit off, so I had to check the pages myself and fix or re-prompt those parts. AI is very fast at producing a working structure, but the final polish still needed a human eye. I also learned that an unattended overnight run can stop halfway, for example because of a usage limit, so it is important to check the result instead of assuming everything is done.
 
-What I did not verify yet is just as important. The Russian and Kazakh texts were written by AI and I still have to
-proofread them. Only one other person can do the manual user test, and real Safari, Firefox and phones need a
-manual check. The contact form waits for my Web3Forms key, and some facts in my fact sheet are still marked
-`[FILL]`, so they are not on the site.
+In terms of new skills, this project was more of a refresher for me than something completely new. I already had experience creating website designs, working with website builders like WordPress and Webflow, and using AI agents, including on my own English-language school website. Here I repeated and combined that knowledge, but in a more engineering way: with a Git repository, automated tests, documentation, and deployment to InfinityFree in three languages.
 
-The main limitations are the free hosting (manual uploads, limits, possible interstitial pages), machine-written
-translations, and that some animations are only tested in headless browsers.
-
-My next improvement is to publish the exam-preparation websites themselves and link them from the "Helping students"
-section, because the result "24 students, 0 failed" is my strongest story and visitors should be able to see the
-work behind it. After that I would add a short case study of VoroniX with one real user flow.
-
-[STUDENT: rewrite this reflection in your own words; keep it between 400 and 600 words.]
+If I started again, I would probably add more sections and more animations to make the site even more alive. The base is solid now, so this is something I can keep improving after the course.

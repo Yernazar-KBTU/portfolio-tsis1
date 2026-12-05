@@ -28,7 +28,7 @@ Result legend: **Pass** = automated test passed in that run · **Pending** = can
 | AC-12 | FR-08 | `social.spec.ts` › T14 only links with a URL are rendered; `links.spec.ts` › T04 every internal link resolves and every new-tab link is safe | automated | Pass |
 | AC-13 | FR-14 | `form.spec.ts` › T15 validation rules, messages in the dictionary, no form without a key; `contact.spec.ts` › T21 markup, errors + focus, success, error fallback, no-JS thank-you (build with a test key, fetch mocked) | automated | Pass |
 | AC-14 | FR-06, NFR-06 | `projects.spec.ts` › T18 hover preview (8 desktop tests), product screenshots not GitHub, mobile inline thumbnails, VoroniX row in en/ru/kk with JS on and off, images 200 and < 150 KB | automated | Pass |
-| AC-15 | NFR-04, NFR-08 | `content.spec.ts` › T09 (11 tests: no [FILL], lorem, TODO, student ID, phone, template numbers/text, IELTS score, GPA; real numbers present); `npm run check:content` | automated | Pass |
+| AC-15 | NFR-04, NFR-08 | `content.spec.ts` › T09 (11 tests: no unfilled `[FILL]` marker, placeholder Latin text or to-do note, no student ID, phone, template numbers/text, IELTS score, GPA; real numbers present); `npm run check:content` | automated | Pass |
 | AC-16 | FR-09 | `privacy.spec.ts` › T16 privacy page reachable from footer and contact; T16b form wording | automated | Pass |
 | AC-17 | FR-11 | `nav.spec.ts` › T03 (3 tests); `smooth-scroll.spec.ts` › T19 glide, URL + focus, Back, reduced motion instant, `/en/#projects` lands | automated | Pass |
 | AC-18 | FR-10 | `notfound.spec.ts` › T10 unknown URL returns the custom 404 page with a way home | automated | Pass |

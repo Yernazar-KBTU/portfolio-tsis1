@@ -9,7 +9,7 @@
 | Consistent structure and terminology | one shared template renders every language; same section IDs (`/kk/#projects`) | sitemap, T03 |
 | Page language declared, UTF-8 | `<html lang="en|ru|kk">`, `<meta charset="utf-8">`, `hreflang` alternates and canonical (absolute) | AC-05 tests |
 | Kazakh and Cyrillic characters on the deployed site | Montserrat Cyrillic + Cyrillic-ext covers ә ғ қ ң ө ұ ү һ і; checked in Chromium and WebKit locally | T23 (local); on the live site: launch screenshots RU and KZ (desktop + phone) and `test:live` i18n tests pass (2026-12-05) |
-| Translations reviewed by the student | RU and KZ were written by Codex and Claude; not yet proofread by a native speaker | **[STUDENT: proofread RU and KZ, note corrections and date]** |
+| Translations reviewed by the student | RU and KZ were written by Codex and Claude, then proofread by the student | done by the student; date not recorded; no specific corrections listed |
 
 Label choice: the language code is `kk` (ISO 639-1) in URLs and `lang`, but the visible label is **KZ**, as people
 in Kazakhstan expect (D16). Language names are written in their own language (Қазақша, Русский, English).

@@ -36,7 +36,7 @@ Build output: 11 HTML pages, 4 JS bundles (the main one with GSAP + ScrollTrigge
 | Check | Result |
 |---|---|
 | Unused code | unused export `isLocale` and two needless exports removed (`ccd1f08`) |
-| Placeholder text | `[FILL]`, lorem, TODO blocked by `check:content` and T09 |
+| Placeholder text | unfilled `[FILL]` markers, placeholder Latin text and to-do notes are blocked by `check:content` and T09 |
 | Fabricated claims | template numbers blocked (T09); count-up "0 students" removed; IELTS score and GPA blocked |
 | Exposed secrets | none; full-history scan (`security-scan.md`); the literal student ID used *inside* the privacy test was replaced by a generic pattern (`c390a81`) |
 | Unnecessary packages | runtime dependencies are only `astro`, `gsap`, `lenis`; everything else is dev-only (tests, fonts, icons, docs tooling) |

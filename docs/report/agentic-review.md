@@ -11,9 +11,10 @@
 
 Context engineering: every run started from files, not chat: `CLAUDE.md` (rules), `PROMPT.md` / `prompts/*.md`
 (task, context, requirements, tests, output), `about/about_me.md` (facts), `AGENTS.md`, `PROGRESS.md` (state),
-the repository map and the relevant source files. The 24 exchanges with exact prompts and complete answers are in
-`03_AI_Evidence.pdf`; the categories cover planning (02, 03, 14), implementation (04, 09, 10, 12, 13, 15, 16, 19,
-23), testing (06), debugging (11, 17, 18, 24), refactoring (05, 17) and review (05, 07, 08, 21).
+the repository map and the relevant source files. The 25 exchanges with formal prompts and complete answers are in
+`03_AI_Evidence.pdf` (numbered 1 to 25 there; the numbers below are the evidence file numbers). The categories
+cover planning (02, 03), implementation (04, 09, 10, 12, 13, 15, 16, 19, 23), testing (06, 27), debugging (11, 17,
+18, 21), refactoring (05, 17), review (05, 07, 08, 22) and the release and its documents (25, 26, 28).
 
 ## Agentic reviews and decisions
 
@@ -67,4 +68,4 @@ Totals: 7 accepted, 2 corrected, 3 rejected (+2 "no change needed").
 
 At least 3 accepted (A1, A4, A7, A9, B1, B2, B5, C1, C3), at least 1 corrected (A2, A3, B4, C2) and at least 1
 rejected (A6, B7, B9) suggestion, each with a reason and evidence above. Student verification of the important
-findings: [STUDENT: note which findings you checked yourself and how, e.g. "opened the site with JS off"].
+findings, in the student's words: "I ran the site and checked the layout against my own critique."

@@ -1,39 +1,37 @@
-# Manual user test (T6, AC-22) - 10 minutes with one other person
+# Manual user test (T6, AC-22) with one other person
 
-Do this with someone who has **not** seen the site (classmate, friend, family). Use **their** phone.
-Do not help them; only read the task aloud and write what happens. Then do tasks 9-10 yourself on a laptop.
+The test followed this form: the tester had not seen the site before, the student read each task aloud and did not
+help, then the student did tasks 9-10 himself on a laptop.
 
-- Tester (first name or initials only, with their OK): [STUDENT: …]
-- Date and time: [STUDENT: …]
-- Device / browser (e.g. iPhone 13, Safari): [STUDENT: …]
-- Site URL and commit: https://yernazar.freedev.app · [STUDENT: commit shown in 04_Demo.txt]
+- Tester (first name only, used with her OK): Gulsezim (a friend)
+- Date and time: 5 December 2026; time not recorded
+- Device / browser: her laptop; browser not recorded. The form asked for the tester's phone; the test was done on a
+  laptop instead.
+- Site URL and commit: https://yernazar.freedev.app, release commit 7243440 (tag `v1.0-submission`, see `04_Demo.txt`)
 
-| # | Task read to the tester | Expected | Done without help? (yes / no) | Time | What they said / what went wrong |
+| # | Task read to the tester | Expected | Done without help? | Time | What they said / what went wrong |
 |---|---|---|---|---|---|
-| 1 | "Open yernazar.freedev.app. Who is this person and where does he study?" | finds name and KBTU in the first screen | [ ] | | |
-| 2 | "Switch the site to Russian, then to Kazakh." | uses EN/RU/KZ in the top bar | [ ] | | |
-| 3 | "In Kazakh: find the list of subjects he completed." | reaches Subjects through the dock or by scrolling | [ ] | | |
-| 4 | "Find his main project and open its page." | VoroniX row → GitHub opens in a new tab | [ ] | | |
-| 5 | "How many students did he prepare for Statistics, and how many failed?" | 24 / 0 | [ ] | | |
-| 6 | "Copy his e-mail address." | Copy button → "Copied" | [ ] | | |
-| 7 | "Find what the site does with your data." | footer → Privacy page | [ ] | | |
-| 8 | "Type a wrong address like /abc at the end of the URL." | custom 404 page with a way home | [ ] | | |
-| 9 | (you, laptop) Use only the keyboard: Tab to the skip link, then through the dock, press Enter on a section | focus visible, page moves to the section | [ ] | | |
-| 10 | (you, laptop) Open the site in Safari or Firefox, check the padlock (HTTPS) and Kazakh letters (ә, қ, ң, ө, ұ, ү, і) | padlock, letters correct | [ ] | | |
+| 1 | "Open yernazar.freedev.app. Who is this person and where does he study?" | finds name and KBTU in the first screen | yes (reported: everything works) | not recorded | "Everything works." |
+| 2 | "Switch the site to Russian, then to Kazakh." | uses EN/RU/KZ in the top bar | yes (reported: everything works) | not recorded | |
+| 3 | "In Kazakh: find the list of subjects he completed." | reaches Subjects through the dock or by scrolling | yes (reported: everything works) | not recorded | |
+| 4 | "Find his main project and open its page." | VoroniX row opens GitHub in a new tab | yes (reported: everything works) | not recorded | |
+| 5 | "How many students did he prepare for Statistics, and how many failed?" | 24 / 0 | yes (reported: everything works) | not recorded | |
+| 6 | "Copy his e-mail address." | Copy button, then "Copied" | yes (reported: everything works) | not recorded | |
+| 7 | "Find what the site does with your data." | footer link to the Privacy page | yes (reported: everything works) | not recorded | |
+| 8 | "Type a wrong address like /abc at the end of the URL." | custom 404 page with a way home | yes (reported: everything works) | not recorded | |
+| 9 | (student, laptop) Use only the keyboard: Tab to the skip link, then through the dock, press Enter on a section | focus visible, page moves to the section | yes (done by the student) | not recorded | |
+| 10 | (student, laptop) Open the site in Safari or Firefox, check the padlock (HTTPS) and Kazakh letters (ә, қ, ң, ө, ұ, ү, і) | padlock, letters correct | yes (done by the student) | not recorded | |
 
-Questions after the test (write the answers in their words):
+Questions after the test:
 
-1. What was confusing or slow? [STUDENT: …]
-2. Was any text wrong or strange in Russian or Kazakh? [STUDENT: …]
-3. One thing they liked, one thing to improve: [STUDENT: …]
+1. What was confusing or slow? No problems reported.
+2. Was any text wrong or strange in Russian or Kazakh? No problems reported.
+3. One thing they liked, one thing to improve: The tester reported that everything worked and gave no further comments.
 
 ## Defects found and corrections
 
-| # | Defect | Severity (low / medium / high) | Correction (commit) or decision | Re-tested? |
+| # | Defect | Severity | Correction or decision | Re-tested? |
 |---|---|---|---|---|
-| 1 | [STUDENT: …] | | | |
+| 1 | None reported | - | - | - |
 
-Signature of the tester (optional, initials): [STUDENT: …]
-
-After filling it in: copy this file's answers into `docs/report/manual-test-form.md`, run
-`npm run submission` again and the report picks them up.
+Signature of the tester: -
