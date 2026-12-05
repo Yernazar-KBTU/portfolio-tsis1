@@ -1,0 +1,257 @@
+{
+  "base": "https://yernazar.freedev.app",
+  "takenAt": "2026-12-05T14:22:48.791Z",
+  "note": "Frame drawn by scripts/live-shots.mjs; the page image inside is a real screenshot of the live URL (unframed copy in shots/raw/).",
+  "shots": [
+    {
+      "id": "01-desktop-en-hero",
+      "device": "desktop 1440 px (Chromium)",
+      "locale": "en",
+      "language": "English",
+      "shows": "hero with the profile card, first screen",
+      "url": "https://yernazar.freedev.app/en/",
+      "status": 200,
+      "lang": "en",
+      "tls": {
+        "protocol": "TLS 1.3",
+        "issuer": "ZeroSSL ECC DV SSL CA 2",
+        "subject": "freedev.app"
+      },
+      "https": true,
+      "checked": true,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "live",
+      "framed": "shots/01-desktop-en-hero.png"
+    },
+    {
+      "id": "02-desktop-en-projects-preview",
+      "device": "desktop 1440 px (Chromium)",
+      "locale": "en",
+      "language": "English",
+      "shows": "Projects with the cursor-following preview open over a hovered row",
+      "url": "https://yernazar.freedev.app/en/",
+      "status": 200,
+      "lang": "en",
+      "tls": {
+        "protocol": "TLS 1.3",
+        "issuer": "ZeroSSL ECC DV SSL CA 2",
+        "subject": "freedev.app"
+      },
+      "https": true,
+      "checked": true,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "live",
+      "framed": "shots/02-desktop-en-projects-preview.png"
+    },
+    {
+      "id": "03-desktop-en-education-kbtu",
+      "device": "desktop 1440 px (Chromium)",
+      "locale": "en",
+      "language": "English",
+      "shows": "Education with the KBTU theme active (KBTU photo on the profile card, gold accent)",
+      "url": "https://yernazar.freedev.app/en/",
+      "status": 200,
+      "lang": "en",
+      "tls": {
+        "protocol": "TLS 1.3",
+        "issuer": "ZeroSSL ECC DV SSL CA 2",
+        "subject": "freedev.app"
+      },
+      "https": true,
+      "checked": true,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "live",
+      "framed": "shots/03-desktop-en-education-kbtu.png"
+    },
+    {
+      "id": "04-desktop-en-skills",
+      "device": "desktop 1440 px (Chromium)",
+      "locale": "en",
+      "language": "English",
+      "shows": "What I Use (skills and tools)",
+      "url": "https://yernazar.freedev.app/en/",
+      "status": 200,
+      "lang": "en",
+      "tls": {
+        "protocol": "TLS 1.3",
+        "issuer": "ZeroSSL ECC DV SSL CA 2",
+        "subject": "freedev.app"
+      },
+      "https": true,
+      "checked": true,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "live",
+      "framed": "shots/04-desktop-en-skills.png"
+    },
+    {
+      "id": "05-desktop-en-contact",
+      "device": "desktop 1440 px (Chromium)",
+      "locale": "en",
+      "language": "English",
+      "shows": "Contact (\"Let's connect\")",
+      "url": "https://yernazar.freedev.app/en/",
+      "status": 200,
+      "lang": "en",
+      "tls": {
+        "protocol": "TLS 1.3",
+        "issuer": "ZeroSSL ECC DV SSL CA 2",
+        "subject": "freedev.app"
+      },
+      "https": true,
+      "checked": true,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "live",
+      "framed": "shots/05-desktop-en-contact.png"
+    },
+    {
+      "id": "06-desktop-ru-about",
+      "device": "desktop 1440 px (Chromium)",
+      "locale": "ru",
+      "language": "Russian",
+      "shows": "About section",
+      "url": "https://yernazar.freedev.app/ru/",
+      "status": 200,
+      "lang": "ru",
+      "tls": {
+        "protocol": "TLS 1.3",
+        "issuer": "ZeroSSL ECC DV SSL CA 2",
+        "subject": "freedev.app"
+      },
+      "https": true,
+      "checked": true,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "live",
+      "framed": "shots/06-desktop-ru-about.png"
+    },
+    {
+      "id": "07-desktop-kk-subjects",
+      "device": "desktop 1440 px (Chromium)",
+      "locale": "kk",
+      "language": "Kazakh",
+      "shows": "Subjects section with Kazakh letters",
+      "url": "https://yernazar.freedev.app/kk/",
+      "status": 200,
+      "lang": "kk",
+      "tls": {
+        "protocol": "TLS 1.3",
+        "issuer": "ZeroSSL ECC DV SSL CA 2",
+        "subject": "freedev.app"
+      },
+      "https": true,
+      "checked": true,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "live",
+      "framed": "shots/07-desktop-kk-subjects.png"
+    },
+    {
+      "id": "08-desktop-en-404",
+      "device": "desktop 1440 px (Chromium)",
+      "locale": "en",
+      "language": "English",
+      "shows": "custom 404 page for an unknown URL",
+      "url": "https://yernazar.freedev.app/en/this-page-does-not-exist/",
+      "status": 404,
+      "lang": "en",
+      "tls": {
+        "protocol": "TLS 1.3",
+        "issuer": "ZeroSSL ECC DV SSL CA 2",
+        "subject": "freedev.app"
+      },
+      "https": true,
+      "checked": true,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "live",
+      "framed": "shots/08-desktop-en-404.png"
+    },
+    {
+      "id": "09-phone-en-hero",
+      "device": "iPhone 13, 390 px (WebKit)",
+      "locale": "en",
+      "language": "English",
+      "shows": "hero with the dock",
+      "url": "https://yernazar.freedev.app/en/",
+      "status": 200,
+      "lang": "en",
+      "tls": {
+        "protocol": "TLS 1.3",
+        "subject": "freedev.app"
+      },
+      "https": true,
+      "checked": true,
+      "viewport": {
+        "width": 390,
+        "height": 664
+      },
+      "source": "live",
+      "framed": "shots/09-phone-en-hero.png"
+    },
+    {
+      "id": "10-phone-kk-projects",
+      "device": "iPhone 13, 390 px (WebKit)",
+      "locale": "kk",
+      "language": "Kazakh",
+      "shows": "Projects with inline thumbnails",
+      "url": "https://yernazar.freedev.app/kk/",
+      "status": 200,
+      "lang": "kk",
+      "tls": {
+        "protocol": "TLS 1.3",
+        "subject": "freedev.app"
+      },
+      "https": true,
+      "checked": true,
+      "viewport": {
+        "width": 390,
+        "height": 664
+      },
+      "source": "live",
+      "framed": "shots/10-phone-kk-projects.png"
+    },
+    {
+      "id": "11-phone-en-privacy",
+      "device": "iPhone 13, 390 px (WebKit)",
+      "locale": "en",
+      "language": "English",
+      "shows": "Privacy page",
+      "url": "https://yernazar.freedev.app/en/privacy/",
+      "status": 200,
+      "lang": "en",
+      "tls": {
+        "protocol": "TLS 1.3",
+        "subject": "freedev.app"
+      },
+      "https": true,
+      "checked": true,
+      "viewport": {
+        "width": 390,
+        "height": 664
+      },
+      "source": "live",
+      "framed": "shots/11-phone-en-privacy.png"
+    }
+  ]
+}
