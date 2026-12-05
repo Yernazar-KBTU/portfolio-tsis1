@@ -33,7 +33,7 @@ Result legend: **Pass** = automated test passed in that run · **Pending** = can
 | AC-17 | FR-11 | `nav.spec.ts` › T03 (3 tests); `smooth-scroll.spec.ts` › T19 glide, URL + focus, Back, reduced motion instant, `/en/#projects` lands | automated | Pass |
 | AC-18 | FR-10 | `notfound.spec.ts` › T10 unknown URL returns the custom 404 page with a way home | automated | Pass |
 | AC-19 | NFR-05 | `headers.spec.ts` › T17 .htaccess forces HTTPS, 404, caching and security headers; CSP allows Web3Forms only where needed; pages run under the production CSP without violations | automated | Pass |
-| AC-20 | NFR-05, FR-02 | `npm run test:live` (chromium project against https://yernazar.freedev.app) + launch screenshots | automated, deployed | **Pending**: the v1.0 build is not uploaded yet (see `launch/README.md`) |
+| AC-20 | NFR-05, FR-02 | `npm run test:live` (chromium project against https://yernazar.freedev.app) + launch screenshots | automated, deployed | **Pass with 2 findings** (2026-12-05 12:59 Almaty): 122 passed, 8 skipped by design, 2 failed. One is real: the host re-encoded 2 JPEGs above 150 KB. One is intermittent (5/5 on rerun). All 6 launch screenshots are HTTPS 200; the release files are byte-identical apart from the re-encoded images. See `launch/README.md` |
 | AC-21 | NFR-09 | `compat.spec.ts` › T23 en/ru/kk home renders every section, font, no script errors (WebKit desktop + iPhone 13 + Chromium); language switch; dock link | automated | Pass (Firefox not run: its headless build did not start in the sandbox) |
 | AC-22 | NFR-02 | `manual-test-form.md` with one other person | manual | **Pending: student** |
 
@@ -52,7 +52,7 @@ Every AC from `requirements.md` appears in this table.
 | Browser compatibility | T23 in Chromium, WebKit desktop, WebKit iPhone 13 | automated | pass (Firefox and real Safari/phones: manual form) |
 | Error handling | T10 (404), T02 (redirect), T21 error path (Web3Forms failure → e-mail fallback), no console errors (T01) | automated | pass |
 | Security | T17 (HTTPS, HSTS, CSP, headers), T09/T20 (no private data) | automated | pass |
-| Deployed-site checks | `npm run test:live` against the public URL | automated | **pending upload** |
+| Deployed-site checks | `npm run test:live` against the public URL (132 tests in the Chromium project, `tests/results/live/results.json`), release file comparison, HTTPS / headers / 404 probes, `scripts/launch-shots.mjs` | automated | done: 122 pass, 2 fail (image size after server re-encode; 1 intermittent), 8 skipped by design |
 | Manual user testing | `manual-test-form.md` | manual | **pending: student** |
 
 ## 3. Other quality evidence
@@ -60,8 +60,9 @@ Every AC from `requirements.md` appears in this table.
 - **Lighthouse** 13.7.0 (headless Chrome 158, local preview of the release build, `/en/`, 2026-12-05):
   **Performance 100, Accessibility 100, Best Practices 100, SEO 100** on mobile and on desktop
   (`tests/results/lighthouse/release_{mobile,desktop}.report.html`). Before this release SEO was 92 because of
-  relative `hreflang` URLs; fixed by setting `siteUrl` (commit `ec1d25f`), checked by AC-05. Not yet measured on
-  the live host (PageSpeed Insights after the upload).
+  relative `hreflang` URLs; fixed by setting `siteUrl` (commit `ec1d25f`), checked by AC-05. Not measured on
+  the live host: the host's first-visit JavaScript cookie check (see `launch/README.md`) would be measured too.
+  PageSpeed Insights on the live URL is left to the student.
 - **Security review** (slide 29): HTTPS + HSTS (T17); input validation in the form (T15/T21); secrets: none in the
   repository - full-history scan before publication (`security-scan.md`); no
   authentication (D2); graceful failure: no-JS and reduced-motion paths (T11/T13), form error fallback (T21),

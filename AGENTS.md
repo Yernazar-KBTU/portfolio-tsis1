@@ -32,8 +32,10 @@ npm run preview
 npm test               # Playwright + axe; BASE_URL overrides the target, FORM_BASE_URL the form build
 npm run build:formtest # dist-formtest/ with a fake Web3Forms key, for the form tests only
 npm run check:content  # placeholder / private-data scan of dist/
-npm run test:live      # with BASE_URL=https://yernazar.freedev.app
+npm run test:live      # with BASE_URL=https://yernazar.freedev.app; results go to tests/results/live/
 node scripts/test-local.mjs        # suite against previews on :4322/:4323 (when astro dev holds :4321)
+node scripts/test-local.mjs --live # same as test:live without the env variable
+node scripts/launch-shots.mjs      # framed HTTPS screenshots of the live site -> docs/report/launch/
 node scripts/render-diagrams.mjs   # docs/report/uml/*.mmd -> out/*.svg + png
 node scripts/readme-assets.mjs     # README screenshots + banner (preview on :4322)
 node scripts/scan-secrets.mjs      # full git-history scan before publishing

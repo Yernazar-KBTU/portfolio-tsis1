@@ -1,0 +1,139 @@
+{
+  "base": "https://yernazar.freedev.app",
+  "takenAt": "2026-12-05T07:58:46.505Z",
+  "note": "Frame drawn by scripts/launch-shots.mjs; the page image inside is a real screenshot of the live URL (unframed copy in raw/).",
+  "shots": [
+    {
+      "locale": "en",
+      "kind": "desktop",
+      "url": "https://yernazar.freedev.app/en/",
+      "status": 200,
+      "title": "Yernazar Altynbekov (Kirishima) · Information Systems student at KBTU",
+      "lang": "en",
+      "tls": {
+        "protocol": "TLS 1.3",
+        "issuer": "ZeroSSL ECC DV SSL CA 2",
+        "subject": "freedev.app",
+        "validFrom": "2026-11-04T00:00:00.000Z",
+        "validTo": "2027-02-02T23:59:59.000Z"
+      },
+      "https": true,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "raw": "raw/live-en-desktop.png",
+      "framed": "live-en-desktop.png"
+    },
+    {
+      "locale": "ru",
+      "kind": "desktop",
+      "url": "https://yernazar.freedev.app/ru/",
+      "status": 200,
+      "title": "Ерназар Алтынбеков (Kirishima) · Студент КБТУ, информационные системы",
+      "lang": "ru",
+      "tls": {
+        "protocol": "TLS 1.3",
+        "issuer": "ZeroSSL ECC DV SSL CA 2",
+        "subject": "freedev.app",
+        "validFrom": "2026-11-04T00:00:00.000Z",
+        "validTo": "2027-02-02T23:59:59.000Z"
+      },
+      "https": true,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "raw": "raw/live-ru-desktop.png",
+      "framed": "live-ru-desktop.png"
+    },
+    {
+      "locale": "kk",
+      "kind": "desktop",
+      "url": "https://yernazar.freedev.app/kk/",
+      "status": 200,
+      "title": "Ерназар Алтынбеков (Kirishima) · ҚБТУ студенті, ақпараттық жүйелер",
+      "lang": "kk",
+      "tls": {
+        "protocol": "TLS 1.3",
+        "issuer": "ZeroSSL ECC DV SSL CA 2",
+        "subject": "freedev.app",
+        "validFrom": "2026-11-04T00:00:00.000Z",
+        "validTo": "2027-02-02T23:59:59.000Z"
+      },
+      "https": true,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "raw": "raw/live-kk-desktop.png",
+      "framed": "live-kk-desktop.png"
+    },
+    {
+      "locale": "en",
+      "kind": "phone",
+      "url": "https://yernazar.freedev.app/en/",
+      "status": 200,
+      "title": "Yernazar Altynbekov (Kirishima) · Information Systems student at KBTU",
+      "lang": "en",
+      "tls": {
+        "protocol": "TLS 1.3",
+        "issuer": "ZeroSSL ECC DV SSL CA 2",
+        "subject": "freedev.app",
+        "validFrom": "2026-11-04T00:00:00.000Z",
+        "validTo": "2027-02-02T23:59:59.000Z"
+      },
+      "https": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "raw": "raw/live-en-phone.png",
+      "framed": "live-en-phone.png"
+    },
+    {
+      "locale": "ru",
+      "kind": "phone",
+      "url": "https://yernazar.freedev.app/ru/",
+      "status": 200,
+      "title": "Ерназар Алтынбеков (Kirishima) · Студент КБТУ, информационные системы",
+      "lang": "ru",
+      "tls": {
+        "protocol": "TLS 1.3",
+        "issuer": "ZeroSSL ECC DV SSL CA 2",
+        "subject": "freedev.app",
+        "validFrom": "2026-11-04T00:00:00.000Z",
+        "validTo": "2027-02-02T23:59:59.000Z"
+      },
+      "https": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "raw": "raw/live-ru-phone.png",
+      "framed": "live-ru-phone.png"
+    },
+    {
+      "locale": "kk",
+      "kind": "phone",
+      "url": "https://yernazar.freedev.app/kk/",
+      "status": 200,
+      "title": "Ерназар Алтынбеков (Kirishima) · ҚБТУ студенті, ақпараттық жүйелер",
+      "lang": "kk",
+      "tls": {
+        "protocol": "TLS 1.3",
+        "issuer": "ZeroSSL ECC DV SSL CA 2",
+        "subject": "freedev.app",
+        "validFrom": "2026-11-04T00:00:00.000Z",
+        "validTo": "2027-02-02T23:59:59.000Z"
+      },
+      "https": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "raw": "raw/live-kk-phone.png",
+      "framed": "live-kk-phone.png"
+    }
+  ]
+}

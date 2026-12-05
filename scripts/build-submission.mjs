@@ -10,7 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { chromium } from '@playwright/test';
+import { chromium, devices } from '@playwright/test';
 import { marked } from 'marked';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
@@ -66,17 +66,36 @@ function lighthouse() {
   }
   return res;
 }
+// The host answers new clients with a JavaScript cookie check (InfinityFree `aes.js`), so a plain fetch only sees
+// that page. A real browser passes it; the live /en/ page is then compared with the one in the release ZIP.
 async function liveState() {
-  const st = { reachable: false, release: false, note: '' };
+  const st = { reachable: false, release: false, identical: false, note: '' };
+  const b = await chromium.launch();
   try {
-    const r = await fetch(`${SITE}/en/`, { redirect: 'follow', signal: AbortSignal.timeout(15000) });
+    const c = await b.newContext({ ...devices['Desktop Chrome'] });
+    const p = await c.newPage();
+    const res = await p.goto(`${SITE}/en/`, { waitUntil: 'networkidle', timeout: 30000 });
+    const r = await c.request.get(`${SITE}/en/`);
     const html = await r.text();
-    st.reachable = r.ok;
+    st.reachable = r.ok();
     st.release = html.includes(`rel="canonical" href="${SITE}/en/"`);
-    st.note = `HTTP ${r.status}`;
+    const zip = path.join(proj, 'release/portfolio-tsis1-v1.0.zip');
+    if (fs.existsSync(zip)) {
+      const local = execFileSync('unzip', ['-p', zip, 'en/index.html'], { maxBuffer: 1e8 });
+      st.identical = Buffer.compare(local, Buffer.from(await r.body())) === 0;
+    }
+    st.note = `HTTP ${r.status()}${(await res?.securityDetails()) ? ', HTTPS' : ''}${st.identical ? ', /en/ byte-identical to the release ZIP' : ''}`;
   } catch (e) { st.note = `not reachable from the build machine (${e.name})`; }
+  await b.close();
   return st;
 }
+function liveTests() {
+  const f = path.join(root, 'tests/results/live/results.json');
+  if (!fs.existsSync(f)) return null;
+  const s = JSON.parse(fs.readFileSync(f, 'utf8')).stats ?? {};
+  return { total: (s.expected ?? 0) + (s.unexpected ?? 0) + (s.flaky ?? 0) + (s.skipped ?? 0), passed: s.expected ?? 0, failed: s.unexpected ?? 0, skipped: s.skipped ?? 0, start: s.startTime };
+}
+const launchInfo = (() => { try { return JSON.parse(fs.readFileSync(path.join(root, 'docs/report/launch/launch.json'), 'utf8')); } catch { return null; } })();
 async function repoVisibility() {
   try {
     const r = await fetch(REPO, { method: 'HEAD', signal: AbortSignal.timeout(15000) });
@@ -86,6 +105,7 @@ async function repoVisibility() {
 const tests = testSummary();
 const lh = lighthouse();
 const live = await liveState();
+const liveRun = liveTests();
 const visibility = await repoVisibility();
 const liveShots = fs.existsSync(path.join(root, 'docs/report/launch'))
   ? fs.readdirSync(path.join(root, 'docs/report/launch')).filter((f) => f.endsWith('.png')).sort()
@@ -310,7 +330,7 @@ const testsHtml = tests
 <p>Run started ${esc(tests.start?.replace('T', ' ').slice(0, 16) ?? '')} UTC against the local preview of the release build. Per Playwright project:</p>
 <table><thead><tr><th>Project</th><th>Browser / device</th><th>Passed</th><th>Failed</th><th>Skipped</th></tr></thead><tbody>
 ${Object.entries(tests.perProject).map(([p, v]) => `<tr><td>${p}</td><td>${{ chromium: 'Chromium desktop 1440×900', mobile: 'Chromium, Pixel 7 390×844', webkit: 'WebKit (Safari engine) desktop', iphone: 'WebKit, iPhone 13', firefox: 'Firefox desktop' }[p] ?? p}</td><td>${v.passed}</td><td>${v.failed}</td><td>${v.skipped}</td></tr>`).join('')}
-</tbody></table>`
+</tbody></table>${liveRun ? `<p><b>Deployed site</b> (run started ${esc(liveRun.start?.replace('T', ' ').slice(0, 16) ?? '')} UTC, Chromium desktop project against ${SITE}): ${liveRun.total} tests, <b>${liveRun.passed} passed</b>, ${liveRun.failed} failed, ${liveRun.skipped} skipped by design. The failures are explained in chapter T8.</p>` : ''}`
   : '<p class="callout warn">No test results found (tests/results/results.json).</p>';
 const lhHtml = Object.keys(lh).length
   ? `<table><thead><tr><th>Lighthouse 13.7.0, /en/</th><th>Performance</th><th>Accessibility</th><th>Best practices</th><th>SEO</th></tr></thead><tbody>${Object.entries(lh)
@@ -319,14 +339,21 @@ const lhHtml = Object.keys(lh).length
   : '';
 
 const fig = (src, cap) => `<figure><img src="${pathToFileURL(path.join(root, src)).href}" alt=""><figcaption>${esc(cap)}</figcaption></figure>`;
+const langName = { en: 'English', ru: 'Russian', kk: 'Kazakh' };
+const liveFig = (f) => {
+  const [, l, kind] = f.match(/^live-(\w+)-(\w+)\.png$/) ?? [];
+  return fig(`docs/report/launch/${f}`, l ? `Live site over HTTPS, /${l}/ (${langName[l]}), ${kind === 'desktop' ? 'desktop 1440 px' : 'phone 390 px'}` : f);
+};
 const shotsHtml = liveShots.length
-  ? `<h2>Live site screenshots</h2><div class="shots">${liveShots.map((f) => fig(`docs/report/launch/${f}`, `Live site, ${f.replace('.png', '')}`)).join('')}</div>`
+  ? `<h2>Live site screenshots</h2><p>Taken ${esc(launchInfo?.takenAt?.replace('T', ' ').slice(0, 16) ?? '')} UTC from ${SITE}. The browser frame is drawn around the real screenshot; the padlock is drawn only for a page that answered over HTTPS with a valid certificate (${esc(launchInfo?.shots?.[0]?.tls ? `${launchInfo.shots[0].tls.issuer}, ${launchInfo.shots[0].tls.protocol}` : 'see launch.json')}).</p>
+<div class="shots">${liveShots.filter((f) => f.includes('desktop')).map(liveFig).join('')}</div>
+<div class="shots phones">${liveShots.filter((f) => f.includes('phone')).map(liveFig).join('')}</div>`
   : `<div class="callout warn"><b>Live screenshots of the release are pending</b> until the v1.0 build is uploaded. The figures below are the <b>same build served locally</b> (local preview, not the hosted site).</div>
 <div class="shots">${['en', 'ru', 'kk'].map((l) => fig(`docs/readme/home-${l}-1440.png`, `Local preview, /${l}/ at 1440 px`)).join('')}${fig('docs/readme/kbtu-theme-on-1440.png', 'Local preview, KBTU theme while Education is in view')}</div>
 <div class="shots phones">${['en', 'ru', 'kk'].map((l) => fig(`docs/readme/home-${l}-390.png`, `Local preview, /${l}/ phone 390 px`)).join('')}</div>`;
 
 const liveLine = live.release
-  ? `The live site serves the release build (canonical tag of v1.0 found, ${esc(live.note)}, checked ${esc(almaty)} Almaty).`
+  ? `The live site serves the release build (${esc(live.note)}, checked ${esc(almaty)} Almaty).${liveRun ? ` Live test run: ${liveRun.passed} passed, ${liveRun.failed} failed, ${liveRun.skipped} skipped by design of ${liveRun.total} (findings below).` : ''}`
   : live.reachable
     ? `The live site answers (${esc(live.note)}) but still serves the older build from b788073; the v1.0 upload is pending (checked ${esc(almaty)} Almaty).`
     : `The live site could not be checked from the build machine (${esc(live.note)}).`;
@@ -472,17 +499,22 @@ Public HTTPS URL:   ${SITE}
                     English ${SITE}/en/ · Russian ${SITE}/ru/ · Kazakh ${SITE}/kk/
 Final commit:       ${commit} (tag ${TAG})
 Launch date:        2026-12-05 (first public version, build of b788073)
-Release deployed:   ${live.release ? `yes (checked ${almaty} Almaty)` : '[STUDENT: date and time the v1.0 release was uploaded]'}
+Release deployed:   ${live.release ? `yes, 2026-12-05 12:46 Almaty (checked ${almaty} Almaty${live.identical ? ', pages identical to the release' : ''})` : '[STUDENT: date and time the v1.0 release was uploaded]'}
 Test credentials:   none - no login required (the site has no login or restricted area by design, decision D2)
 
 Verified
 - ${testLine} (local preview of the release build)
 - ${lhLine}
-- Live checks after upload: npm run test:live against ${SITE}${live.release ? '' : ' - pending until the release is uploaded'}
+- Live checks after upload: npm run test:live against ${SITE}${liveRun && live.release ? `: ${liveRun.passed} passed, ${liveRun.failed} failed, ${liveRun.skipped} skipped by design
+  (failures: 2 images over the 150 KB budget after the host re-encoded them; 1 intermittent timing test)
+- HTTPS (TLS 1.3, valid certificate), http -> https redirect, security headers and custom 404 checked on the live site` : ' - pending until the release is uploaded'}
 
 Known limitations
 - Hosting: InfinityFree free plan - manual uploads, daily hit/CPU and file-count limits, possible InfinityFree
-  interstitial or security-check page for automated clients, SSL must be active before .htaccess forces HTTPS.
+  interstitial, SSL must be active before .htaccess forces HTTPS.
+- The host runs a JavaScript cookie check on the first visit, so the very first page view needs JavaScript
+  (the site itself works without it). Clients without a browser (curl, some link checkers) get an empty reply.
+- The host re-encoded the uploaded images (same pictures, larger JPEG files).
 - The contact form is built but switched off until a Web3Forms access key is added; contact is by e-mail
   (protected, with a Copy button) and LinkedIn / GitHub / Instagram.
 - Russian and Kazakh texts were written with AI help and still need the student's proofreading.

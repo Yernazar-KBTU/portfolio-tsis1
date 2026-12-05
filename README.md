@@ -124,11 +124,17 @@ npm test                    # Playwright + axe (builds a form-test copy on :4323
 3. Upload the **contents** of `dist/` (including the hidden `.htaccess`) into `htdocs/`:
    File Manager (upload `release/portfolio-tsis1-v1.0.zip`, then *Extract* into `htdocs`) or FTP with
    `bash scripts/deploy-ftp.sh` (host and user in `.env.deploy`, the password is asked, never stored).
-4. `BASE_URL=https://yernazar.freedev.app npm run test:live`.
+4. `BASE_URL=https://yernazar.freedev.app npm run test:live` (or `node scripts/test-local.mjs --live`), then
+   `node scripts/launch-shots.mjs` for framed screenshots of the live site in `docs/report/launch/`.
 
-Hosting limits: no SSH or server-side Node, daily hit and file-count limits, possible InfinityFree
-interstitial/ads on free subdomains, SSL activation can take minutes to hours, manual uploads (the live
-site can lag behind `main`).
+Live check of v1.0 (2026-12-05): release files identical on the server, HTTPS + security headers + 404 OK,
+122 live tests passed, 8 skipped by design, 2 failed (server-side image re-encoding, 1 intermittent);
+details in [`docs/report/launch/README.md`](docs/report/launch/README.md).
+
+Hosting limits: no SSH or server-side Node, daily hit and file-count limits, a JavaScript cookie check on the
+first visit (live test runs pass it once in `tests/live-setup.ts`), uploaded images may be re-encoded, possible
+InfinityFree interstitial/ads on free subdomains, SSL activation can take minutes to hours, manual uploads (the
+live site can lag behind `main`).
 
 ## Project structure
 
