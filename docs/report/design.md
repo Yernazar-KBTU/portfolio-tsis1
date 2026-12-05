@@ -1,17 +1,20 @@
 # T3 - Software design and UML
 
-All diagrams are editable Mermaid sources in `uml/*.mmd`, rendered to `uml/out/*.svg` (and 2× PNG) with
-`node scripts/render-diagrams.mjs` (Mermaid 12 running locally in Playwright Chromium, theme `uml/theme.json`
-built from the site tokens). Wireframes are hand-drawn SVG files in `wireframes/`.
+The figures are plain SVG files in `uml/`, drawn by `node scripts/render-diagrams.mjs` from the layout code in
+`scripts/uml-draw.js` (Playwright Chromium measures every label in Times New Roman, sizes the boxes from the text,
+draws orthogonal connectors and stops with an error if a label overlaps a line, a box or another label). The same
+models are kept in Mermaid notation in `uml/*.mmd` for editing in any Mermaid tool. Wireframes are hand-drawn SVG
+files in `wireframes/`.
 
 ## 1. Sitemap
 
-Source: [`uml/sitemap.mmd`](uml/sitemap.mmd)
+Figure source: [`uml/sitemap.svg`](uml/sitemap.svg), Mermaid version [`uml/sitemap.mmd`](uml/sitemap.mmd)
 
-![Sitemap](uml/out/sitemap.svg)
+![Sitemap of yernazar.freedev.app](uml/sitemap.svg)
 
-Every language has the same three pages: home (one page with ten sections), privacy and 404.
-`/` is a static redirect to `/en/`; any unknown URL gets `/404.html` through `ErrorDocument` in `.htaccess`.
+One home node stands for the three language homes `/en/`, `/ru/` and `/kk/`, because all three have the same ten
+sections, the same privacy page and the same 404 page. `/` is a static redirect to `/en/`; any unknown URL gets
+`/404.html` through `ErrorDocument` in `.htaccess`.
 
 ## 2. Low-fidelity wireframes
 
@@ -27,25 +30,59 @@ reference values is `../plan.md` (2026-12-03).
 
 ## 3. Behaviour: sequence diagrams
 
-**Language switch** (required diagram) - source [`uml/seq-language-switch.mmd`](uml/seq-language-switch.mmd)
+### 3.1 Language switch
 
-![Language switch sequence](uml/out/seq-language-switch.svg)
+Figure source: [`uml/seq-language-switch.svg`](uml/seq-language-switch.svg), Mermaid version
+[`uml/seq-language-switch.mmd`](uml/seq-language-switch.mmd) (required diagram)
 
-**Contact flow** - source [`uml/seq-contact.mmd`](uml/seq-contact.mmd)
+![Sequence diagram of the language switch](uml/seq-language-switch.svg)
 
-![Contact sequence](uml/out/seq-contact.svg)
+Notes to the numbered steps:
 
-## 4. Structure: component / class diagram
+- **Step 1.** The visitor reads `/en/` at the Projects section and clicks "KZ". At build time Astro has rendered every page once per locale from `getDict(locale)` (`en.ts`, `ru.ts`, `kk.ts`), so
+   each LangSwitch link already points to the same page in the other locale.
+- **Step 2.** With JavaScript, LangSwitch adds the current section hash, so the visitor stays at the same section.
+- **Step 3.** Without JavaScript, and on the privacy and 404 pages, the pre-rendered link is used as it is (`/kk/`,
+   `/kk/privacy/`, `/kk/404/`).
+- **Steps 4-6.** The browser loads the static page over HTTPS; the host answers with UTF-8 HTML and `lang="kk"`.
+- **Step 7.** The page renders with Poppins (Latin) and Montserrat (Cyrillic and Kazakh letters); "KZ" is marked
+   `aria-current`. No cookie and no localStorage are used: the language lives only in the URL path.
 
-Source: [`uml/components.mmd`](uml/components.mmd) (required diagram)
+### 3.2 Contact flow
 
-![Component diagram](uml/out/components.svg)
+Figure source: [`uml/seq-contact.svg`](uml/seq-contact.svg), Mermaid version [`uml/seq-contact.mmd`](uml/seq-contact.mmd)
+
+![Sequence diagram of the contact flow](uml/seq-contact.svg)
+
+Notes to the numbered steps:
+
+- **Step 1.** Without JavaScript the address is shown as "y_altynbekov [at] kbtu.kz" text, next to the links to LinkedIn,
+   GitHub and Instagram. `site.ts` holds the address as user and domain, so the HTML never contains it whole.
+- **Step 2.** With JavaScript, `contact.ts` joins user, "@" and domain into the visible text.
+- **Steps 3-4.** The `mailto:` link is set on the first hover, focus or tap only.
+- **Steps 5-6.** A click opens the visitor's own mail app.
+- **Steps 7-9.** "Copy" calls `navigator.clipboard.writeText` and announces "Copied" in an `aria-live` region for 2 s.
+
+A Web3Forms form is rendered only when `contactForm.accessKey` is set; it is empty now (decision D13).
+
+## 4. Structure: component diagram
+
+The component diagram is split into two figures so that no connector crosses another. Mermaid version of both:
+[`uml/components.mmd`](uml/components.mmd) (required diagram).
+
+Part 1, pages, layout and components: [`uml/components-structure.svg`](uml/components-structure.svg)
+
+![Component diagram, part 1: pages, layout and components](uml/components-structure.svg)
+
+Part 2, content, configuration, scripts and styles: [`uml/components-data.svg`](uml/components-data.svg)
+
+![Component diagram, part 2: content, configuration, scripts and styles](uml/components-data.svg)
 
 ## 5. Deployment
 
-Source: [`uml/deployment.mmd`](uml/deployment.mmd)
+Figure source: [`uml/deployment.svg`](uml/deployment.svg), Mermaid version [`uml/deployment.mmd`](uml/deployment.mmd)
 
-![Deployment](uml/out/deployment.svg)
+![Deployment and release flow](uml/deployment.svg)
 
 ## 6. Architecture
 
@@ -126,4 +163,4 @@ Full text with options and trade-offs: [`../decisions.md`](../decisions.md).
 
 Reused components and their licences are listed in [`../licenses.md`](../licenses.md): Astro (MIT), GSAP (standard
 "no charge" licence), Lenis (MIT), Poppins and Montserrat (OFL 1.1), Lucide (ISC), Simple Icons (CC0, marks
-are trademarks), Playwright (Apache-2.0), axe-core (MPL-2.0), Mermaid and marked (MIT, docs tooling only).
+are trademarks), Playwright (Apache-2.0), axe-core (MPL-2.0), marked (MIT, docs tooling only).

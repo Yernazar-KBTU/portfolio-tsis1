@@ -51,7 +51,7 @@ with an AI-assisted, test-driven workflow.
 | Motion | GSAP 3 + ScrollTrigger, Lenis |
 | Fonts and icons | Poppins + Montserrat (self-hosted, OFL), Lucide, Simple Icons |
 | Tests | Playwright (Chromium, WebKit desktop, iPhone), @axe-core/playwright, Lighthouse |
-| Docs | Mermaid (local rendering), Markdown |
+| Docs | Markdown, own SVG diagram renderer (`scripts/uml-draw.js`), Mermaid models (`*.mmd`) |
 | Hosting | InfinityFree free plan, `yernazar.freedev.app` |
 
 ## Architecture
@@ -101,7 +101,7 @@ npm test                    # Playwright + axe (builds a form-test copy on :4323
 | `npm run check:content` | scan `dist/` for `[FILL]`, lorem, TODO, student IDs, phone numbers, plain e-mail |
 | `npm run test:live` | run the suite against `BASE_URL` (e.g. `BASE_URL=https://yernazar.freedev.app`) |
 | `node scripts/test-local.mjs` | run the suite against previews on :4322 / :4323 (when `astro dev` occupies :4321) |
-| `node scripts/render-diagrams.mjs` | render `docs/report/uml/*.mmd` to SVG/PNG |
+| `node scripts/render-diagrams.mjs` | draw the UML figures `docs/report/uml/*.svg`; fails if a label overlaps a line or box |
 | `node scripts/readme-assets.mjs` | screenshots and banner for this README (needs a preview on :4322) |
 | `node scripts/scan-secrets.mjs` | scan the full git history for tokens, keys, passwords and private data |
 | `node scripts/build-submission.mjs` | build the TSIS #01 PDFs into `../submission/` |

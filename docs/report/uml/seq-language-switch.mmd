@@ -1,24 +1,19 @@
 %% Sequence diagram: a visitor switches the language - TSIS #01 T3 (design).
 %% Relates to FR-02, US-02, AC-03, AC-04. Code: src/components/LangSwitch.astro, src/i18n/*.ts, src/pages/[lang]/*.astro.
+%% Mermaid version of seq-language-switch.svg (the report figure, drawn by scripts/uml-draw.js). Notes are under the figure in design.md.
 sequenceDiagram
   autonumber
   actor V as Visitor
+  participant LS as LangSwitch (Dock)
   participant B as Browser
-  participant LS as LangSwitch (in Dock)
-  participant H as InfinityFree (static files)
-  participant P as /kk/ page (pre-built)
-
-  Note over LS,P: Build time: Astro renders every page once per locale from getDict(locale) (en.ts, ru.ts, kk.ts).<br/>Each LangSwitch link already points to the same page in the other locale.
-  V->>B: reads /en/ and is at #35;projects
-  V->>LS: clicks "KZ"
-  alt JavaScript on and the hash is a section of the home page
-    LS->>LS: href = "/kk/" + "#35;projects"
-  else no JavaScript, or Privacy / 404 page
-    LS->>LS: keeps the pre-rendered href ("/kk/", "/kk/privacy/", "/kk/404/")
+  participant H as InfinityFree host
+  V->>LS: click "KZ" on /en/#35;projects
+  alt JavaScript on and the hash is a home section
+    LS->>LS: href = /kk/#35;projects
+  else no JavaScript, or the Privacy or 404 page
+    LS->>LS: keep the pre-built href
   end
   LS->>B: follow the link
   B->>H: GET /kk/ (HTTPS)
-  H-->>B: 200 kk/index.html (UTF-8, lang="kk")
-  B->>P: render, fonts: Poppins (Latin) + Montserrat (Cyrillic, Kazakh letters)
-  P-->>V: same section in Kazakh, "KZ" marked aria-current
-  Note over B,H: No cookie, no localStorage: the language lives only in the URL path.
+  H-->>B: 200 kk/index.html
+  B-->>V: same section in Kazakh

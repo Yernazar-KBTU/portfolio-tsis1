@@ -1,4 +1,5 @@
 %% Deployment and release flow - TSIS #01 T3 / T8. Relates to NFR-05 (security), NFR-07 (backup), FR-12.
+%% Mermaid version of deployment.svg (the report figure, drawn by scripts/uml-draw.js).
 flowchart LR
   dev["Student's Mac<br/>src/ + tests/"] -->|npm run build| dist["dist/<br/>HTML, CSS, JS, fonts, .htaccess"]
   dev -->|npm test: Playwright + axe| report["tests/results/"]

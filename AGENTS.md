@@ -36,7 +36,7 @@ npm run test:live      # with BASE_URL=https://yernazar.freedev.app; results go 
 node scripts/test-local.mjs        # suite against previews on :4322/:4323 (when astro dev holds :4321)
 node scripts/test-local.mjs --live # same as test:live without the env variable
 node scripts/launch-shots.mjs      # framed HTTPS screenshots of the live site -> docs/report/launch/
-node scripts/render-diagrams.mjs   # docs/report/uml/*.mmd -> out/*.svg + png
+node scripts/render-diagrams.mjs   # draw docs/report/uml/*.svg (+ out/*.png), fails on overlapping labels
 node scripts/readme-assets.mjs     # README screenshots + banner (preview on :4322)
 node scripts/scan-secrets.mjs      # full git-history scan before publishing
 node scripts/build-submission.mjs  # TSIS #01 PDFs and text files into ../submission/
@@ -46,7 +46,7 @@ bash scripts/deploy-ftp.sh         # FTP upload of dist/ (reads .env.deploy, ask
 ## Documentation map
 
 - `docs/decisions.md` D1-D22 (every change of a default needs a new D-entry).
-- `docs/report/`: requirements (FR/NFR/US/AC IDs), content-privacy, design (+ `uml/*.mmd`), traceability
+- `docs/report/`: requirements (FR/NFR/US/AC IDs), content-privacy, design (+ `uml/*.svg` figures and `uml/*.mmd` Mermaid models), traceability
   (every AC → test → result), manual-test-form, security-scan. A new feature needs an FR, an AC and a test,
   and a row in `traceability.md`.
 - `docs/licenses.md`: add every new library, font, icon set or image source.

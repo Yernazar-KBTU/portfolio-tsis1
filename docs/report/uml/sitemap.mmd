@@ -1,30 +1,9 @@
 %% Sitemap - TSIS #01 T3 (design). Relates to FR-01, FR-02, FR-09, FR-10, FR-11.
-%% Source of truth: src/pages/ (Astro routes) and the section IDs in src/pages/[lang]/index.astro.
+%% Mermaid version of the same tree as sitemap.svg (the report figure, drawn by scripts/uml-draw.js).
+%% Source of truth: src/pages/ (Astro routes) and the section IDs in src/components/*.astro.
 flowchart TD
-  root["/ (meta refresh + link)"] -->|redirects to| en["/en/ home"]
-  root -.-> ru["/ru/ home"]
-  root -.-> kk["/kk/ home"]
-
-  subgraph home["One-page home, same sections in every language"]
-    direction LR
-    s1["#35;top hero"] --> s2["#35;teaching"] --> s3["#35;projects"] --> s4["#35;about"] --> s5["#35;education"]
-    s5 --> s6["#35;subjects"] --> s7["#35;skills (What I Use)"] --> s8["#35;beyond"] --> s9["#35;milestones"] --> s10["#35;contact"]
-  end
-
-  en --> home
-  ru --> home
-  kk --> home
-  en --> enp["/en/privacy/"]
-  ru --> rup["/ru/privacy/"]
-  kk --> kkp["/kk/privacy/"]
-  en -.-> e404["/en/404/"]
-  ru -.-> r404["/ru/404/"]
-  kk -.-> k404["/kk/404/"]
-  any["any unknown URL"] -->|ErrorDocument 404| n404["/404.html"]
-
-  classDef page fill:#E1EEED,stroke:#1F8A91,color:#151312
-  classDef sec fill:#FFFFFF,stroke:#998F8F,color:#151312
-  classDef err fill:#E9DCC0,stroke:#8A5F0E,color:#151312
-  class root,en,ru,kk,enp,rup,kkp page
-  class s1,s2,s3,s4,s5,s6,s7,s8,s9,s10 sec
-  class e404,r404,k404,n404,any err
+  root["yernazar.freedev.app / (redirects to /en/)"] --> home["01 Home (EN / RU / KZ)"]
+  home --> s1["01.1 Hero"] & s2["01.2 Teaching"] & s3["01.3 Projects"] & s4["01.4 About"] & s5["01.5 Education"]
+  home --> s6["01.6 Subjects"] & s7["01.7 What I Use"] & s8["01.8 Beyond"] & s9["01.9 Milestones"] & s10["01.10 Contact"]
+  home --> p["01.11 Privacy page"] & nf["01.12 Not found (404) page"]
+  %% Same structure in /ru/ and /kk/. Any unknown URL gets /404.html (ErrorDocument 404).
