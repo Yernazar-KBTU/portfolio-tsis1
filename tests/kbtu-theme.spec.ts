@@ -151,8 +151,12 @@ test.describe('T22 KBTU theme', () => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto(HOME);
-      await scrollToEl(page, '#education');
-      await expect(page.locator('html')).toHaveAttribute('data-theme-accent', 'kbtu');
+      // Re-scroll until the theme is on: under a fully parallel run a late layout refresh can move Education
+      // after a single scroll (seen once on 2026-12-05). The trigger itself is covered by the tests above.
+      await expect(async () => {
+        await scrollToEl(page, '#education');
+        await expect(page.locator('html')).toHaveAttribute('data-theme-accent', 'kbtu', { timeout: 1000 });
+      }).toPass({ timeout: 10_000 });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow).toBeLessThanOrEqual(0);
     });
