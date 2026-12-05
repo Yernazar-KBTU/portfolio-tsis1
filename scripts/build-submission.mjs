@@ -195,7 +195,7 @@ const css = `
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0;font-family:"Times New Roman",Times,serif;font-size:12pt;line-height:1.3;color:#000;text-align:justify;hyphens:manual;-webkit-hyphens:manual}
 h1,h2,h3,h4{font-weight:700;line-height:1.2;text-align:left;break-after:avoid;page-break-after:avoid}
-h1{font-size:16pt;margin:0 0 12pt;padding-bottom:4pt;border-bottom:1pt solid var(--teal);color:var(--teal-text)}
+h1{font-size:16pt;margin:0 0 12pt;color:var(--teal-text)}
 h2{font-size:14pt;margin:16pt 0 6pt;color:var(--teal-text)}
 h3{font-size:12pt;margin:12pt 0 4pt}
 h4{font-size:12pt;font-style:italic;margin:10pt 0 3pt}
@@ -216,6 +216,7 @@ td,th{overflow-wrap:break-word}
 td code,th code{font-size:9pt}
 blockquote{margin:4pt 0 8pt;padding:0 0 0 9pt;border-left:1.5pt solid #b5b5b5}
 .verbatim{margin:2pt 0 8pt;padding:0 0 0 9pt;border-left:1.5pt solid #b5b5b5}
+hr{display:none}
 img{max-width:100%;height:auto}
 figure{margin:8pt 0 10pt;text-align:center;break-inside:avoid;page-break-inside:avoid}
 figure img{display:block;margin:0 auto;max-height:225mm}
@@ -247,7 +248,7 @@ p.callout{border-left:1.5pt solid var(--teal);padding-left:7pt}
 .title .tsis{font-size:18pt;font-weight:700;margin:4mm 0 0}
 .title .assign{font-size:14pt;font-weight:700;margin:4mm 8mm 0}
 .title .desc{font-size:13pt;margin:4mm 8mm 0}
-.title .rule{width:50mm;border-top:1pt solid var(--teal);margin:10mm auto 0}
+.title .rule{height:0;margin:10mm auto 0}
 .title dl{text-align:left;margin:10mm 0 0;font-size:12pt;line-height:1.45}
 .title dl div{display:block}
 .title dt{display:inline;font-weight:700}
