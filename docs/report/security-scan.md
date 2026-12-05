@@ -12,7 +12,7 @@ and tracked files from `about/`, `evidence/`, `research/`, `reviews/`, `prompts/
 | Rule | Where | Text |
 |---|---|---|
 | Student ID | be41d8f tests/content.spec.ts | ['student ID', /[redacted ID]/i], |
-| Password assignment | be41d8f tests/results/html/index.html | <script type="module">var e=Object.create,t=Object.defineProperty,n=Object.getOwnPropertyDescriptor,r=Object.getOwnPropertyNames,i=Object.ge |
+| Password assignment | be41d8f tests/results/html/index.html | &lt;script type="module"&gt;var e=Object.create,t=Object.defineProperty,n=Object.getOwnPropertyDescriptor,r=Object.getOwnPropertyNames,i=Object.ge |
 | Student ID | b486004 scripts/check-content.mjs | ['student ID', /[redacted ID]/i], |
 ## Assessment (Claude Code, 2026-12-05)
 

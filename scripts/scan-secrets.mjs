@@ -80,7 +80,7 @@ if (idx > 0) {
     'every e-mail address except `y_altynbekov@kbtu.kz`, sensitive file names (`.env*`, `*.pem`, `*.key`, credentials),',
     'and tracked files from `about/`, `evidence/`, `research/`, `reviews/`, `prompts/` (they must stay outside the repo).',
     '',
-    unique.length ? '| Rule | Where | Text |\n|---|---|---|\n' + unique.map((f) => `| ${f[0]} | ${f[1]} | ${f[2].replace(/\|/g, '\\|')} |`).join('\n') : 'No findings.',
+    unique.length ? '| Rule | Where | Text |\n|---|---|---|\n' + unique.map((f) => `| ${f[0]} | ${f[1]} | ${f[2].replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\|/g, '\\|')} |`).join('\n') : 'No findings.',
     ''
   ].join('\n');
   fs.writeFileSync(out, body);
