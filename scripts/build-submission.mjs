@@ -108,7 +108,8 @@ const live = await liveState();
 const liveRun = liveTests();
 const visibility = await repoVisibility();
 const liveShots = fs.existsSync(path.join(root, 'docs/report/launch'))
-  ? fs.readdirSync(path.join(root, 'docs/report/launch')).filter((f) => f.endsWith('.png')).sort()
+  ? fs.readdirSync(path.join(root, 'docs/report/launch')).filter((f) => f.endsWith('.png'))
+      .sort((a, b) => ['en', 'ru', 'kk'].findIndex((l) => a.includes(`-${l}-`)) - ['en', 'ru', 'kk'].findIndex((l) => b.includes(`-${l}-`)) || a.localeCompare(b))
   : [];
 
 // ---------- Markdown → HTML ----------
@@ -506,7 +507,8 @@ Verified
 - ${testLine} (local preview of the release build)
 - ${lhLine}
 - Live checks after upload: npm run test:live against ${SITE}${liveRun && live.release ? `: ${liveRun.passed} passed, ${liveRun.failed} failed, ${liveRun.skipped} skipped by design
-  (failures: 2 images over the 150 KB budget after the host re-encoded them; 1 intermittent timing test)
+  (the 2 failed tests: the image-size test, because the host re-encoded two JPEGs above 150 KB, and one
+  intermittent timing test that passed 5/5 on rerun; details in 01_Report.pdf, chapter T8)
 - HTTPS (TLS 1.3, valid certificate), http -> https redirect, security headers and custom 404 checked on the live site` : ' - pending until the release is uploaded'}
 
 Known limitations
